@@ -3,7 +3,7 @@
   "id": "sample-ticket",
   "name": "Ticket",
   "author": "LastWave",
-  "version": "3.1",
+  "version": "3.2",
   "description": "Every song is a night out: the player is a ticket stub with your seat, the act and the doors time",
   "preview": "preview.png",
 
@@ -62,7 +62,8 @@
         {"type": "spacer"},
         {"type": "column", "width": 0.88, "padding": 10, "gap": 2, "color": "$stub", "corner": 18, "children": [
           {"type": "row", "width": 1, "gap": 8, "align": "center", "children": [
-            {"type": "text", "text": "Keep this stub", "textSize": 13, "color": "$paper", "alpha": 0.75, "weight": 1, "align": "start"},
+            {"type": "text", "text": "Keep this stub", "textSize": 13, "color": "$paper", "alpha": 0.75, "weight": 1, "align": "start", "when": "!quality"},
+            {"type": "row", "weight": 1, "arrange": "start", "when": "quality", "children": [{"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 8, "borderWidth": 1.5, "borderColor": "$paper", "children": [{"type": "text", "text": "{qualityname}", "textSize": 12, "color": "$paper"}]}]}]},
             {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "padding": 10, "corner": 8, "color": "$red", "children": [
               {"type": "text", "text": "BEST PART", "textSize": 12, "bold": true, "color": "$stub"}
             ]},
@@ -142,6 +143,7 @@
               {"type": "progress", "style": "segments", "steps": 30, "seek": true, "thickness": 12, "color": "$red", "track": "#33000000", "weight": 1},
               {"type": "text", "text": "{duration}", "textSize": 12, "color": "$paper", "minWidth": 36}
             ]},
+            {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 8, "borderWidth": 1.5, "borderColor": "$paper", "children": [{"type": "text", "text": "{quality}", "textSize": 12, "color": "$paper"}]}]},
             {"type": "row", "width": 1, "arrange": "between", "align": "center", "children": [
               {"type": "button", "action": "shuffle", "color": "$paper"},
               {"type": "button", "action": "previous", "size": 56, "color": "$paper"},
