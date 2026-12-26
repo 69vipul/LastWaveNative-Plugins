@@ -19,6 +19,12 @@ TOKENS = {"title": "A song with a name", "artist": "Some artist", "album": "Some
 FLOWS = {"row", "column", "scroll", "stack", "box"}
 # Lies under other things on purpose.
 BACKDROPS = {"box", "stack", "image", "shader", "vector", "shape", "surface", "blur", "spacer"}
+# What every player's first page should offer, and what stands in for each: an action (without `_`) or a ready-made part.
+CONTROLS = {
+    "previous": {"previous", "controls"}, "next": {"next", "controls"}, "seeking": {"seekbar"},
+    "shuffle": {"shuffle", "actions"}, "repeat": {"repeat", "actions"}, "like": {"like", "actions"},
+    "queue": {"queue", "topbar", "bottombar", "appqueue"}, "the song's menu": {"menu"}, "best part": {"bestpart"},
+}
 # What something that shrinks still needs to be worth showing.
 SMALLEST = 72
 
@@ -203,6 +209,19 @@ def color_warnings(what, ink, papers, least):
     return []
 
 
+def offered(page, screen):
+    """The actions and ready-made parts that [page] shows."""
+    found = set()
+    for e in visible(page, screen):
+        found.add(str(e.get("type")).lower().replace("_", ""))
+        if e.get("type") == "progress" and (e.get("seek") or "style" not in e):
+            found.add("seekbar")
+        rows = e.get("menu") if isinstance(e.get("menu"), list) else (e.get("menu") or {}).get("items") or []
+        for name in (e.get("action"), *(r.get("action") if isinstance(r, dict) else r for r in rows)):
+            found.add(re.sub("[_-]", "", str(name).lower()))
+    return found
+
+
 def player_warnings(player):
     pages = player.get("pages") or ([player["elements"]] if player.get("elements") else [])
     pages = [p for p in pages if isinstance(p, list)] if player.get("free") is not False else []
@@ -231,6 +250,10 @@ def player_warnings(player):
             warnings.append(f"no close button{label}; only a swipe down closes the player")
         if not words & {"lyrics", "topbar", "actions", "bottombar", "applyrics"}:
             warnings.append(f"no way to the lyrics{label}; only a swipe up opens them")
+        there = offered(group[0], next(iter((SIDEWAYS if label else SCREENS).values())))
+        lost = [name for name, ways in CONTROLS.items() if not ways & there]
+        if lost:
+            warnings.append(f"the first page{label} lacks {', '.join(lost)}")
     back = player.get("background")
     if isinstance(back, dict) and back.get("type") in ("color", "gradient"):
         papers = [back.get("color")] if back["type"] == "color" else back.get("colors") or []

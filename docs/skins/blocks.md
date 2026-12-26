@@ -73,6 +73,9 @@ skin's colours.
 ### Checking a skin
 
 `python3 tools/lint.py` looks for overlaps, columns that are too full, hard-to-read colours and missing buttons.
+
+Give the first page, upright and sideways, all of these: close, menu, seeking, previous, play, next, shuffle, repeat,
+like, lyrics, queue and best part.
 It estimates and only warns; nothing is rejected for it.
 
 At most 6 levels deep, 64 children in a list and 200 elements on one page; the rest is left out.
@@ -119,6 +122,7 @@ On the page an element fades in and out with the skin's transition. Inside a `ro
 |---|---|
 | `play`, `next`, `previous`, `shuffle`, `repeat`, `like`, `lyrics`, `queue`, `collapse` | as before |
 | `back_10`, `forward_10`, `back_30`, `forward_30`, `restart` | moves in the song |
+| `best_part` | jumps to the best part, usually the chorus; show it with `"when": "bestpart"` |
 | `volume_up`, `volume_down`, `mute` | the app's volume; `mute` brings the old level back |
 | `sleep_timer`, `speed`, `equalizer`, `auto_eq`, `output` | the app's sleep timer, speed and pitch, equaliser, AutoEQ and device picker |
 | `menu`, `share`, `add_to_playlist`, `download`, `radio`, `artist`, `album`, `details`, `video`, `jam` | the same as in the song's menu |
@@ -177,6 +181,7 @@ An `image` with `source` shows a song's cover instead of a file: `cover` (this s
 
 | Name | True when |
 |---|---|
+| `bestpart` | the best part is known and still ahead. Older LastWave versions never say so, which hides the button there |
 | `singing` | a lyric line is being sung, not a gap between lines (needs synced lyrics) |
 | `genres` | `{genres}` has something to show |
 
