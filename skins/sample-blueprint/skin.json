@@ -3,7 +3,7 @@
   "id": "sample-blueprint",
   "name": "Blueprint",
   "author": "LastWave",
-  "version": "3.0",
+  "version": "3.1",
   "description": "The song drawn up as a plan: a white-line cover on a blue grid, with every part labelled and measured",
   "preview": "preview.png",
 
@@ -91,6 +91,7 @@
           {"type": "stack", "minHeight": 48, "action": "lyrics", "weight": 1, "borderWidth": 1, "borderColor": "$line", "children": [
             {"type": "text", "text": "LYRICS", "textSize": 11, "spacing": 0.05}
           ]},
+          {"type": "stack", "minHeight": 48, "action": "lyrics_share", "weight": 1, "borderWidth": 1, "borderColor": "$line", "children": [{"type": "text", "text": "SHARE", "textSize": 11, "spacing": 0.05}], "when": "lyrics"},
           {"type": "stack", "minHeight": 48, "action": "queue", "weight": 1, "borderWidth": 1, "borderColor": "$line", "children": [
             {"type": "text", "text": "PARTS", "textSize": 11, "spacing": 0.05}
           ]},
@@ -166,6 +167,7 @@
             {"type": "stack", "minHeight": 48, "action": "lyrics", "weight": 1, "borderWidth": 1, "borderColor": "$line", "children": [
               {"type": "text", "text": "LYRICS", "textSize": 11, "spacing": 0.05}
             ]},
+            {"type": "stack", "minHeight": 48, "action": "lyrics_share", "weight": 1, "borderWidth": 1, "borderColor": "$line", "children": [{"type": "text", "text": "SHARE", "textSize": 11, "spacing": 0.05}], "when": "lyrics"},
             {"type": "stack", "minHeight": 48, "action": "queue", "weight": 1, "borderWidth": 1, "borderColor": "$line", "children": [
               {"type": "text", "text": "PARTS", "textSize": 11, "spacing": 0.05}
             ]},
