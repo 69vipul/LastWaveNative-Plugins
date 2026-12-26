@@ -3,7 +3,7 @@
   "id": "sample-lissajous",
   "name": "Lissajous",
   "author": "LastWave",
-  "version": "3.0",
+  "version": "3.1",
   "description": "A looping curve whose shape is picked by each song and swells with the beat, drawn by the skin's own code",
   "code": { "file": "code/lissajous.dex", "class": "com.lastwave.samples.LissajousSkin" },
   "theme": {
@@ -63,6 +63,7 @@
         {"type": "row", "width": 1, "arrange": "between", "padding": 2, "corner": 26, "color": "$card", "children": [
           {"type": "button", "action": "lyrics", "size": 40, "color": "$soft"},
           {"type": "button", "action": "queue", "size": 40, "color": "$soft"},
+          {"type": "button", "action": "lyrics_share", "size": 40, "color": "$soft", "when": "lyrics"},
           {"type": "button", "action": "add_to_playlist", "size": 40, "color": "$soft"},
           {"type": "button", "action": "sleep_timer", "size": 40, "color": "$soft"},
           {"type": "button", "action": "output", "size": 40, "color": "$soft"}
@@ -111,6 +112,7 @@
           {"type": "row", "width": 1, "arrange": "between", "padding": 2, "corner": 26, "color": "$card", "children": [
             {"type": "button", "action": "lyrics", "size": 40, "color": "$soft"},
             {"type": "button", "action": "queue", "size": 40, "color": "$soft"},
+            {"type": "button", "action": "lyrics_share", "size": 40, "color": "$soft", "when": "lyrics"},
             {"type": "button", "action": "add_to_playlist", "size": 40, "color": "$soft"},
             {"type": "button", "action": "sleep_timer", "size": 40, "color": "$soft"},
             {"type": "button", "action": "output", "size": 40, "color": "$soft"}
