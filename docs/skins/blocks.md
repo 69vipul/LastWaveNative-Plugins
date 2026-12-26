@@ -112,6 +112,13 @@ Any element with an `action` can be tapped and is read out by its action's name.
 | `muted`, `sleeptimer`, `casting` | volume is off, a sleep timer runs, it plays on another device |
 | `$id` | the skin setting `id`, as in settings |
 
+A quality badge that opens the signal path:
+
+```json
+{ "type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [
+  { "type": "text", "text": "{quality}", "textSize": 12 } ] }
+```
+
 On the page an element fades in and out with the skin's transition. Inside a `row` or `column` it comes and goes at once.
 
 ## Actions
@@ -123,6 +130,7 @@ On the page an element fades in and out with the skin's transition. Inside a `ro
 | `play`, `next`, `previous`, `shuffle`, `repeat`, `like`, `lyrics`, `queue`, `collapse` | as before |
 | `back_10`, `forward_10`, `back_30`, `forward_30`, `restart` | moves in the song |
 | `best_part` | jumps to the best part, usually the chorus; show it with `"when": "bestpart"` |
+| `quality` | opens the signal path: what the song is, and what happens to it on the way out. As a `button` its icon follows the quality |
 | `volume_up`, `volume_down`, `mute` | the app's volume; `mute` brings the old level back |
 | `sleep_timer`, `speed`, `equalizer`, `auto_eq`, `output` | the app's sleep timer, speed and pitch, equaliser, AutoEQ and device picker |
 | `menu`, `share`, `add_to_playlist`, `download`, `radio`, `artist`, `album`, `details`, `video`, `jam` | the same as in the song's menu |
@@ -141,6 +149,8 @@ Besides the tokens a text already knew:
 | `{nexttitle}`, `{nextartist}` | the next song; empty when there is none |
 | `{previoustitle}`, `{previousartist}` | the song before in the queue; empty under shuffle |
 | `{queueleft}` | songs after this one |
+| `{quality}` | the quality badge as in the app's own player: `Hi-Res Lossless • 24/96kHz` |
+| `{qualityname}`, `{qualityformat}` | its halves, for tight places: `Hi-Res Lossless` and `24/96kHz` |
 | `{bitrate}`, `{samplerate}`, `{bitdepth}` | kbps, kHz and bits, when known |
 | `{percent}` | how far the song is, 0 to 100 |
 | `{date}` | today, as the phone writes dates |
@@ -182,6 +192,7 @@ An `image` with `source` shows a song's cover instead of a file: `cover` (this s
 | Name | True when |
 |---|---|
 | `bestpart` | the best part is known and still ahead. Older LastWave versions never say so, which hides the button there |
+| `quality` | always, in versions that know the `quality` action and texts; put it on the badge and older versions leave it out |
 | `singing` | a lyric line is being sung, not a gap between lines (needs synced lyrics) |
 | `genres` | `{genres}` has something to show |
 
