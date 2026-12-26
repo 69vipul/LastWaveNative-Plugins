@@ -3,7 +3,7 @@
   "id": "sample-postcard",
   "name": "Postcard",
   "author": "LastWave",
-  "version": "2.0",
+  "version": "3.0",
   "description": "A card sent from the song: the cover as the photo, the track number on the stamp, and a wavy postmark that moves with the music",
   "preview": "preview.png",
 
@@ -30,35 +30,114 @@
       "land": { "seconds": 0.6, "easing": "back-out", "keyframes": [ { "y": -40, "rotate": 6, "opacity": 0 }, { "y": 0, "rotate": -2, "opacity": 1 } ] }
     },
     "elements": [
-      { "type": "column", "x": 0.5, "y": 0.5, "width": 0.92, "height": 0.97, "gap": 6, "children": [
-        { "type": "row", "width": 0.88, "arrange": "between", "children": [
-          { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "collapse", "children": [ { "type": "text", "text": "Close", "textSize": 15 } ] },
-          { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "lyrics", "children": [ { "type": "text", "text": "Lyrics", "textSize": 15 } ] },
-          { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "queue", "children": [ { "type": "text", "text": "Queue", "textSize": 15 } ] }
-        ] },
-        { "type": "artwork", "width": 0.74, "maxWidth": 440, "shrink": true, "enter": { "animation": "land", "eachSong": true } },
-        { "type": "spacer" },
-        {"type": "lyrics", "width": 0.84, "height": 0.13, "when": "singing", "lyrics": {"style": "custom", "weight": 700, "textSize": 20, "align": "start", "anchor": 0.5, "gap": 8, "past": {"color": "$soft", "opacity": 0.5}, "current": {"color": "$ink"}, "next": {"color": "$soft", "opacity": 0.7}, "unsung": "$soft", "fade": 0.3}},
-        { "type": "spacer" },
-        { "type": "row", "width": 0.84, "gap": 16, "children": [
-          { "type": "visualizer", "weight": 1 },
-          { "type": "column", "minWidth": 64, "padding": 8, "color": "$stamp", "corner": 2, "borderWidth": 2, "borderColor": "$accent", "children": [
-            { "type": "text", "text": "{index}", "textSize": 24, "bold": true, "color": "$accent" },
-            { "type": "text", "text": "POST", "textSize": 9, "color": "$accent" }
-          ] }
-        ] },
-        { "type": "text", "text": "Greetings from", "textSize": 14, "width": 0.84, "align": "start", "alpha": 0.75 },
-        { "type": "text", "text": "{title}", "textSize": 28, "bold": true, "width": 0.84, "align": "start" },
-        { "type": "text", "text": "wish you were here, {artist}", "textSize": 14, "width": 0.84, "align": "start" },
-        { "type": "seekbar", "width": 0.84 },
-        { "type": "row", "width": 0.88, "arrange": "evenly", "children": [
-          { "type": "button", "action": "like" },
-          { "type": "button", "action": "previous" },
-          { "type": "button", "action": "play", "size": 64 },
-          { "type": "button", "action": "next" },
-          { "type": "button", "action": "shuffle" }
-        ] }
-      ] }
+      {"type": "column", "x": 0.5, "y": 0.5, "width": 0.88, "height": 0.97, "gap": 4, "children": [
+        {"type": "row", "width": 1, "align": "center", "children": [
+          {"type": "button", "action": "collapse"},
+          {"type": "text", "text": "POST CARD", "textSize": 13, "color": "$soft", "spacing": 0.2, "weight": 1},
+          {"type": "button", "action": "menu"}
+        ]},
+        {"type": "artwork", "width": 0.74, "maxWidth": 440, "shrink": true, "enter": {"animation": "land", "eachSong": true}},
+        {"type": "spacer"},
+        {"type": "lyrics", "width": 0.84, "height": 0.12, "when": "singing", "shrink": true, "lyrics": {"style": "custom", "weight": 700, "textSize": 20, "align": "start", "anchor": 0.5, "gap": 8, "past": {"color": "$soft", "opacity": 0.5}, "current": {"color": "$ink"}, "next": {"color": "$soft", "opacity": 0.7}, "unsung": "$soft", "fade": 0.3}},
+        {"type": "spacer"},
+        {"type": "row", "width": 1, "gap": 16, "align": "center", "children": [
+          {"type": "visualizer", "weight": 1},
+          {"type": "column", "minWidth": 56, "padding": 6, "color": "$stamp", "corner": 2, "borderWidth": 2, "borderColor": "$accent", "rotation": 3, "children": [
+            {"type": "text", "text": "{index}", "textSize": 20, "bold": true, "color": "$accent"},
+            {"type": "text", "text": "POST", "textSize": 9, "color": "$accent"}
+          ]}
+        ]},
+        {"type": "text", "text": "Greetings from", "textSize": 14, "width": 0.86, "align": "start", "color": "$soft"},
+        {"type": "text", "text": "{title}", "textSize": 27, "bold": true, "width": 0.86, "align": "start"},
+        {"type": "row", "width": 1, "gap": 8, "align": "center", "children": [
+          {"type": "text", "text": "wish you were here, {artist}", "textSize": 14, "weight": 1, "align": "start"},
+          {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "padding": 10, "corner": 4, "borderWidth": 2, "borderColor": "$accent", "rotation": -3, "children": [
+            {"type": "text", "text": "BEST PART", "textSize": 12, "bold": true, "color": "$accent"}
+          ]},
+          {"type": "button", "action": "like"}
+        ]},
+        {"type": "row", "width": 1, "gap": 6, "align": "center", "children": [
+          {"type": "text", "text": "{time}", "textSize": 12, "minWidth": 36},
+          {"type": "progress", "style": "knob", "seek": true, "thickness": 3, "color": "$accent", "track": "$line", "weight": 1},
+          {"type": "text", "text": "{duration}", "textSize": 12, "minWidth": 36}
+        ]},
+        {"type": "row", "width": 1, "arrange": "between", "align": "center", "children": [
+          {"type": "button", "action": "shuffle"},
+          {"type": "button", "action": "previous", "size": 56},
+          {"type": "stack", "corner": 48, "color": "$accent", "children": [{"type": "button", "action": "play", "size": 64, "color": "$onaccent"}]},
+          {"type": "button", "action": "next", "size": 56},
+          {"type": "button", "action": "repeat"}
+        ]},
+        {"type": "row", "width": 1, "gap": 5, "children": [
+          {"type": "stack", "minHeight": 48, "action": "lyrics", "weight": 1, "color": "$stamp", "corner": 2, "borderWidth": 1, "borderColor": "$line", "children": [
+            {"type": "text", "text": "Lyrics", "textSize": 12}
+          ]},
+          {"type": "stack", "minHeight": 48, "action": "queue", "weight": 1, "color": "$stamp", "corner": 2, "borderWidth": 1, "borderColor": "$line", "children": [
+            {"type": "text", "text": "Queue", "textSize": 12}
+          ]},
+          {"type": "stack", "minHeight": 48, "action": "add_to_playlist", "weight": 1, "color": "$stamp", "corner": 2, "borderWidth": 1, "borderColor": "$line", "children": [
+            {"type": "text", "text": "Save", "textSize": 12}
+          ]},
+          {"type": "stack", "minHeight": 48, "action": "sleep_timer", "weight": 1, "color": "$stamp", "corner": 2, "borderWidth": 1, "borderColor": "$line", "children": [
+            {"type": "text", "text": "Timer", "textSize": 12}
+          ]},
+          {"type": "stack", "minHeight": 48, "action": "equalizer", "weight": 1, "color": "$stamp", "corner": 2, "borderWidth": 1, "borderColor": "$line", "children": [
+            {"type": "text", "text": "Sound", "textSize": 12}
+          ]}
+        ]}
+      ]}
+    ],
+    "landscape": [
+      {"type": "row", "x": 0.5, "y": 0.5, "width": 0.94, "height": 0.96, "gap": 20, "children": [
+        {"type": "column", "width": 0.4, "height": 0.94, "arrange": "center", "children": [
+          {"type": "artwork", "width": 0.36, "shrink": true, "enter": {"animation": "land", "eachSong": true}}
+        ]},
+        {"type": "column", "weight": 1, "height": 0.96, "gap": 2, "children": [
+          {"type": "row", "width": 1, "align": "center", "children": [
+            {"type": "button", "action": "collapse"},
+            {"type": "text", "text": "POST CARD", "textSize": 13, "color": "$soft", "spacing": 0.2, "weight": 1},
+            {"type": "button", "action": "menu"}
+          ]},
+          {"type": "spacer"},
+          {"type": "text", "text": "{title}", "textSize": 21, "bold": true, "width": 1, "align": "start"},
+          {"type": "row", "width": 1, "gap": 8, "align": "center", "children": [
+            {"type": "text", "text": "wish you were here, {artist}", "textSize": 14, "weight": 1, "align": "start"},
+            {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "padding": 10, "corner": 4, "borderWidth": 2, "borderColor": "$accent", "rotation": -3, "children": [
+              {"type": "text", "text": "BEST PART", "textSize": 12, "bold": true, "color": "$accent"}
+            ]},
+            {"type": "button", "action": "like"}
+          ]},
+          {"type": "row", "width": 1, "gap": 6, "align": "center", "children": [
+            {"type": "text", "text": "{time}", "textSize": 12, "minWidth": 36},
+            {"type": "progress", "style": "knob", "seek": true, "thickness": 3, "color": "$accent", "track": "$line", "weight": 1},
+            {"type": "text", "text": "{duration}", "textSize": 12, "minWidth": 36}
+          ]},
+          {"type": "row", "width": 1, "arrange": "between", "align": "center", "children": [
+            {"type": "button", "action": "shuffle"},
+            {"type": "button", "action": "previous", "size": 56},
+            {"type": "stack", "corner": 48, "color": "$accent", "children": [{"type": "button", "action": "play", "size": 56, "color": "$onaccent"}]},
+            {"type": "button", "action": "next", "size": 56},
+            {"type": "button", "action": "repeat"}
+          ]},
+          {"type": "row", "width": 1, "gap": 5, "children": [
+            {"type": "stack", "minHeight": 48, "action": "lyrics", "weight": 1, "color": "$stamp", "corner": 2, "borderWidth": 1, "borderColor": "$line", "children": [
+              {"type": "text", "text": "Lyrics", "textSize": 12}
+            ]},
+            {"type": "stack", "minHeight": 48, "action": "queue", "weight": 1, "color": "$stamp", "corner": 2, "borderWidth": 1, "borderColor": "$line", "children": [
+              {"type": "text", "text": "Queue", "textSize": 12}
+            ]},
+            {"type": "stack", "minHeight": 48, "action": "add_to_playlist", "weight": 1, "color": "$stamp", "corner": 2, "borderWidth": 1, "borderColor": "$line", "children": [
+              {"type": "text", "text": "Save", "textSize": 12}
+            ]},
+            {"type": "stack", "minHeight": 48, "action": "sleep_timer", "weight": 1, "color": "$stamp", "corner": 2, "borderWidth": 1, "borderColor": "$line", "children": [
+              {"type": "text", "text": "Timer", "textSize": 12}
+            ]},
+            {"type": "stack", "minHeight": 48, "action": "equalizer", "weight": 1, "color": "$stamp", "corner": 2, "borderWidth": 1, "borderColor": "$line", "children": [
+              {"type": "text", "text": "Sound", "textSize": 12}
+            ]}
+          ]}
+        ]}
+      ]}
     ]
   },
 
