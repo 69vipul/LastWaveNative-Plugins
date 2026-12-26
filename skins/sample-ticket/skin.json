@@ -3,7 +3,7 @@
   "id": "sample-ticket",
   "name": "Ticket",
   "author": "LastWave",
-  "version": "2.0",
+  "version": "3.0",
   "description": "Every song is a night out: the player is a ticket stub with your seat, the act and the doors time",
   "preview": "preview.png",
 
@@ -28,40 +28,147 @@
       "tear": { "seconds": 0.5, "easing": "back-out", "keyframes": [ { "y": 18, "rotate": -3, "opacity": 0 }, { "y": 0, "rotate": 0, "opacity": 1 } ] }
     },
     "elements": [
-      { "type": "column", "x": 0.5, "y": 0.5, "width": 0.92, "height": 0.97, "gap": 8, "children": [
-        { "type": "row", "width": 0.88, "arrange": "between", "children": [
-          { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "collapse", "children": [ { "type": "text", "text": "Close", "textSize": 15, "color": "$stub" } ] },
-          { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "lyrics", "children": [ { "type": "text", "text": "Lyrics", "textSize": 15, "color": "$stub" } ] },
-          { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "queue", "children": [ { "type": "text", "text": "Queue", "textSize": 15, "color": "$stub" } ] }
-        ] },
-        { "type": "column", "width": 0.88, "padding": 16, "gap": 6, "color": "$stub", "corner": 18, "shrink": true, "enter": { "animation": "tear", "eachSong": true }, "children": [
-          { "type": "text", "text": "ADMIT ONE", "textSize": 13, "bold": true, "color": "$red" },
-          { "type": "text", "text": "{title}", "textSize": 28, "bold": true, "width": 0.76, "color": "$paper" },
-          { "type": "text", "text": "live: {artist}", "textSize": 17, "width": 0.76, "color": "$paper" },
-          { "type": "text", "text": "{album}", "textSize": 13, "width": 0.76, "color": "$paper", "alpha": 0.7 },
-          { "type": "box", "width": 0.76, "height": 0.003, "color": "$paper", "alpha": 0.35 },
-          { "type": "row", "width": 0.76, "gap": 8, "children": [
-            { "type": "column", "weight": 1, "gap": 2, "children": [ { "type": "text", "text": "SEAT", "textSize": 11, "color": "$paper", "alpha": 0.7 }, { "type": "text", "text": "{index}", "textSize": 24, "bold": true, "color": "$paper" } ] },
-            { "type": "column", "weight": 1, "gap": 2, "children": [ { "type": "text", "text": "DOORS", "textSize": 11, "color": "$paper", "alpha": 0.7 }, { "type": "text", "text": "{time}", "textSize": 24, "bold": true, "color": "$paper" } ] },
-            { "type": "column", "weight": 1, "gap": 2, "children": [ { "type": "text", "text": "ENDS", "textSize": 11, "color": "$paper", "alpha": 0.7 }, { "type": "text", "text": "{duration}", "textSize": 24, "bold": true, "color": "$paper" } ] }
-          ] },
-          { "type": "box", "width": 0.76, "height": 0.004, "color": "$low", "alpha": 0.5 },
-          { "type": "artwork", "width": 0.5, "maxWidth": 300, "shrink": true },
-          { "type": "row", "width": 0.76, "arrange": "between", "children": [
-            { "type": "text", "text": "Keep this stub", "textSize": 13, "color": "$paper", "alpha": 0.7 },
-            { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "like", "children": [ { "type": "text", "text": "Like it", "textSize": 18, "bold": true, "color": "$red" } ] }
-          ] }
-        ] },
-        { "type": "spacer" },
-        { "type": "seekbar", "width": 0.88 },
-        { "type": "row", "width": 0.88, "arrange": "evenly", "children": [
-          { "type": "button", "action": "shuffle", "color": "$stub" },
-          { "type": "button", "action": "previous", "color": "$stub" },
-          { "type": "button", "action": "play", "size": 64, "color": "$gold" },
-          { "type": "button", "action": "next", "color": "$stub" },
-          { "type": "button", "action": "repeat", "color": "$stub" }
-        ] }
-      ] }
+      {"type": "column", "x": 0.5, "y": 0.5, "width": 0.88, "height": 0.97, "gap": 5, "children": [
+        {"type": "row", "width": 1, "align": "center", "children": [
+          {"type": "button", "action": "collapse", "color": "$stub"},
+          {"type": "text", "text": "TONIGHT ONLY", "textSize": 13, "bold": true, "color": "$gold", "spacing": 0.15, "weight": 1},
+          {"type": "button", "action": "menu", "color": "$stub"}
+        ]},
+        {"type": "column", "width": 0.88, "padding": 12, "gap": 2, "color": "$stub", "corner": 18, "shrink": true, "enter": {"animation": "tear", "eachSong": true}, "children": [
+          {"type": "text", "text": "ADMIT ONE", "textSize": 13, "bold": true, "color": "$red", "spacing": 0.2},
+          {"type": "text", "text": "{title}", "textSize": 26, "bold": true, "width": 0.76, "color": "$paper"},
+          {"type": "text", "text": "live: {artist}", "textSize": 16, "width": 0.76, "color": "$paper"},
+          {"type": "row", "width": 0.78, "children": [
+            {"type": "column", "weight": 1, "gap": 0, "children": [
+              {"type": "text", "text": "SEAT", "textSize": 11, "color": "$paper", "alpha": 0.75},
+              {"type": "text", "text": "{index}", "textSize": 21, "bold": true, "color": "$paper"}
+            ]},
+            {"type": "column", "weight": 1, "gap": 0, "children": [
+              {"type": "text", "text": "ROWS", "textSize": 11, "color": "$paper", "alpha": 0.75},
+              {"type": "text", "text": "{count}", "textSize": 21, "bold": true, "color": "$paper"}
+            ]},
+            {"type": "column", "weight": 1, "gap": 0, "children": [
+              {"type": "text", "text": "DOORS", "textSize": 11, "color": "$paper", "alpha": 0.75},
+              {"type": "text", "text": "{time}", "textSize": 21, "bold": true, "color": "$paper"}
+            ]},
+            {"type": "column", "weight": 1, "gap": 0, "children": [
+              {"type": "text", "text": "ENDS", "textSize": 11, "color": "$paper", "alpha": 0.75},
+              {"type": "text", "text": "{duration}", "textSize": 21, "bold": true, "color": "$paper"}
+            ]}
+          ]},
+          {"type": "text", "text": "- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -", "textSize": 12, "color": "$paper", "alpha": 0.5, "width": 0.76},
+          {"type": "artwork", "width": 0.56, "maxWidth": 320, "shrink": true}
+        ]},
+        {"type": "spacer"},
+        {"type": "column", "width": 0.88, "padding": 10, "gap": 2, "color": "$stub", "corner": 18, "children": [
+          {"type": "row", "width": 1, "gap": 8, "align": "center", "children": [
+            {"type": "text", "text": "Keep this stub", "textSize": 13, "color": "$paper", "alpha": 0.75, "weight": 1, "align": "start"},
+            {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "padding": 10, "corner": 8, "color": "$red", "children": [
+              {"type": "text", "text": "BEST PART", "textSize": 12, "bold": true, "color": "$stub"}
+            ]},
+            {"type": "button", "action": "like", "color": "$red"}
+          ]},
+          {"type": "row", "width": 1, "gap": 6, "align": "center", "children": [
+            {"type": "text", "text": "{time}", "textSize": 12, "color": "$paper", "minWidth": 36},
+            {"type": "progress", "style": "segments", "steps": 30, "seek": true, "thickness": 12, "color": "$red", "track": "#33000000", "weight": 1},
+            {"type": "text", "text": "{duration}", "textSize": 12, "color": "$paper", "minWidth": 36}
+          ]},
+          {"type": "row", "width": 1, "arrange": "between", "align": "center", "children": [
+            {"type": "button", "action": "shuffle", "color": "$paper"},
+            {"type": "button", "action": "previous", "size": 56, "color": "$paper"},
+            {"type": "stack", "corner": 48, "color": "$red", "children": [{"type": "button", "action": "play", "size": 60, "color": "$stub"}]},
+            {"type": "button", "action": "next", "size": 56, "color": "$paper"},
+            {"type": "button", "action": "repeat", "color": "$paper"}
+          ]}
+        ]},
+        {"type": "row", "width": 1, "gap": 5, "children": [
+          {"type": "stack", "minHeight": 48, "action": "lyrics", "weight": 1, "corner": 10, "borderWidth": 1, "borderColor": "$line", "color": "$card", "children": [
+            {"type": "text", "text": "Lyrics", "textSize": 13, "bold": true, "color": "$stub"}
+          ]},
+          {"type": "stack", "minHeight": 48, "action": "queue", "weight": 1, "corner": 10, "borderWidth": 1, "borderColor": "$line", "color": "$card", "children": [
+            {"type": "text", "text": "Queue", "textSize": 13, "bold": true, "color": "$stub"}
+          ]},
+          {"type": "stack", "minHeight": 48, "action": "add_to_playlist", "weight": 1, "corner": 10, "borderWidth": 1, "borderColor": "$line", "color": "$card", "children": [
+            {"type": "text", "text": "Save", "textSize": 13, "bold": true, "color": "$stub"}
+          ]},
+          {"type": "stack", "minHeight": 48, "action": "sleep_timer", "weight": 1, "corner": 10, "borderWidth": 1, "borderColor": "$line", "color": "$card", "children": [
+            {"type": "text", "text": "Timer", "textSize": 13, "bold": true, "color": "$stub"}
+          ]},
+          {"type": "stack", "minHeight": 48, "action": "equalizer", "weight": 1, "corner": 10, "borderWidth": 1, "borderColor": "$line", "color": "$card", "children": [
+            {"type": "text", "text": "Sound", "textSize": 13, "bold": true, "color": "$stub"}
+          ]}
+        ]}
+      ]}
+    ],
+    "landscape": [
+      {"type": "row", "x": 0.5, "y": 0.5, "width": 0.94, "height": 0.96, "gap": 18, "children": [
+        {"type": "column", "width": 0.34, "height": 0.94, "arrange": "center", "children": [
+          {"type": "column", "width": 0.32, "padding": 12, "gap": 4, "color": "$stub", "corner": 18, "shrink": true, "enter": {"animation": "tear", "eachSong": true}, "children": [
+            {"type": "text", "text": "ADMIT ONE", "textSize": 12, "bold": true, "color": "$red", "spacing": 0.2},
+            {"type": "artwork", "width": 0.27, "shrink": true},
+            {"type": "row", "width": 0.27, "children": [
+              {"type": "column", "weight": 1, "gap": 0, "children": [
+                {"type": "text", "text": "SEAT", "textSize": 11, "color": "$paper", "alpha": 0.75},
+                {"type": "text", "text": "{index}", "textSize": 21, "bold": true, "color": "$paper"}
+              ]},
+              {"type": "column", "weight": 1, "gap": 0, "children": [
+                {"type": "text", "text": "DOORS", "textSize": 11, "color": "$paper", "alpha": 0.75},
+                {"type": "text", "text": "{time}", "textSize": 21, "bold": true, "color": "$paper"}
+              ]}
+            ]}
+          ]}
+        ]},
+        {"type": "column", "weight": 1, "height": 0.96, "gap": 4, "children": [
+          {"type": "row", "width": 1, "align": "center", "children": [
+            {"type": "button", "action": "collapse", "color": "$stub"},
+            {"type": "text", "text": "TONIGHT ONLY", "textSize": 13, "bold": true, "color": "$gold", "spacing": 0.15, "weight": 1},
+            {"type": "button", "action": "menu", "color": "$stub"}
+          ]},
+          {"type": "spacer"},
+          {"type": "column", "width": 1, "padding": 10, "gap": 2, "color": "$stub", "corner": 18, "children": [
+            {"type": "row", "width": 1, "gap": 8, "align": "center", "children": [
+              {"type": "column", "weight": 1, "align": "start", "gap": 0, "children": [
+                {"type": "text", "text": "{title}", "textSize": 20, "bold": true, "color": "$paper", "align": "start"},
+                {"type": "text", "text": "live: {artist}", "textSize": 14, "color": "$paper", "align": "start"}
+              ]},
+              {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "padding": 10, "corner": 8, "color": "$red", "children": [
+                {"type": "text", "text": "BEST PART", "textSize": 12, "bold": true, "color": "$stub"}
+              ]},
+              {"type": "button", "action": "like", "color": "$red"}
+            ]},
+            {"type": "row", "width": 1, "gap": 6, "align": "center", "children": [
+              {"type": "text", "text": "{time}", "textSize": 12, "color": "$paper", "minWidth": 36},
+              {"type": "progress", "style": "segments", "steps": 30, "seek": true, "thickness": 12, "color": "$red", "track": "#33000000", "weight": 1},
+              {"type": "text", "text": "{duration}", "textSize": 12, "color": "$paper", "minWidth": 36}
+            ]},
+            {"type": "row", "width": 1, "arrange": "between", "align": "center", "children": [
+              {"type": "button", "action": "shuffle", "color": "$paper"},
+              {"type": "button", "action": "previous", "size": 56, "color": "$paper"},
+              {"type": "stack", "corner": 48, "color": "$red", "children": [{"type": "button", "action": "play", "size": 56, "color": "$stub"}]},
+              {"type": "button", "action": "next", "size": 56, "color": "$paper"},
+              {"type": "button", "action": "repeat", "color": "$paper"}
+            ]}
+          ]},
+          {"type": "spacer"},
+          {"type": "row", "width": 1, "gap": 5, "children": [
+            {"type": "stack", "minHeight": 48, "action": "lyrics", "weight": 1, "corner": 10, "borderWidth": 1, "borderColor": "$line", "color": "$card", "children": [
+              {"type": "text", "text": "Lyrics", "textSize": 13, "bold": true, "color": "$stub"}
+            ]},
+            {"type": "stack", "minHeight": 48, "action": "queue", "weight": 1, "corner": 10, "borderWidth": 1, "borderColor": "$line", "color": "$card", "children": [
+              {"type": "text", "text": "Queue", "textSize": 13, "bold": true, "color": "$stub"}
+            ]},
+            {"type": "stack", "minHeight": 48, "action": "add_to_playlist", "weight": 1, "corner": 10, "borderWidth": 1, "borderColor": "$line", "color": "$card", "children": [
+              {"type": "text", "text": "Save", "textSize": 13, "bold": true, "color": "$stub"}
+            ]},
+            {"type": "stack", "minHeight": 48, "action": "sleep_timer", "weight": 1, "corner": 10, "borderWidth": 1, "borderColor": "$line", "color": "$card", "children": [
+              {"type": "text", "text": "Timer", "textSize": 13, "bold": true, "color": "$stub"}
+            ]},
+            {"type": "stack", "minHeight": 48, "action": "equalizer", "weight": 1, "corner": 10, "borderWidth": 1, "borderColor": "$line", "color": "$card", "children": [
+              {"type": "text", "text": "Sound", "textSize": 13, "bold": true, "color": "$stub"}
+            ]}
+          ]}
+        ]}
+      ]}
     ]
   },
 
