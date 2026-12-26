@@ -3,7 +3,7 @@
  "id": "newspaper",
  "name": "The Daily Wave",
  "author": "LastWave",
- "version": "2.1",
+ "version": "2.2",
  "description": "Your music as a broadsheet: blackletter masthead, halftone photo, live lyrics in print, classifieds for a queue. Five editions, 34 settings",
  "preview": "preview.png",
  "theme": {
@@ -399,7 +399,7 @@
       },
       {
        "type": "text",
-       "text": "FILED IN {source} · {codec}",
+       "text": "FILED IN {source} · {clock}",
        "textSize": 10,
        "font": "fonts/SpecialElite-Regular.ttf",
        "color": "$grey",
@@ -626,13 +626,7 @@
          "action": "best_part",
          "when": "bestpart"
         },
-        {
-         "type": "text",
-         "text": "{clock}",
-         "textSize": 12,
-         "font": "fonts/SpecialElite-Regular.ttf",
-         "color": "$grey"
-        }
+        {"type": "stack", "minHeight": 32, "action": "quality", "when": "quality", "children": [{"type": "text", "text": "{qualityformat}", "textSize": 13, "font": "fonts/SpecialElite-Regular.ttf"}]}
        ]
       }
      ]
@@ -1504,6 +1498,7 @@
          }
         ]
        },
+       {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 0, "borderWidth": 1.5, "children": [{"type": "text", "text": "{quality}", "textSize": 12, "font": "fonts/SpecialElite-Regular.ttf"}]}]},
        {
         "type": "row",
         "width": 1,
@@ -1798,7 +1793,7 @@
          },
          {
           "type": "text",
-          "text": "{date}",
+          "text": "{date}, {clock}",
           "textSize": 11,
           "font": "fonts/SpecialElite-Regular.ttf",
           "color": "$grey"
@@ -1935,13 +1930,7 @@
           "action": "best_part",
           "when": "bestpart"
          },
-         {
-          "type": "text",
-          "text": "{clock}",
-          "textSize": 12,
-          "font": "fonts/SpecialElite-Regular.ttf",
-          "color": "$grey"
-         }
+         {"type": "stack", "minHeight": 32, "action": "quality", "when": "quality", "children": [{"type": "text", "text": "{qualityformat}", "textSize": 13, "font": "fonts/SpecialElite-Regular.ttf"}]}
         ]
        }
       ]
@@ -2803,6 +2792,7 @@
           }
          ]
         },
+        {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 0, "borderWidth": 1.5, "children": [{"type": "text", "text": "{quality}", "textSize": 12, "font": "fonts/SpecialElite-Regular.ttf"}]}]},
         {
          "type": "row",
          "width": 1,
