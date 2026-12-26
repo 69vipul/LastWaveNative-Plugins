@@ -3,7 +3,7 @@
   "id": "sample-mosaic",
   "name": "Mosaic",
   "author": "LastWave",
-  "version": "3.1",
+  "version": "3.2",
   "description": "The cover set as stained glass: coloured cells in dark lead that light up with the beat",
   "preview": "preview.png",
 
@@ -61,6 +61,7 @@
           {"type": "progress", "style": "segments", "steps": 28, "seek": true, "thickness": 12, "color": "$accent", "track": "$line", "weight": 1},
           {"type": "text", "text": "{duration}", "textSize": 12, "color": "$soft", "minWidth": 36}
         ]},
+        {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 12, "borderWidth": 1.5, "borderColor": "$soft", "children": [{"type": "text", "text": "{quality}", "textSize": 12, "color": "$soft"}]}]},
         {"type": "row", "width": 1, "gap": 4, "children": [
           {"type": "stack", "weight": 1, "minHeight": 68, "corner": 14, "color": "$card", "children": [{"type": "button", "action": "shuffle"}]},
           {"type": "stack", "weight": 1.2, "minHeight": 68, "corner": 14, "color": "$card", "children": [
@@ -125,6 +126,7 @@
             {"type": "progress", "style": "segments", "steps": 28, "seek": true, "thickness": 12, "color": "$accent", "track": "$line", "weight": 1},
             {"type": "text", "text": "{duration}", "textSize": 12, "color": "$soft", "minWidth": 36}
           ]},
+          {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 12, "borderWidth": 1.5, "borderColor": "$soft", "children": [{"type": "text", "text": "{quality}", "textSize": 12, "color": "$soft"}]}]},
           {"type": "row", "width": 1, "gap": 4, "children": [
             {"type": "stack", "weight": 1, "minHeight": 56, "corner": 14, "color": "$card", "children": [{"type": "button", "action": "shuffle"}]},
             {"type": "stack", "weight": 1.2, "minHeight": 56, "corner": 14, "color": "$card", "children": [
