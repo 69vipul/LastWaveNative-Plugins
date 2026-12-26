@@ -3,7 +3,7 @@
   "id": "pop-cast",
   "name": "Pop Cast",
   "author": "LastWave",
-  "version": "2.1",
+  "version": "2.2",
   "description": "Neo-brutalist pop-art audio studio: thick ink borders, hard shadows, pastel Mint, Buttercup & Lavender cards, custom home deck and 3 player styles.",
   "preview": "preview.png",
   "theme": {
@@ -377,6 +377,7 @@
           {"type": "progress", "style": "$seekstyle", "steps": 28, "thickness": 9, "seek": true, "track": "#66A9A8A2", "weight": 1},
           {"type": "time", "text": "{duration}", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 11, "minWidth": 36}
         ]},
+        {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 24, "borderWidth": 1.5, "children": [{"type": "text", "text": "{quality}", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf"}]}]},
         {"type": "row", "width": 1, "arrange": "evenly", "align": "center", "children": [
           {"type": "button", "action": "shuffle", "image": "icons/shuffle.png", "activeImage": "icons/shuffle-on.png", "size": 48},
           {"type": "button", "action": "previous", "image": "icons/prev.png", "size": 54},
@@ -455,6 +456,7 @@
             {"type": "progress", "style": "$seekstyle", "steps": 28, "thickness": 9, "seek": true, "track": "#66A9A8A2", "weight": 1},
             {"type": "time", "text": "{duration}", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 11, "minWidth": 36}
           ]},
+          {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 24, "borderWidth": 1.5, "children": [{"type": "text", "text": "{quality}", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf"}]}]},
           {"type": "row", "width": 1, "arrange": "evenly", "align": "center", "children": [
             {"type": "button", "action": "shuffle", "image": "icons/shuffle.png", "activeImage": "icons/shuffle-on.png", "size": 48},
             {"type": "button", "action": "previous", "image": "icons/prev.png", "size": 54},
@@ -556,6 +558,7 @@
           {"type": "progress", "style": "segments", "steps": 28, "thickness": 9, "seek": true, "color": "#121212", "track": "#DDD8C8", "weight": 1},
           {"type": "time", "text": "{duration}", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 11, "minWidth": 36, "color": "#121212"}
         ]},
+        {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 24, "borderWidth": 1.5, "borderColor": "#121212", "children": [{"type": "text", "text": "{quality}", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf", "color": "#121212"}]}]},
         {"type": "row", "width": 1, "arrange": "evenly", "align": "center", "children": [
           {"type": "button", "action": "previous", "image": "icons/prev.png", "size": 54},
           {"type": "button", "action": "back_10", "image": "icons/back10.png", "size": 54},
@@ -628,6 +631,7 @@
             {"type": "progress", "style": "segments", "steps": 28, "thickness": 9, "seek": true, "color": "#121212", "track": "#DDD8C8", "weight": 1},
             {"type": "time", "text": "{duration}", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 11, "minWidth": 36, "color": "#121212"}
           ]},
+          {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 24, "borderWidth": 1.5, "borderColor": "#121212", "children": [{"type": "text", "text": "{quality}", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf", "color": "#121212"}]}]},
           {"type": "row", "width": 1, "arrange": "evenly", "align": "center", "children": [
             {"type": "button", "action": "previous", "image": "icons/prev.png", "size": 54},
             {"type": "button", "action": "back_10", "image": "icons/back10.png", "size": 54},
@@ -732,6 +736,7 @@
           {"type": "progress", "style": "knob", "steps": 28, "thickness": 9, "seek": true, "color": "#121212", "track": "#DDD8C8", "weight": 1},
           {"type": "time", "text": "{duration}", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 11, "minWidth": 36, "color": "#121212"}
         ]},
+        {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 24, "borderWidth": 1.5, "borderColor": "#121212", "children": [{"type": "text", "text": "{quality}", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf", "color": "#121212"}]}]},
         {"type": "row", "width": 1, "arrange": "evenly", "align": "center", "children": [
           {"type": "button", "action": "shuffle", "image": "icons/shuffle.png", "activeImage": "icons/shuffle-on.png", "size": 48},
           {"type": "button", "action": "previous", "image": "icons/prev.png", "size": 54},
@@ -798,6 +803,7 @@
             {"type": "progress", "style": "knob", "steps": 28, "thickness": 9, "seek": true, "color": "#121212", "track": "#DDD8C8", "weight": 1},
             {"type": "time", "text": "{duration}", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 11, "minWidth": 36, "color": "#121212"}
           ]},
+          {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 24, "borderWidth": 1.5, "borderColor": "#121212", "children": [{"type": "text", "text": "{quality}", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf", "color": "#121212"}]}]},
           {"type": "row", "width": 1, "arrange": "evenly", "align": "center", "children": [
             {"type": "button", "action": "shuffle", "image": "icons/shuffle.png", "activeImage": "icons/shuffle-on.png", "size": 48},
             {"type": "button", "action": "previous", "image": "icons/prev.png", "size": 54},
