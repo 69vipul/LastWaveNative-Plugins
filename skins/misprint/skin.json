@@ -1,5 +1,5 @@
 {
- "format": 1, "id": "misprint", "name": "Misprint", "author": "LastWave", "version": "1.3",
+ "format": 1, "id": "misprint", "name": "Misprint", "author": "LastWave", "version": "2.0",
  "description": "A two-ink print shop. Covers and Canvas are screen-printed live, the second ink slips on every bass hit, and eight ink pairs recolour the whole app. Three players: The Press, Big Wheel and Billboard",
  "preview": "preview.png",
  "theme": {
@@ -176,6 +176,7 @@
        "children": [
         {"type": "text", "text": "{artist}", "textSize": 17, "color": "$soft", "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "align": "start", "weight": 1},
         {"type": "text", "text": "{codec}", "textSize": 12, "color": "$soft", "font": "fonts/DMMono-Medium.ttf", "when": "lossless"},
+        {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "children": [{"type": "stack", "color": "$spot", "padding": 8, "corner": 2, "rotation": -1.5, "children": [{"type": "text", "text": "BEST PART", "textSize": 13, "color": "$onspot", "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "spacing": 0.04}]}]},
         {
          "type": "stack", "on": {"like": "stamp"},
          "children": [
@@ -365,8 +366,10 @@
               {"type": "vector", "path": "M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z", "viewBox": "0 0 24 24", "color": "$ghost", "width": 0.02}
              ]
             }
-           ]
+           ],
+           "when": "!bestpart"
           },
+          {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "children": [{"type": "stack", "color": "$spot", "padding": 8, "corner": 2, "rotation": -1.5, "children": [{"type": "text", "text": "BEST PART", "textSize": 13, "color": "$onspot", "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "spacing": 0.04}]}]},
           {"type": "spacer", "weight": 1},
           {
            "type": "stack",
@@ -391,6 +394,8 @@
          "type": "row", "width": 1, "align": "center",
          "children": [
           {"type": "text", "text": "{artist}", "textSize": 16, "color": "$soft", "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "align": "start", "weight": 1},
+          {"type": "stack", "children": [{"type": "vector", "path": "M9 11H47V17H9ZM9 23H37V29H9ZM9 35H43V41H9Z", "viewBox": "4 4 48 48", "color": "$ink", "width": 0.03}, {"type": "button", "image": "img/blank.png", "action": "lyrics", "size": 48}]},
+          {"type": "stack", "children": [{"type": "vector", "path": "M9 11H34V17H9ZM9 23H34V29H9ZM9 35H24V41H9ZM40 22L51 29L40 36Z", "viewBox": "4 4 48 48", "color": "$ink", "width": 0.03}, {"type": "button", "image": "img/blank.png", "action": "queue", "size": 48}]},
           {
            "type": "stack", "on": {"like": "stamp"},
            "children": [
@@ -495,8 +500,10 @@
             {"type": "vector", "path": "M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z", "viewBox": "0 0 24 24", "color": "$ghost", "width": 0.02}
            ]
           }
-         ]
+         ],
+         "when": "!bestpart"
         },
+        {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "children": [{"type": "stack", "color": "$spot", "padding": 8, "corner": 2, "rotation": -1.5, "children": [{"type": "text", "text": "BEST PART", "textSize": 13, "color": "$onspot", "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "spacing": 0.04}]}]},
         {"type": "spacer", "weight": 1},
         {
          "type": "stack",
@@ -688,7 +695,9 @@
           {"type": "time", "text": "{duration}", "textSize": 13, "font": "fonts/DMMono-Medium.ttf", "color": "$ink", "width": 0.07}
          ],
          "weight": 1
-        }
+        },
+        {"type": "stack", "children": [{"type": "vector", "path": "M2 28a26 26 0 1 0 52 0a26 26 0 1 0 -52 0Z", "viewBox": "0 0 60 60", "color": "$card", "width": 0.062}, {"type": "vector", "path": "M14.6 23.6L19.6 18.6L30.6 29.6L41.6 18.6L46.6 23.6L30.6 40.6Z", "viewBox": "0 0 60 60", "color": "$spot", "width": 0.056, "animate": "slip"}, {"type": "vector", "path": "M12 21L17 16L28 27L39 16L44 21L28 38Z", "viewBox": "0 0 60 60", "color": "$ink", "width": 0.056}, {"type": "button", "image": "img/blank.png", "action": "collapse", "size": 48}]},
+        {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "children": [{"type": "stack", "color": "$spot", "padding": 8, "corner": 2, "rotation": -1.5, "children": [{"type": "text", "text": "BEST PART", "textSize": 13, "color": "$onspot", "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "spacing": 0.04}]}]}
        ]
       }
      ]
@@ -724,8 +733,10 @@
             {"type": "vector", "path": "M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z", "viewBox": "0 0 24 24", "color": "$ink", "width": 0.02}
            ]
           }
-         ]
+         ],
+         "when": "!bestpart"
         },
+        {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "children": [{"type": "stack", "color": "$spot", "padding": 8, "corner": 2, "rotation": -1.5, "children": [{"type": "text", "text": "BEST PART", "textSize": 13, "color": "$onspot", "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "spacing": 0.04}]}]},
         {"type": "spacer", "weight": 1},
         {
          "type": "stack",
@@ -889,7 +900,9 @@
           {"type": "time", "text": "{duration}", "textSize": 13, "font": "fonts/DMMono-Medium.ttf", "color": "$ink", "width": 0.07}
          ],
          "weight": 1
-        }
+        },
+        {"type": "stack", "children": [{"type": "vector", "path": "M2 28a26 26 0 1 0 52 0a26 26 0 1 0 -52 0Z", "viewBox": "0 0 60 60", "color": "$card", "width": 0.062}, {"type": "vector", "path": "M14.6 23.6L19.6 18.6L30.6 29.6L41.6 18.6L46.6 23.6L30.6 40.6Z", "viewBox": "0 0 60 60", "color": "$spot", "width": 0.056, "animate": "slip"}, {"type": "vector", "path": "M12 21L17 16L28 27L39 16L44 21L28 38Z", "viewBox": "0 0 60 60", "color": "$ink", "width": 0.056}, {"type": "button", "image": "img/blank.png", "action": "collapse", "size": 48}]},
+        {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "children": [{"type": "stack", "color": "$spot", "padding": 8, "corner": 2, "rotation": -1.5, "children": [{"type": "text", "text": "BEST PART", "textSize": 13, "color": "$onspot", "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "spacing": 0.04}]}]}
        ]
       }
      ]
@@ -981,8 +994,10 @@
              {"type": "vector", "path": "M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z", "viewBox": "0 0 24 24", "color": "$ghost", "width": 0.02}
             ]
            }
-          ]
+          ],
+          "when": "!bestpart"
          },
+         {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "children": [{"type": "stack", "color": "$spot", "padding": 8, "corner": 2, "rotation": -1.5, "children": [{"type": "text", "text": "BEST PART", "textSize": 13, "color": "$onspot", "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "spacing": 0.04}]}]},
          {"type": "spacer", "weight": 1},
          {
           "type": "stack",
@@ -1003,7 +1018,7 @@
          {"type": "text", "text": "{title}", "textSize": "$titlesize", "color": "$ink", "font": "fonts/Shrikhand-Regular.ttf", "width": 1, "height": 0.1}
         ]
        },
-       {"type": "text", "text": "{artist}", "textSize": 17, "color": "$soft", "font": "fonts/FamiljenGrotesk-SemiBold.ttf"},
+       {"type": "stack", "color": "$spot", "padding": 5, "corner": 2, "rotation": 1.2, "children": [{"type": "text", "text": "{artist}", "textSize": 15, "color": "$onspot", "font": "fonts/FamiljenGrotesk-SemiBold.ttf"}]},
        {"type": "text", "text": "{time} / {duration}", "textSize": 13, "color": "$ink", "font": "fonts/DMMono-Medium.ttf"},
        {
         "type": "row", "width": 1, "arrange": "between", "align": "center",
@@ -1128,8 +1143,10 @@
              {"type": "vector", "path": "M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z", "viewBox": "0 0 24 24", "color": "$ghost", "width": 0.02}
             ]
            }
-          ]
+          ],
+          "when": "!bestpart"
          },
+         {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "children": [{"type": "stack", "color": "$spot", "padding": 8, "corner": 2, "rotation": -1.5, "children": [{"type": "text", "text": "BEST PART", "textSize": 13, "color": "$onspot", "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "spacing": 0.04}]}]},
          {"type": "spacer", "weight": 1},
          {
           "type": "stack",
@@ -1150,7 +1167,7 @@
          {"type": "text", "text": "{title}", "textSize": 22, "color": "$ink", "font": "fonts/Shrikhand-Regular.ttf", "width": 1, "height": 0.16}
         ]
        },
-       {"type": "text", "text": "{artist}", "textSize": 15, "color": "$soft", "font": "fonts/FamiljenGrotesk-SemiBold.ttf"},
+       {"type": "stack", "color": "$spot", "padding": 5, "corner": 2, "rotation": 1.2, "children": [{"type": "text", "text": "{artist}", "textSize": 15, "color": "$onspot", "font": "fonts/FamiljenGrotesk-SemiBold.ttf"}]},
        {"type": "text", "text": "{time} / {duration}", "textSize": 13, "color": "$ink", "font": "fonts/DMMono-Medium.ttf"},
        {
         "type": "row", "width": 1, "arrange": "evenly", "align": "center",
@@ -1256,8 +1273,10 @@
              {"type": "vector", "path": "M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z", "viewBox": "0 0 24 24", "color": "$ghost", "width": 0.02}
             ]
            }
-          ]
+          ],
+          "when": "!bestpart"
          },
+         {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "children": [{"type": "stack", "color": "$spot", "padding": 8, "corner": 2, "rotation": -1.5, "children": [{"type": "text", "text": "BEST PART", "textSize": 13, "color": "$onspot", "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "spacing": 0.04}]}]},
          {"type": "spacer", "weight": 1},
          {
           "type": "stack",
@@ -1449,7 +1468,9 @@
            {"type": "time", "text": "{duration}", "textSize": 13, "font": "fonts/DMMono-Medium.ttf", "color": "$ink", "width": 0.07}
           ],
           "weight": 1
-         }
+         },
+         {"type": "stack", "children": [{"type": "vector", "path": "M2 28a26 26 0 1 0 52 0a26 26 0 1 0 -52 0Z", "viewBox": "0 0 60 60", "color": "$card", "width": 0.062}, {"type": "vector", "path": "M14.6 23.6L19.6 18.6L30.6 29.6L41.6 18.6L46.6 23.6L30.6 40.6Z", "viewBox": "0 0 60 60", "color": "$spot", "width": 0.056, "animate": "slip"}, {"type": "vector", "path": "M12 21L17 16L28 27L39 16L44 21L28 38Z", "viewBox": "0 0 60 60", "color": "$ink", "width": 0.056}, {"type": "button", "image": "img/blank.png", "action": "collapse", "size": 48}]},
+         {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "children": [{"type": "stack", "color": "$spot", "padding": 8, "corner": 2, "rotation": -1.5, "children": [{"type": "text", "text": "BEST PART", "textSize": 13, "color": "$onspot", "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "spacing": 0.04}]}]}
         ]
        }
       ]
@@ -1485,8 +1506,10 @@
              {"type": "vector", "path": "M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z", "viewBox": "0 0 24 24", "color": "$ink", "width": 0.02}
             ]
            }
-          ]
+          ],
+          "when": "!bestpart"
          },
+         {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "children": [{"type": "stack", "color": "$spot", "padding": 8, "corner": 2, "rotation": -1.5, "children": [{"type": "text", "text": "BEST PART", "textSize": 13, "color": "$onspot", "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "spacing": 0.04}]}]},
          {"type": "spacer", "weight": 1},
          {
           "type": "stack",
@@ -1650,7 +1673,9 @@
            {"type": "time", "text": "{duration}", "textSize": 13, "font": "fonts/DMMono-Medium.ttf", "color": "$ink", "width": 0.07}
           ],
           "weight": 1
-         }
+         },
+         {"type": "stack", "children": [{"type": "vector", "path": "M2 28a26 26 0 1 0 52 0a26 26 0 1 0 -52 0Z", "viewBox": "0 0 60 60", "color": "$card", "width": 0.062}, {"type": "vector", "path": "M14.6 23.6L19.6 18.6L30.6 29.6L41.6 18.6L46.6 23.6L30.6 40.6Z", "viewBox": "0 0 60 60", "color": "$spot", "width": 0.056, "animate": "slip"}, {"type": "vector", "path": "M12 21L17 16L28 27L39 16L44 21L28 38Z", "viewBox": "0 0 60 60", "color": "$ink", "width": 0.056}, {"type": "button", "image": "img/blank.png", "action": "collapse", "size": 48}]},
+         {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "children": [{"type": "stack", "color": "$spot", "padding": 8, "corner": 2, "rotation": -1.5, "children": [{"type": "text", "text": "BEST PART", "textSize": 13, "color": "$onspot", "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "spacing": 0.04}]}]}
         ]
        }
       ]
@@ -1766,6 +1791,7 @@
           "children": [{"type": "text", "text": "{artist}", "textSize": 16, "color": "$onspot", "font": "fonts/FamiljenGrotesk-SemiBold.ttf"}]
          },
          {"type": "spacer", "weight": 1},
+         {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "children": [{"type": "stack", "color": "$spot", "padding": 8, "corner": 2, "rotation": -1.5, "children": [{"type": "text", "text": "BEST PART", "textSize": 13, "color": "$onspot", "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "spacing": 0.04}]}]},
          {
           "type": "stack", "on": {"like": "stamp"},
           "children": [
@@ -1954,8 +1980,10 @@
              {"type": "vector", "path": "M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z", "viewBox": "0 0 24 24", "color": "$ghost", "width": 0.02}
             ]
            }
-          ]
+          ],
+          "when": "!bestpart"
          },
+         {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "children": [{"type": "stack", "color": "$spot", "padding": 8, "corner": 2, "rotation": -1.5, "children": [{"type": "text", "text": "BEST PART", "textSize": 13, "color": "$onspot", "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "spacing": 0.04}]}]},
          {"type": "spacer", "weight": 1},
          {
           "type": "stack",
@@ -1986,6 +2014,8 @@
           "children": [{"type": "text", "text": "{artist}", "textSize": 15, "color": "$onspot", "font": "fonts/FamiljenGrotesk-SemiBold.ttf"}]
          },
          {"type": "spacer", "weight": 1},
+         {"type": "stack", "children": [{"type": "vector", "path": "M9 11H47V17H9ZM9 23H37V29H9ZM9 35H43V41H9Z", "viewBox": "4 4 48 48", "color": "$ink", "width": 0.03}, {"type": "button", "image": "img/blank.png", "action": "lyrics", "size": 48}]},
+         {"type": "stack", "children": [{"type": "vector", "path": "M9 11H34V17H9ZM9 23H34V29H9ZM9 35H24V41H9ZM40 22L51 29L40 36Z", "viewBox": "4 4 48 48", "color": "$ink", "width": 0.03}, {"type": "button", "image": "img/blank.png", "action": "queue", "size": 48}]},
          {
           "type": "stack", "on": {"like": "stamp"},
           "children": [
@@ -2106,8 +2136,10 @@
              {"type": "vector", "path": "M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z", "viewBox": "0 0 24 24", "color": "$ghost", "width": 0.02}
             ]
            }
-          ]
+          ],
+          "when": "!bestpart"
          },
+         {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "children": [{"type": "stack", "color": "$spot", "padding": 8, "corner": 2, "rotation": -1.5, "children": [{"type": "text", "text": "BEST PART", "textSize": 13, "color": "$onspot", "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "spacing": 0.04}]}]},
          {"type": "spacer", "weight": 1},
          {
           "type": "stack",
@@ -2299,7 +2331,9 @@
            {"type": "time", "text": "{duration}", "textSize": 13, "font": "fonts/DMMono-Medium.ttf", "color": "$ink", "width": 0.07}
           ],
           "weight": 1
-         }
+         },
+         {"type": "stack", "children": [{"type": "vector", "path": "M2 28a26 26 0 1 0 52 0a26 26 0 1 0 -52 0Z", "viewBox": "0 0 60 60", "color": "$card", "width": 0.062}, {"type": "vector", "path": "M14.6 23.6L19.6 18.6L30.6 29.6L41.6 18.6L46.6 23.6L30.6 40.6Z", "viewBox": "0 0 60 60", "color": "$spot", "width": 0.056, "animate": "slip"}, {"type": "vector", "path": "M12 21L17 16L28 27L39 16L44 21L28 38Z", "viewBox": "0 0 60 60", "color": "$ink", "width": 0.056}, {"type": "button", "image": "img/blank.png", "action": "collapse", "size": 48}]},
+         {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "children": [{"type": "stack", "color": "$spot", "padding": 8, "corner": 2, "rotation": -1.5, "children": [{"type": "text", "text": "BEST PART", "textSize": 13, "color": "$onspot", "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "spacing": 0.04}]}]}
         ]
        }
       ]
@@ -2335,8 +2369,10 @@
              {"type": "vector", "path": "M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z", "viewBox": "0 0 24 24", "color": "$ink", "width": 0.02}
             ]
            }
-          ]
+          ],
+          "when": "!bestpart"
          },
+         {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "children": [{"type": "stack", "color": "$spot", "padding": 8, "corner": 2, "rotation": -1.5, "children": [{"type": "text", "text": "BEST PART", "textSize": 13, "color": "$onspot", "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "spacing": 0.04}]}]},
          {"type": "spacer", "weight": 1},
          {
           "type": "stack",
@@ -2500,7 +2536,9 @@
            {"type": "time", "text": "{duration}", "textSize": 13, "font": "fonts/DMMono-Medium.ttf", "color": "$ink", "width": 0.07}
           ],
           "weight": 1
-         }
+         },
+         {"type": "stack", "children": [{"type": "vector", "path": "M2 28a26 26 0 1 0 52 0a26 26 0 1 0 -52 0Z", "viewBox": "0 0 60 60", "color": "$card", "width": 0.062}, {"type": "vector", "path": "M14.6 23.6L19.6 18.6L30.6 29.6L41.6 18.6L46.6 23.6L30.6 40.6Z", "viewBox": "0 0 60 60", "color": "$spot", "width": 0.056, "animate": "slip"}, {"type": "vector", "path": "M12 21L17 16L28 27L39 16L44 21L28 38Z", "viewBox": "0 0 60 60", "color": "$ink", "width": 0.056}, {"type": "button", "image": "img/blank.png", "action": "collapse", "size": 48}]},
+         {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "children": [{"type": "stack", "color": "$spot", "padding": 8, "corner": 2, "rotation": -1.5, "children": [{"type": "text", "text": "BEST PART", "textSize": 13, "color": "$onspot", "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "spacing": 0.04}]}]}
         ]
        }
       ]
