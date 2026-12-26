@@ -3,7 +3,7 @@
  "id": "pixel-night",
  "name": "Pixel Night",
  "author": "LastWave",
- "version": "2.0",
+ "version": "2.1",
  "description": "A night in an 8-bit town: covers play on a CRT television, lyrics in an RPG dialog box, progress as an XP bar. Three players: Living room, Drive-in and Pocket",
  "preview": "preview.png",
  "theme": {
@@ -1725,7 +1725,8 @@
              "image": "icons/details.png",
              "action": "lyrics_source",
              "size": 24
-            }
+            },
+            {"type": "button", "image": "icons/share.png", "action": "lyrics_share", "size": 24, "when": "lyrics"}
            ]
           },
           {
@@ -2126,7 +2127,8 @@
              "image": "icons/details.png",
              "action": "lyrics_source",
              "size": 24
-            }
+            },
+            {"type": "button", "image": "icons/share.png", "action": "lyrics_share", "size": 24, "when": "lyrics"}
            ]
           },
           {
@@ -4401,7 +4403,8 @@
               "image": "icons/details.png",
               "action": "lyrics_source",
               "size": 24
-             }
+             },
+             {"type": "button", "image": "icons/share.png", "action": "lyrics_share", "size": 24, "when": "lyrics"}
             ]
            },
            {
@@ -4802,7 +4805,8 @@
               "image": "icons/details.png",
               "action": "lyrics_source",
               "size": 24
-             }
+             },
+             {"type": "button", "image": "icons/share.png", "action": "lyrics_share", "size": 24, "when": "lyrics"}
             ]
            },
            {
@@ -7098,7 +7102,8 @@
               "image": "icons/details.png",
               "action": "lyrics_source",
               "size": 24
-             }
+             },
+             {"type": "button", "image": "icons/share.png", "action": "lyrics_share", "size": 24, "when": "lyrics"}
             ]
            },
            {
@@ -7499,7 +7504,8 @@
               "image": "icons/details.png",
               "action": "lyrics_source",
               "size": 24
-             }
+             },
+             {"type": "button", "image": "icons/share.png", "action": "lyrics_share", "size": 24, "when": "lyrics"}
             ]
            },
            {
