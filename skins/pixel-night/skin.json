@@ -3,7 +3,7 @@
  "id": "pixel-night",
  "name": "Pixel Night",
  "author": "LastWave",
- "version": "2.1",
+ "version": "2.2",
  "description": "A night in an 8-bit town: covers play on a CRT television, lyrics in an RPG dialog box, progress as an XP bar. Three players: Living room, Drive-in and Pocket",
  "preview": "preview.png",
  "theme": {
@@ -825,6 +825,7 @@
         }
        ]
       },
+      {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 0, "borderWidth": 1.5, "borderColor": "#F4F1FF", "color": "#D910122A", "children": [{"type": "text", "text": "{quality}", "textSize": 12, "font": "fonts/Silkscreen-Regular.ttf", "color": "#F4F1FF"}]}]},
       {
        "type": "row",
        "width": 1,
@@ -1462,6 +1463,7 @@
           }
          ]
         },
+        {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 0, "borderWidth": 1.5, "borderColor": "#F4F1FF", "color": "#D910122A", "children": [{"type": "text", "text": "{quality}", "textSize": 12, "font": "fonts/Silkscreen-Regular.ttf", "color": "#F4F1FF"}]}]},
         {
          "type": "row",
          "width": 1,
@@ -3564,6 +3566,7 @@
          }
         ]
        },
+       {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 0, "borderWidth": 1.5, "borderColor": "#F4F1FF", "color": "#D910122A", "children": [{"type": "text", "text": "{quality}", "textSize": 12, "font": "fonts/Silkscreen-Regular.ttf", "color": "#F4F1FF"}]}]},
        {
         "type": "row",
         "width": 1,
@@ -4200,7 +4203,8 @@
            }
           ],
           "weight": 1
-         }
+         },
+         {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 0, "borderWidth": 1.5, "borderColor": "#F4F1FF", "color": "#D910122A", "children": [{"type": "text", "text": "{quality}", "textSize": 12, "font": "fonts/Silkscreen-Regular.ttf", "color": "#F4F1FF"}]}]}
         ]
        }
       ]
@@ -5897,6 +5901,7 @@
           "when": "!bestpart"
          },
          {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "weight": 1, "children": [{"type": "stack", "color": "#FFD866", "padding": 8, "children": [{"type": "text", "text": "BEST PART", "textSize": 11, "color": "#17102E", "font": "fonts/Silkscreen-Regular.ttf"}]}]},
+         {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 0, "borderWidth": 1.5, "borderColor": "#F4F1FF", "children": [{"type": "text", "text": "{qualityformat}", "textSize": 12, "font": "fonts/Silkscreen-Regular.ttf", "color": "#F4F1FF"}]}]},
          {
           "type": "button",
           "image": "icons/more.png",
@@ -6868,6 +6873,7 @@
         ],
         "weight": 1
        },
+       {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 0, "borderWidth": 1.5, "borderColor": "#F4F1FF", "color": "#D910122A", "children": [{"type": "text", "text": "{quality}", "textSize": 12, "font": "fonts/Silkscreen-Regular.ttf", "color": "#F4F1FF"}]}]},
        {
         "type": "button",
         "image": "img/key-shuffle.png",
