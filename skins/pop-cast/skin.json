@@ -388,6 +388,7 @@
           {"type": "stack", "weight": 1, "minHeight": 48, "padding": 8, "color": "#FFFFFF", "borderWidth": 2, "borderColor": "#121212", "corner": 24, "action": "lyrics", "children": [
             {"type": "text", "text": "LYRICS", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf", "color": "#121212"}
           ]},
+          {"type": "stack", "weight": 1, "minHeight": 48, "padding": 8, "color": "#FFFFFF", "borderWidth": 2, "borderColor": "#121212", "corner": 24, "action": "lyrics_share", "children": [{"type": "text", "text": "SHARE", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf", "color": "#121212"}], "when": "lyrics"},
           {"type": "stack", "weight": 1, "minHeight": 48, "padding": 8, "color": "#B9B8FF", "borderWidth": 2, "borderColor": "#121212", "corner": 24, "action": "queue", "children": [
             {"type": "text", "text": "QUEUE", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf", "color": "#121212"}
           ]},
@@ -465,6 +466,7 @@
             {"type": "stack", "weight": 1, "minHeight": 48, "padding": 8, "color": "#FFFFFF", "borderWidth": 2, "borderColor": "#121212", "corner": 24, "action": "lyrics", "children": [
               {"type": "text", "text": "LYRICS", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf", "color": "#121212"}
             ]},
+            {"type": "stack", "weight": 1, "minHeight": 48, "padding": 8, "color": "#FFFFFF", "borderWidth": 2, "borderColor": "#121212", "corner": 24, "action": "lyrics_share", "children": [{"type": "text", "text": "SHARE", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf", "color": "#121212"}], "when": "lyrics"},
             {"type": "stack", "weight": 1, "minHeight": 48, "padding": 8, "color": "#B9B8FF", "borderWidth": 2, "borderColor": "#121212", "corner": 24, "action": "queue", "children": [
               {"type": "text", "text": "QUEUE", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf", "color": "#121212"}
             ]},
@@ -741,6 +743,7 @@
           {"type": "stack", "weight": 1, "minHeight": 48, "padding": 8, "color": "#FFFFFF", "borderWidth": 2, "borderColor": "#121212", "corner": 24, "action": "lyrics", "children": [
             {"type": "text", "text": "LYRICS", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf", "color": "#121212"}
           ]},
+          {"type": "stack", "weight": 1, "minHeight": 48, "padding": 8, "color": "#FFFFFF", "borderWidth": 2, "borderColor": "#121212", "corner": 24, "action": "lyrics_share", "children": [{"type": "text", "text": "SHARE", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf", "color": "#121212"}], "when": "lyrics"},
           {"type": "stack", "weight": 1, "minHeight": 48, "padding": 8, "color": "#B9B8FF", "borderWidth": 2, "borderColor": "#121212", "corner": 24, "action": "queue", "children": [
             {"type": "text", "text": "QUEUE", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf", "color": "#121212"}
           ]},
@@ -806,6 +809,7 @@
             {"type": "stack", "weight": 1, "minHeight": 48, "padding": 8, "color": "#FFFFFF", "borderWidth": 2, "borderColor": "#121212", "corner": 24, "action": "lyrics", "children": [
               {"type": "text", "text": "LYRICS", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf", "color": "#121212"}
             ]},
+            {"type": "stack", "weight": 1, "minHeight": 48, "padding": 8, "color": "#FFFFFF", "borderWidth": 2, "borderColor": "#121212", "corner": 24, "action": "lyrics_share", "children": [{"type": "text", "text": "SHARE", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf", "color": "#121212"}], "when": "lyrics"},
             {"type": "stack", "weight": 1, "minHeight": 48, "padding": 8, "color": "#B9B8FF", "borderWidth": 2, "borderColor": "#121212", "corner": 24, "action": "queue", "children": [
               {"type": "text", "text": "QUEUE", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf", "color": "#121212"}
             ]},
