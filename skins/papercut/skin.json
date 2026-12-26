@@ -1,5 +1,5 @@
 {
- "format": 1, "id": "papercut", "name": "Papercut", "author": "LastWave", "version": "2.1",
+ "format": 1, "id": "papercut", "name": "Papercut", "author": "LastWave", "version": "2.2",
  "description": "A living paper collage. Hills, suns and seaweed cut from the cover's own colours move with the music, and a paper boat sails through every song. Three players: Pop-Up Book, Scissors and Light Box",
  "preview": "preview.png",
  "theme": {
@@ -129,6 +129,7 @@
        "type": "row", "width": 1, "gap": 8, "align": "center",
        "children": [
         {"type": "text", "text": "{artist}", "textSize": 18, "color": "$soft", "font": "fonts/Gabarito-SemiBold.ttf", "align": "start", "weight": 1},
+        {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 22, "borderWidth": 1.5, "borderColor": "$soft", "children": [{"type": "text", "text": "{qualityformat}", "textSize": 12, "font": "fonts/Gabarito-SemiBold.ttf", "color": "$soft"}]}]},
         {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "children": [{"type": "stack", "color": "$ink", "padding": 9, "corner": 22, "children": [{"type": "text", "text": "Best part", "textSize": 14, "color": "$paper", "font": "fonts/Gabarito-SemiBold.ttf"}]}]},
         {
          "type": "stack", "on": {"like": "heart"},
@@ -350,6 +351,7 @@
        "type": "row", "width": 1, "gap": 8, "align": "center",
        "children": [
         {"type": "text", "text": "{artist}", "textSize": 16, "color": "$soft", "font": "fonts/Gabarito-SemiBold.ttf", "align": "start", "weight": 1},
+        {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 22, "borderWidth": 1.5, "borderColor": "$soft", "children": [{"type": "text", "text": "{qualityformat}", "textSize": 12, "font": "fonts/Gabarito-SemiBold.ttf", "color": "$soft"}]}]},
         {"type": "stack", "children": [{"type": "vector", "path": "M51 33Q61.43 46.02 44.85 47.85Q43.02 64.43 30 54Q16.98 64.43 15.15 47.85Q-1.43 46.02 9 33Q-1.43 19.98 15.15 18.15Q16.98 1.57 30 12Q43.02 1.57 44.85 18.15Q61.43 19.98 51 33Z", "viewBox": "0 0 60 60", "color": "#40140C28", "width": 0.06}, {"type": "vector", "path": "M51 30Q61.43 43.02 44.85 44.85Q43.02 61.43 30 51Q16.98 61.43 15.15 44.85Q-1.43 43.02 9 30Q-1.43 16.98 15.15 15.15Q16.98 -1.43 30 9Q43.02 -1.43 44.85 15.15Q61.43 16.98 51 30Z", "viewBox": "0 0 60 60", "color": "$cb", "width": 0.06}, {"type": "vector", "path": "M4 6H20M4 11H15M4 16H18M4 21H11", "viewBox": "0 0 24 24", "color": "#231A35", "width": 0.0276, "stroke": 2.4}, {"type": "button", "image": "img/blank.png", "action": "lyrics", "size": 48}]},
         {"type": "stack", "children": [{"type": "vector", "path": "M30 8C42 6 55 14 56 28C57 42 50 57 33 58.5C17 60 5 50 4.5 35C4 20 16 10 30 8Z", "viewBox": "0 0 60 60", "color": "#40140C28", "width": 0.06}, {"type": "vector", "path": "M30 5C42 3 55 11 56 25C57 39 50 54 33 55.500C17 57 5 47 4.500 32C4 17 16 7 30 5Z", "viewBox": "0 0 60 60", "color": "$cd", "width": 0.06}, {"type": "vector", "path": "M4 6H20M4 12H12M4 18H12M16 12L21 15L16 18Z", "viewBox": "0 0 24 24", "color": "#231A35", "width": 0.0276, "stroke": 2.4}, {"type": "button", "image": "img/blank.png", "action": "queue", "size": 48}]},
         {
@@ -1022,6 +1024,7 @@
          {"type": "seekbar", "weight": 1}
         ]
        },
+       {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 22, "borderWidth": 1.5, "borderColor": "$soft", "children": [{"type": "text", "text": "{quality}", "textSize": 12, "font": "fonts/Gabarito-SemiBold.ttf", "color": "$soft"}]}]},
        {
         "type": "row", "width": 1, "arrange": "between", "align": "center",
         "children": [
@@ -1178,6 +1181,7 @@
         "type": "row", "width": 1, "gap": 8, "align": "center",
         "children": [
          {"type": "text", "text": "{artist}", "textSize": 16, "color": "$soft", "font": "fonts/Gabarito-SemiBold.ttf", "align": "start", "weight": 1},
+         {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 22, "borderWidth": 1.5, "borderColor": "$soft", "children": [{"type": "text", "text": "{qualityformat}", "textSize": 12, "font": "fonts/Gabarito-SemiBold.ttf", "color": "$soft"}]}]},
          {"type": "stack", "children": [{"type": "vector", "path": "M51 33Q61.43 46.02 44.85 47.85Q43.02 64.43 30 54Q16.98 64.43 15.15 47.85Q-1.43 46.02 9 33Q-1.43 19.98 15.15 18.15Q16.98 1.57 30 12Q43.02 1.57 44.85 18.15Q61.43 19.98 51 33Z", "viewBox": "0 0 60 60", "color": "#40140C28", "width": 0.06}, {"type": "vector", "path": "M51 30Q61.43 43.02 44.85 44.85Q43.02 61.43 30 51Q16.98 61.43 15.15 44.85Q-1.43 43.02 9 30Q-1.43 16.98 15.15 15.15Q16.98 -1.43 30 9Q43.02 -1.43 44.85 15.15Q61.43 16.98 51 30Z", "viewBox": "0 0 60 60", "color": "$cb", "width": 0.06}, {"type": "vector", "path": "M4 6H20M4 11H15M4 16H18M4 21H11", "viewBox": "0 0 24 24", "color": "#231A35", "width": 0.0276, "stroke": 2.4}, {"type": "button", "image": "img/blank.png", "action": "lyrics", "size": 48}]},
          {"type": "stack", "children": [{"type": "vector", "path": "M30 8C42 6 55 14 56 28C57 42 50 57 33 58.5C17 60 5 50 4.5 35C4 20 16 10 30 8Z", "viewBox": "0 0 60 60", "color": "#40140C28", "width": 0.06}, {"type": "vector", "path": "M30 5C42 3 55 11 56 25C57 39 50 54 33 55.500C17 57 5 47 4.500 32C4 17 16 7 30 5Z", "viewBox": "0 0 60 60", "color": "$cd", "width": 0.06}, {"type": "vector", "path": "M4 6H20M4 12H12M4 18H12M16 12L21 15L16 18Z", "viewBox": "0 0 24 24", "color": "#231A35", "width": 0.0276, "stroke": 2.4}, {"type": "button", "image": "img/blank.png", "action": "queue", "size": 48}]},
          {
@@ -1835,6 +1839,7 @@
          {"type": "text", "text": "{duration}", "textSize": 14, "color": "$soft", "font": "fonts/Gabarito-SemiBold.ttf", "width": 0.12}
         ]
        },
+       {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 22, "borderWidth": 1.5, "borderColor": "$soft", "children": [{"type": "text", "text": "{quality}", "textSize": 12, "font": "fonts/Gabarito-SemiBold.ttf", "color": "$soft"}]}]},
        {
         "type": "row", "width": 1, "arrange": "between", "align": "center",
         "children": [
@@ -2034,6 +2039,7 @@
         "type": "row", "width": 1, "gap": 8, "align": "center",
         "children": [
          {"type": "text", "text": "{artist}", "textSize": 16, "color": "$soft", "font": "fonts/Gabarito-SemiBold.ttf", "align": "start", "weight": 1},
+         {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 22, "borderWidth": 1.5, "borderColor": "$soft", "children": [{"type": "text", "text": "{qualityformat}", "textSize": 12, "font": "fonts/Gabarito-SemiBold.ttf", "color": "$soft"}]}]},
          {"type": "stack", "children": [{"type": "vector", "path": "M51 33Q61.43 46.02 44.85 47.85Q43.02 64.43 30 54Q16.98 64.43 15.15 47.85Q-1.43 46.02 9 33Q-1.43 19.98 15.15 18.15Q16.98 1.57 30 12Q43.02 1.57 44.85 18.15Q61.43 19.98 51 33Z", "viewBox": "0 0 60 60", "color": "#40140C28", "width": 0.06}, {"type": "vector", "path": "M51 30Q61.43 43.02 44.85 44.85Q43.02 61.43 30 51Q16.98 61.43 15.15 44.85Q-1.43 43.02 9 30Q-1.43 16.98 15.15 15.15Q16.98 -1.43 30 9Q43.02 -1.43 44.85 15.15Q61.43 16.98 51 30Z", "viewBox": "0 0 60 60", "color": "$cb", "width": 0.06}, {"type": "vector", "path": "M4 6H20M4 11H15M4 16H18M4 21H11", "viewBox": "0 0 24 24", "color": "#231A35", "width": 0.0276, "stroke": 2.4}, {"type": "button", "image": "img/blank.png", "action": "lyrics", "size": 48}]},
          {"type": "stack", "children": [{"type": "vector", "path": "M30 8C42 6 55 14 56 28C57 42 50 57 33 58.5C17 60 5 50 4.5 35C4 20 16 10 30 8Z", "viewBox": "0 0 60 60", "color": "#40140C28", "width": 0.06}, {"type": "vector", "path": "M30 5C42 3 55 11 56 25C57 39 50 54 33 55.500C17 57 5 47 4.500 32C4 17 16 7 30 5Z", "viewBox": "0 0 60 60", "color": "$cd", "width": 0.06}, {"type": "vector", "path": "M4 6H20M4 12H12M4 18H12M16 12L21 15L16 18Z", "viewBox": "0 0 24 24", "color": "#231A35", "width": 0.0276, "stroke": 2.4}, {"type": "button", "image": "img/blank.png", "action": "queue", "size": 48}]},
          {
