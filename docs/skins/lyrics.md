@@ -100,7 +100,7 @@ options: translation, romanization, text size, timing, source and sharing. Their
 |---|---|
 | `translate`, `romanize` | turns that line on or off |
 | `lyrics_options` | opens the options |
-| `lyrics_share` | shares the lyrics |
+| `lyrics_share` | shares picked lines as a card, or as a karaoke video or GIF with the song; put it beside your lyrics with `"when": "lyrics"` |
 
 ## Lyrics in text elements
 
