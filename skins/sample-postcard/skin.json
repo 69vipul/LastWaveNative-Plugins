@@ -3,7 +3,7 @@
   "id": "sample-postcard",
   "name": "Postcard",
   "author": "LastWave",
-  "version": "3.1",
+  "version": "3.2",
   "description": "A card sent from the song: the cover as the photo, the track number on the stamp, and a wavy postmark that moves with the music",
   "preview": "preview.png",
 
@@ -42,6 +42,7 @@
         {"type": "spacer"},
         {"type": "row", "width": 1, "gap": 16, "align": "center", "children": [
           {"type": "visualizer", "weight": 1},
+          {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 4, "borderWidth": 1.5, "children": [{"type": "text", "text": "{qualityformat}", "textSize": 12}]}]},
           {"type": "column", "minWidth": 56, "padding": 6, "color": "$stamp", "corner": 2, "borderWidth": 2, "borderColor": "$accent", "rotation": 3, "children": [
             {"type": "text", "text": "{index}", "textSize": 20, "bold": true, "color": "$accent"},
             {"type": "text", "text": "POST", "textSize": 9, "color": "$accent"}
@@ -113,6 +114,7 @@
             {"type": "progress", "style": "knob", "seek": true, "thickness": 3, "color": "$accent", "track": "$line", "weight": 1},
             {"type": "text", "text": "{duration}", "textSize": 12, "minWidth": 36}
           ]},
+          {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 4, "borderWidth": 1.5, "children": [{"type": "text", "text": "{quality}", "textSize": 12}]}]},
           {"type": "row", "width": 1, "arrange": "between", "align": "center", "children": [
             {"type": "button", "action": "shuffle"},
             {"type": "button", "action": "previous", "size": 56},
