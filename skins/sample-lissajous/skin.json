@@ -3,7 +3,7 @@
   "id": "sample-lissajous",
   "name": "Lissajous",
   "author": "LastWave",
-  "version": "2.0",
+  "version": "3.0",
   "description": "A looping curve whose shape is picked by each song and swells with the beat, drawn by the skin's own code",
   "code": { "file": "code/lissajous.dex", "class": "com.lastwave.samples.LissajousSkin" },
   "theme": {
@@ -21,22 +21,104 @@
     "foreground": "$ink",
     "accent": "$accent",
     "elements": [
-      { "type": "column", "x": 0.5, "y": 0.5, "width": 0.92, "height": 0.97, "gap": 8, "children": [
-        { "type": "row", "width": 0.88, "arrange": "between", "children": [
-          { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "collapse", "children": [ { "type": "text", "text": "Close", "textSize": 15 } ] },
-          { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "lyrics", "children": [ { "type": "text", "text": "Lyrics", "textSize": 15 } ] },
-          { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "queue", "children": [ { "type": "text", "text": "Queue", "textSize": 15 } ] }
-        ] },
-        { "type": "surface", "width": 0.84, "maxWidth": 480, "shrink": true, "text": "A curve drawn from the song" },
-        { "type": "spacer" },
-        {"type": "lyrics", "width": 0.84, "height": 0.13, "when": "singing", "lyrics": {"style": "custom", "weight": 700, "textSize": 20, "align": "center", "anchor": 0.5, "gap": 8, "past": {"color": "$soft", "opacity": 0.5}, "current": {"color": "$ink"}, "next": {"color": "$soft", "opacity": 0.7}, "unsung": "$soft", "fade": 0.3}},
-        { "type": "spacer" },
-        { "type": "text", "text": "{code.ratio}", "textSize": 13, "alpha": 0.7 },
-        { "type": "title", "width": 0.88 },
-        { "type": "seekbar", "width": 0.88 },
-        { "type": "controls", "width": 0.88 }
-      ] }
-    ]
+      {"type": "column", "x": 0.5, "y": 0.5, "width": 0.88, "height": 0.97, "gap": 6, "children": [
+        {"type": "row", "width": 1, "align": "center", "children": [
+          {"type": "button", "action": "collapse", "size": 44},
+          {"type": "text", "text": "{code.ratio}", "textSize": 13, "color": "$soft", "weight": 1},
+          {"type": "button", "action": "menu", "size": 44}
+        ]},
+        {"type": "stack", "shrink": true, "children": [
+          {"type": "artwork", "width": 0.47, "alpha": 0.55},
+          {"type": "surface", "width": 0.84, "text": "A curve drawn from the song"}
+        ]},
+        {"type": "spacer"},
+        {"type": "lyrics", "width": 0.88, "height": 0.12, "when": "singing", "shrink": true, "lyrics": {"style": "custom", "weight": 700, "textSize": 20, "align": "center", "anchor": 0.5, "gap": 8, "past": {"color": "$soft", "opacity": 0.5}, "current": {"color": "$ink"}, "next": {"color": "$soft", "opacity": 0.7}, "unsung": "$soft", "fade": 0.3}},
+        {"type": "spacer"},
+        {"type": "row", "width": 1, "gap": 8, "align": "center", "children": [
+          {"type": "column", "weight": 1, "align": "start", "gap": 2, "children": [
+            {"type": "text", "text": "{title}", "textSize": 24, "bold": true, "align": "start"},
+            {"type": "text", "text": "{artist}", "textSize": 15, "align": "start", "color": "$soft"}
+          ]},
+          {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "padding": 12, "corner": 24, "borderWidth": 1, "borderColor": "$accent", "children": [
+            {"type": "text", "text": "Best part", "textSize": 13, "bold": true, "color": "$accent"}
+          ]},
+          {"type": "button", "action": "like"}
+        ]},
+        {"type": "column", "width": 1, "gap": 0, "children": [
+          {"type": "progress", "style": "knob", "seek": true, "thickness": 3, "color": "$accent", "track": "$line", "width": 1},
+          {"type": "row", "width": 1, "arrange": "between", "children": [
+            {"type": "text", "text": "{time}", "textSize": 12, "color": "$soft"},
+            {"type": "text", "text": "{duration}", "textSize": 12, "color": "$soft"}
+          ]}
+        ]},
+        {"type": "row", "width": 1, "arrange": "between", "align": "center", "children": [
+          {"type": "button", "action": "shuffle", "size": 44},
+          {"type": "button", "action": "previous", "size": 56},
+          {"type": "stack", "corner": 48, "borderWidth": 2, "borderColor": "$accent", "color": "$card", "children": [
+            {"type": "button", "action": "play", "size": 72}
+          ]},
+          {"type": "button", "action": "next", "size": 56},
+          {"type": "button", "action": "repeat", "size": 44}
+        ]},
+        {"type": "row", "width": 1, "arrange": "between", "padding": 2, "corner": 26, "color": "$card", "children": [
+          {"type": "button", "action": "lyrics", "size": 40, "color": "$soft"},
+          {"type": "button", "action": "queue", "size": 40, "color": "$soft"},
+          {"type": "button", "action": "add_to_playlist", "size": 40, "color": "$soft"},
+          {"type": "button", "action": "sleep_timer", "size": 40, "color": "$soft"},
+          {"type": "button", "action": "output", "size": 40, "color": "$soft"}
+        ]}
+      ]}
+    ],
+    "landscape": [
+      {"type": "row", "x": 0.5, "y": 0.5, "width": 0.94, "height": 0.96, "gap": 24, "children": [
+        {"type": "column", "width": 0.4, "height": 0.94, "arrange": "center", "children": [
+          {"type": "stack", "shrink": true, "children": [
+            {"type": "artwork", "width": 0.224, "alpha": 0.55},
+            {"type": "surface", "width": 0.4, "text": "A curve drawn from the song"}
+          ]}
+        ]},
+        {"type": "column", "weight": 1, "height": 0.96, "gap": 4, "children": [
+          {"type": "row", "width": 1, "align": "center", "children": [
+            {"type": "button", "action": "collapse", "size": 44},
+            {"type": "text", "text": "{code.ratio}", "textSize": 13, "color": "$soft", "weight": 1},
+            {"type": "button", "action": "menu", "size": 44}
+          ]},
+          {"type": "spacer"},
+          {"type": "row", "width": 1, "gap": 8, "align": "center", "children": [
+            {"type": "column", "weight": 1, "align": "start", "gap": 2, "children": [
+              {"type": "text", "text": "{title}", "textSize": 21, "bold": true, "align": "start"},
+              {"type": "text", "text": "{artist}", "textSize": 15, "align": "start", "color": "$soft"}
+            ]},
+            {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "padding": 12, "corner": 24, "borderWidth": 1, "borderColor": "$accent", "children": [
+              {"type": "text", "text": "Best part", "textSize": 13, "bold": true, "color": "$accent"}
+            ]},
+            {"type": "button", "action": "like"}
+          ]},
+          {"type": "row", "width": 1, "gap": 6, "align": "center", "children": [
+            {"type": "text", "text": "{time}", "textSize": 12, "color": "$soft", "minWidth": 36},
+            {"type": "progress", "style": "knob", "seek": true, "thickness": 3, "color": "$accent", "track": "$line", "weight": 1},
+            {"type": "text", "text": "{duration}", "textSize": 12, "color": "$soft", "minWidth": 36}
+          ]},
+          {"type": "row", "width": 1, "arrange": "between", "align": "center", "children": [
+            {"type": "button", "action": "shuffle", "size": 44},
+            {"type": "button", "action": "previous", "size": 56},
+            {"type": "stack", "corner": 48, "borderWidth": 2, "borderColor": "$accent", "color": "$card", "children": [
+              {"type": "button", "action": "play", "size": 60}
+            ]},
+            {"type": "button", "action": "next", "size": 56},
+            {"type": "button", "action": "repeat", "size": 44}
+          ]},
+          {"type": "row", "width": 1, "arrange": "between", "padding": 2, "corner": 26, "color": "$card", "children": [
+            {"type": "button", "action": "lyrics", "size": 40, "color": "$soft"},
+            {"type": "button", "action": "queue", "size": 40, "color": "$soft"},
+            {"type": "button", "action": "add_to_playlist", "size": 40, "color": "$soft"},
+            {"type": "button", "action": "sleep_timer", "size": 40, "color": "$soft"},
+            {"type": "button", "action": "output", "size": 40, "color": "$soft"}
+          ]}
+        ]}
+      ]}
+    ],
+    "artwork": {"shape": "circle"}
   },
 
   "miniPlayer": {"height": 62, "corner": 31, "margin": 12, "background": "$card", "foreground": "$ink", "borderWidth": 1, "borderColor": "$line", "artworkShape": "circle", "progress": true},
