@@ -3,7 +3,7 @@
   "id": "sample-lissajous",
   "name": "Lissajous",
   "author": "LastWave",
-  "version": "3.1",
+  "version": "3.2",
   "description": "A looping curve whose shape is picked by each song and swells with the beat, drawn by the skin's own code",
   "code": { "file": "code/lissajous.dex", "class": "com.lastwave.samples.LissajousSkin" },
   "theme": {
@@ -51,6 +51,7 @@
             {"type": "text", "text": "{duration}", "textSize": 12, "color": "$soft"}
           ]}
         ]},
+        {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 24, "borderWidth": 1.5, "borderColor": "$soft", "children": [{"type": "text", "text": "{quality}", "textSize": 12, "color": "$soft"}]}]},
         {"type": "row", "width": 1, "arrange": "between", "align": "center", "children": [
           {"type": "button", "action": "shuffle", "size": 44},
           {"type": "button", "action": "previous", "size": 56},
@@ -100,6 +101,7 @@
             {"type": "progress", "style": "knob", "seek": true, "thickness": 3, "color": "$accent", "track": "$line", "weight": 1},
             {"type": "text", "text": "{duration}", "textSize": 12, "color": "$soft", "minWidth": 36}
           ]},
+          {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 24, "borderWidth": 1.5, "borderColor": "$soft", "children": [{"type": "text", "text": "{quality}", "textSize": 12, "color": "$soft"}]}]},
           {"type": "row", "width": 1, "arrange": "between", "align": "center", "children": [
             {"type": "button", "action": "shuffle", "size": 44},
             {"type": "button", "action": "previous", "size": 56},
