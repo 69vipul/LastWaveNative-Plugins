@@ -1,5 +1,5 @@
 {
- "format": 1, "id": "papercut", "name": "Papercut", "author": "LastWave", "version": "2.0",
+ "format": 1, "id": "papercut", "name": "Papercut", "author": "LastWave", "version": "2.1",
  "description": "A living paper collage. Hills, suns and seaweed cut from the cover's own colours move with the music, and a paper boat sails through every song. Three players: Pop-Up Book, Scissors and Light Box",
  "preview": "preview.png",
  "theme": {
@@ -506,7 +506,8 @@
             {"type": "vector", "path": "M4 5H10V19H4ZM14 6H20M14 12H20M14 18H18", "viewBox": "0 0 24 24", "color": "$ink", "stroke": 2.4},
             {"type": "button", "image": "img/blank.png", "action": "lyrics_source", "size": 48}
            ]
-          }
+          },
+          {"type": "stack", "children": [{"type": "vector", "path": "M12 3V15M7.500 7.500L12 3L16.500 7.500M5 12V19H19V12", "viewBox": "0 0 24 24", "color": "$ink", "stroke": 2.4}, {"type": "button", "image": "img/blank.png", "action": "lyrics_share", "size": 48}], "when": "lyrics"}
          ]
         },
         {"type": "lyrics", "width": 1, "weight": 1, "height": 1, "lyrics": {"style": "custom", "font": "fonts/BagelFatOne-Regular.ttf", "weight": 400, "textSize": "$lyricsize", "align": "$lyricalign", "anchor": 0.38, "gap": 14, "lines": 0, "past": {"color": "$faint", "opacity": 0.8, "scale": 0.84}, "current": {"color": "$ink"}, "next": {"color": "$faint", "scale": 0.84}, "unsung": "$faint", "transition": 380, "bounce": 0.45, "fade": 0.1, "subLineSize": 15, "subLineColor": "$soft", "word": {"animation": {"easing": "ease-out", "keyframes": [{"y": 0, "rotate": 0, "scale": 1, "color": "$faint"}, {"at": 0.15, "y": -7, "rotate": -6, "scale": 1.18, "color": "$hot"}, {"at": 0.4, "y": -3, "rotate": 4, "scale": 1.1, "color": "$hot"}, {"at": 0.7, "y": -1, "rotate": -1.5, "scale": 1.03, "color": "$hot"}, {"y": 0, "rotate": 0, "scale": 1, "color": "$ink"}]}, "past": {"color": "$ink"}, "upcoming": {"color": "$faint"}}}}
@@ -620,7 +621,8 @@
             {"type": "vector", "path": "M4 5H10V19H4ZM14 6H20M14 12H20M14 18H18", "viewBox": "0 0 24 24", "color": "$ink", "stroke": 2.4},
             {"type": "button", "image": "img/blank.png", "action": "lyrics_source", "size": 48}
            ]
-          }
+          },
+          {"type": "stack", "children": [{"type": "vector", "path": "M12 3V15M7.500 7.500L12 3L16.500 7.500M5 12V19H19V12", "viewBox": "0 0 24 24", "color": "$ink", "stroke": 2.4}, {"type": "button", "image": "img/blank.png", "action": "lyrics_share", "size": 48}], "when": "lyrics"}
          ]
         },
         {"type": "lyrics", "width": 1, "weight": 1, "height": 1, "lyrics": {"style": "custom", "font": "fonts/BagelFatOne-Regular.ttf", "weight": 400, "textSize": "$lyricsize", "align": "$lyricalign", "anchor": 0.38, "gap": 14, "lines": 0, "past": {"color": "$faint", "opacity": 0.8, "scale": 0.84}, "current": {"color": "$ink"}, "next": {"color": "$faint", "scale": 0.84}, "unsung": "$faint", "transition": 380, "bounce": 0.45, "fade": 0.1, "subLineSize": 15, "subLineColor": "$soft", "word": {"animation": {"easing": "ease-out", "keyframes": [{"y": 0, "rotate": 0, "scale": 1, "color": "$faint"}, {"at": 0.15, "y": -7, "rotate": -6, "scale": 1.18, "color": "$hot"}, {"at": 0.4, "y": -3, "rotate": 4, "scale": 1.1, "color": "$hot"}, {"at": 0.7, "y": -1, "rotate": -1.5, "scale": 1.03, "color": "$hot"}, {"y": 0, "rotate": 0, "scale": 1, "color": "$ink"}]}, "past": {"color": "$ink"}, "upcoming": {"color": "$faint"}}}}
@@ -1332,7 +1334,8 @@
              {"type": "vector", "path": "M4 5H10V19H4ZM14 6H20M14 12H20M14 18H18", "viewBox": "0 0 24 24", "color": "$ink", "stroke": 2.4},
              {"type": "button", "image": "img/blank.png", "action": "lyrics_source", "size": 48}
             ]
-           }
+           },
+           {"type": "stack", "children": [{"type": "vector", "path": "M12 3V15M7.500 7.500L12 3L16.500 7.500M5 12V19H19V12", "viewBox": "0 0 24 24", "color": "$ink", "stroke": 2.4}, {"type": "button", "image": "img/blank.png", "action": "lyrics_share", "size": 48}], "when": "lyrics"}
           ]
          },
          {"type": "lyrics", "width": 1, "weight": 1, "height": 1, "lyrics": {"style": "custom", "font": "fonts/BagelFatOne-Regular.ttf", "weight": 400, "textSize": "$lyricsize", "align": "$lyricalign", "anchor": 0.38, "gap": 14, "lines": 0, "past": {"color": "$faint", "opacity": 0.8, "scale": 0.84}, "current": {"color": "$ink"}, "next": {"color": "$faint", "scale": 0.84}, "unsung": "$faint", "transition": 380, "bounce": 0.45, "fade": 0.1, "subLineSize": 15, "subLineColor": "$soft", "word": {"animation": {"easing": "ease-out", "keyframes": [{"y": 0, "rotate": 0, "scale": 1, "color": "$faint"}, {"at": 0.15, "y": -7, "rotate": -6, "scale": 1.18, "color": "$hot"}, {"at": 0.4, "y": -3, "rotate": 4, "scale": 1.1, "color": "$hot"}, {"at": 0.7, "y": -1, "rotate": -1.5, "scale": 1.03, "color": "$hot"}, {"y": 0, "rotate": 0, "scale": 1, "color": "$ink"}]}, "past": {"color": "$ink"}, "upcoming": {"color": "$faint"}}}}
@@ -1446,7 +1449,8 @@
              {"type": "vector", "path": "M4 5H10V19H4ZM14 6H20M14 12H20M14 18H18", "viewBox": "0 0 24 24", "color": "$ink", "stroke": 2.4},
              {"type": "button", "image": "img/blank.png", "action": "lyrics_source", "size": 48}
             ]
-           }
+           },
+           {"type": "stack", "children": [{"type": "vector", "path": "M12 3V15M7.500 7.500L12 3L16.500 7.500M5 12V19H19V12", "viewBox": "0 0 24 24", "color": "$ink", "stroke": 2.4}, {"type": "button", "image": "img/blank.png", "action": "lyrics_share", "size": 48}], "when": "lyrics"}
           ]
          },
          {"type": "lyrics", "width": 1, "weight": 1, "height": 1, "lyrics": {"style": "custom", "font": "fonts/BagelFatOne-Regular.ttf", "weight": 400, "textSize": "$lyricsize", "align": "$lyricalign", "anchor": 0.38, "gap": 14, "lines": 0, "past": {"color": "$faint", "opacity": 0.8, "scale": 0.84}, "current": {"color": "$ink"}, "next": {"color": "$faint", "scale": 0.84}, "unsung": "$faint", "transition": 380, "bounce": 0.45, "fade": 0.1, "subLineSize": 15, "subLineColor": "$soft", "word": {"animation": {"easing": "ease-out", "keyframes": [{"y": 0, "rotate": 0, "scale": 1, "color": "$faint"}, {"at": 0.15, "y": -7, "rotate": -6, "scale": 1.18, "color": "$hot"}, {"at": 0.4, "y": -3, "rotate": 4, "scale": 1.1, "color": "$hot"}, {"at": 0.7, "y": -1, "rotate": -1.5, "scale": 1.03, "color": "$hot"}, {"y": 0, "rotate": 0, "scale": 1, "color": "$ink"}]}, "past": {"color": "$ink"}, "upcoming": {"color": "$faint"}}}}
@@ -2186,7 +2190,8 @@
              {"type": "vector", "path": "M4 5H10V19H4ZM14 6H20M14 12H20M14 18H18", "viewBox": "0 0 24 24", "color": "$ink", "stroke": 2.4},
              {"type": "button", "image": "img/blank.png", "action": "lyrics_source", "size": 48}
             ]
-           }
+           },
+           {"type": "stack", "children": [{"type": "vector", "path": "M12 3V15M7.500 7.500L12 3L16.500 7.500M5 12V19H19V12", "viewBox": "0 0 24 24", "color": "$ink", "stroke": 2.4}, {"type": "button", "image": "img/blank.png", "action": "lyrics_share", "size": 48}], "when": "lyrics"}
           ]
          },
          {"type": "lyrics", "width": 1, "weight": 1, "height": 1, "lyrics": {"style": "custom", "font": "fonts/BagelFatOne-Regular.ttf", "weight": 400, "textSize": "$lyricsize", "align": "$lyricalign", "anchor": 0.38, "gap": 14, "lines": 0, "past": {"color": "$faint", "opacity": 0.8, "scale": 0.84}, "current": {"color": "$ink"}, "next": {"color": "$faint", "scale": 0.84}, "unsung": "$faint", "transition": 380, "bounce": 0.45, "fade": 0.1, "subLineSize": 15, "subLineColor": "$soft", "word": {"animation": {"easing": "ease-out", "keyframes": [{"y": 0, "rotate": 0, "scale": 1, "color": "$faint"}, {"at": 0.15, "y": -7, "rotate": -6, "scale": 1.18, "color": "$hot"}, {"at": 0.4, "y": -3, "rotate": 4, "scale": 1.1, "color": "$hot"}, {"at": 0.7, "y": -1, "rotate": -1.5, "scale": 1.03, "color": "$hot"}, {"y": 0, "rotate": 0, "scale": 1, "color": "$ink"}]}, "past": {"color": "$ink"}, "upcoming": {"color": "$faint"}}}}
@@ -2300,7 +2305,8 @@
              {"type": "vector", "path": "M4 5H10V19H4ZM14 6H20M14 12H20M14 18H18", "viewBox": "0 0 24 24", "color": "$ink", "stroke": 2.4},
              {"type": "button", "image": "img/blank.png", "action": "lyrics_source", "size": 48}
             ]
-           }
+           },
+           {"type": "stack", "children": [{"type": "vector", "path": "M12 3V15M7.500 7.500L12 3L16.500 7.500M5 12V19H19V12", "viewBox": "0 0 24 24", "color": "$ink", "stroke": 2.4}, {"type": "button", "image": "img/blank.png", "action": "lyrics_share", "size": 48}], "when": "lyrics"}
           ]
          },
          {"type": "lyrics", "width": 1, "weight": 1, "height": 1, "lyrics": {"style": "custom", "font": "fonts/BagelFatOne-Regular.ttf", "weight": 400, "textSize": "$lyricsize", "align": "$lyricalign", "anchor": 0.38, "gap": 14, "lines": 0, "past": {"color": "$faint", "opacity": 0.8, "scale": 0.84}, "current": {"color": "$ink"}, "next": {"color": "$faint", "scale": 0.84}, "unsung": "$faint", "transition": 380, "bounce": 0.45, "fade": 0.1, "subLineSize": 15, "subLineColor": "$soft", "word": {"animation": {"easing": "ease-out", "keyframes": [{"y": 0, "rotate": 0, "scale": 1, "color": "$faint"}, {"at": 0.15, "y": -7, "rotate": -6, "scale": 1.18, "color": "$hot"}, {"at": 0.4, "y": -3, "rotate": 4, "scale": 1.1, "color": "$hot"}, {"at": 0.7, "y": -1, "rotate": -1.5, "scale": 1.03, "color": "$hot"}, {"y": 0, "rotate": 0, "scale": 1, "color": "$ink"}]}, "past": {"color": "$ink"}, "upcoming": {"color": "$faint"}}}}
