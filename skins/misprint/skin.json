@@ -1,5 +1,5 @@
 {
- "format": 1, "id": "misprint", "name": "Misprint", "author": "LastWave", "version": "2.1",
+ "format": 1, "id": "misprint", "name": "Misprint", "author": "LastWave", "version": "2.2",
  "description": "A two-ink print shop. Covers and Canvas are screen-printed live, the second ink slips on every bass hit, and eight ink pairs recolour the whole app. Three players: The Press, Big Wheel and Billboard",
  "preview": "preview.png",
  "theme": {
@@ -175,7 +175,6 @@
        "type": "row", "width": 1, "gap": 8, "align": "center",
        "children": [
         {"type": "text", "text": "{artist}", "textSize": 17, "color": "$soft", "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "align": "start", "weight": 1},
-        {"type": "text", "text": "{codec}", "textSize": 12, "color": "$soft", "font": "fonts/DMMono-Medium.ttf", "when": "lossless"},
         {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "children": [{"type": "stack", "color": "$spot", "padding": 8, "corner": 2, "rotation": -1.5, "children": [{"type": "text", "text": "BEST PART", "textSize": 13, "color": "$onspot", "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "spacing": 0.04}]}]},
         {
          "type": "stack", "on": {"like": "stamp"},
@@ -198,6 +197,7 @@
         {"type": "time", "text": "{duration}", "textSize": 13, "font": "fonts/DMMono-Medium.ttf", "color": "$ink", "width": 0.125}
        ]
       },
+      {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 2, "borderWidth": 1.5, "borderColor": "$ink", "children": [{"type": "text", "text": "{quality}", "textSize": 12, "font": "fonts/DMMono-Medium.ttf", "color": "$ink"}]}]},
       {
        "type": "row", "width": 1, "arrange": "between", "align": "center",
        "children": [
@@ -417,6 +417,7 @@
           {"type": "time", "text": "{duration}", "textSize": 13, "font": "fonts/DMMono-Medium.ttf", "color": "$ink", "width": 0.07}
          ]
         },
+        {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 2, "borderWidth": 1.5, "borderColor": "$ink", "children": [{"type": "text", "text": "{quality}", "textSize": 12, "font": "fonts/DMMono-Medium.ttf", "color": "$ink"}]}]},
         {
          "type": "row", "width": 1, "arrange": "between", "align": "center",
          "children": [
@@ -1022,6 +1023,7 @@
        },
        {"type": "stack", "color": "$spot", "padding": 5, "corner": 2, "rotation": 1.2, "children": [{"type": "text", "text": "{artist}", "textSize": 15, "color": "$onspot", "font": "fonts/FamiljenGrotesk-SemiBold.ttf"}]},
        {"type": "text", "text": "{time} / {duration}", "textSize": 13, "color": "$ink", "font": "fonts/DMMono-Medium.ttf"},
+       {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 2, "borderWidth": 1.5, "borderColor": "$ink", "children": [{"type": "text", "text": "{quality}", "textSize": 12, "font": "fonts/DMMono-Medium.ttf", "color": "$ink"}]}]},
        {
         "type": "row", "width": 1, "arrange": "between", "align": "center",
         "children": [
@@ -1170,7 +1172,7 @@
         ]
        },
        {"type": "stack", "color": "$spot", "padding": 5, "corner": 2, "rotation": 1.2, "children": [{"type": "text", "text": "{artist}", "textSize": 15, "color": "$onspot", "font": "fonts/FamiljenGrotesk-SemiBold.ttf"}]},
-       {"type": "text", "text": "{time} / {duration}", "textSize": 13, "color": "$ink", "font": "fonts/DMMono-Medium.ttf"},
+       {"type": "row", "gap": 10, "align": "center", "children": [{"type": "text", "text": "{time} / {duration}", "textSize": 13, "color": "$ink", "font": "fonts/DMMono-Medium.ttf"}, {"type": "stack", "minHeight": 40, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 2, "borderWidth": 1.5, "borderColor": "$ink", "children": [{"type": "text", "text": "{qualityformat}", "textSize": 12, "font": "fonts/DMMono-Medium.ttf", "color": "$ink"}]}]}]},
        {
         "type": "row", "width": 1, "arrange": "evenly", "align": "center",
         "children": [
@@ -1835,6 +1837,7 @@
          {"type": "time", "text": "{duration}", "textSize": 13, "font": "fonts/DMMono-Medium.ttf", "color": "$ink", "width": 0.125}
         ]
        },
+       {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 2, "borderWidth": 1.5, "borderColor": "$ink", "children": [{"type": "text", "text": "{quality}", "textSize": 12, "font": "fonts/DMMono-Medium.ttf", "color": "$ink"}]}]},
        {
         "type": "row", "width": 1, "arrange": "between", "align": "center",
         "children": [
@@ -2056,7 +2059,8 @@
         "children": [
          {"type": "time", "text": "{time}", "textSize": 13, "font": "fonts/DMMono-Medium.ttf", "color": "$ink", "width": 0.07},
          {"type": "progress", "style": "knob", "seek": true, "thickness": 6, "color": "$ink", "track": "$ghost", "weight": 1},
-         {"type": "time", "text": "{duration}", "textSize": 13, "font": "fonts/DMMono-Medium.ttf", "color": "$ink", "width": 0.07}
+         {"type": "time", "text": "{duration}", "textSize": 13, "font": "fonts/DMMono-Medium.ttf", "color": "$ink", "width": 0.07},
+         {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 2, "borderWidth": 1.5, "borderColor": "$ink", "children": [{"type": "text", "text": "{qualityformat}", "textSize": 12, "font": "fonts/DMMono-Medium.ttf", "color": "$ink"}]}]}
         ]
        },
        {
