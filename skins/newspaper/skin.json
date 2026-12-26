@@ -3,7 +3,7 @@
  "id": "newspaper",
  "name": "The Daily Wave",
  "author": "LastWave",
- "version": "2.0",
+ "version": "2.1",
  "description": "Your music as a broadsheet: blackletter masthead, halftone photo, live lyrics in print, classifieds for a queue. Five editions, 34 settings",
  "preview": "preview.png",
  "theme": {
@@ -924,6 +924,7 @@
          "action": "like",
          "when": "liked"
         },
+        {"type": "text", "text": "Share the words", "textSize": 14, "font": "fonts/OldStandard-Italic.ttf", "color": "$grey", "action": "lyrics_share", "when": "lyrics"},
         {
          "type": "text",
          "text": "Skip to the best part",
@@ -2232,6 +2233,7 @@
           "action": "like",
           "when": "liked"
          },
+         {"type": "text", "text": "Share the words", "textSize": 14, "font": "fonts/OldStandard-Italic.ttf", "color": "$grey", "action": "lyrics_share", "when": "lyrics"},
          {
           "type": "text",
           "text": "Skip to the best part",
