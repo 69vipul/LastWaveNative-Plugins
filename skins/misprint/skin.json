@@ -1,5 +1,5 @@
 {
- "format": 1, "id": "misprint", "name": "Misprint", "author": "LastWave", "version": "2.0",
+ "format": 1, "id": "misprint", "name": "Misprint", "author": "LastWave", "version": "2.1",
  "description": "A two-ink print shop. Covers and Canvas are screen-printed live, the second ink slips on every bass hit, and eight ink pairs recolour the whole app. Three players: The Press, Big Wheel and Billboard",
  "preview": "preview.png",
  "theme": {
@@ -548,7 +548,8 @@
             {"type": "vector", "path": "M8 12H24V44H8ZM30 12H48V17H30ZM30 25H48V30H30ZM30 38H42V43H30Z", "viewBox": "0 0 56 56", "color": "$ink"},
             {"type": "button", "image": "img/blank.png", "action": "lyrics_source", "size": 48}
            ]
-          }
+          },
+          {"type": "stack", "children": [{"type": "vector", "path": "M28 8L40 20H31V36H25V20H16ZM10 30H16V42H40V30H46V48H10Z", "viewBox": "0 0 56 56", "color": "$ink"}, {"type": "button", "image": "img/blank.png", "action": "lyrics_share", "size": 48}], "when": "lyrics"}
          ]
         },
         {"type": "lyrics", "width": 1, "weight": 1, "height": 1, "lyrics": {"style": "custom", "font": "fonts/Shrikhand-Regular.ttf", "weight": 400, "textSize": "$lyricsize", "align": "$lyricalign", "anchor": 0.38, "gap": 14, "lines": 0, "past": {"color": "$faint", "opacity": 0.8, "scale": 0.86}, "current": {"color": "$ink"}, "next": {"color": "$faint", "scale": 0.86}, "unsung": "$faint", "transition": 340, "bounce": 0.2, "fade": 0.1, "subLineSize": 15, "subLineColor": "$faint", "word": {"animation": {"easing": "ease-out", "keyframes": [{"x": 0, "y": 0, "rotate": 0, "scale": 1, "color": "$faint"}, {"at": 0.12, "x": 5, "y": -4, "rotate": -3, "scale": 1.1, "color": "$spot"}, {"at": 0.45, "x": 3, "y": 2, "rotate": 1.5, "scale": 1.05, "color": "$spot"}, {"x": 0, "y": 0, "rotate": 0, "scale": 1, "color": "$ink"}]}, "past": {"color": "$ink"}, "upcoming": {"color": "$faint"}}}}
@@ -652,7 +653,8 @@
             {"type": "vector", "path": "M8 12H24V44H8ZM30 12H48V17H30ZM30 25H48V30H30ZM30 38H42V43H30Z", "viewBox": "0 0 56 56", "color": "$ink"},
             {"type": "button", "image": "img/blank.png", "action": "lyrics_source", "size": 48}
            ]
-          }
+          },
+          {"type": "stack", "children": [{"type": "vector", "path": "M28 8L40 20H31V36H25V20H16ZM10 30H16V42H40V30H46V48H10Z", "viewBox": "0 0 56 56", "color": "$ink"}, {"type": "button", "image": "img/blank.png", "action": "lyrics_share", "size": 48}], "when": "lyrics"}
          ]
         },
         {"type": "lyrics", "width": 1, "weight": 1, "height": 1, "lyrics": {"style": "custom", "font": "fonts/Shrikhand-Regular.ttf", "weight": 400, "textSize": "$lyricsize", "align": "$lyricalign", "anchor": 0.38, "gap": 14, "lines": 0, "past": {"color": "$faint", "opacity": 0.8, "scale": 0.86}, "current": {"color": "$ink"}, "next": {"color": "$faint", "scale": 0.86}, "unsung": "$faint", "transition": 340, "bounce": 0.2, "fade": 0.1, "subLineSize": 15, "subLineColor": "$faint", "word": {"animation": {"easing": "ease-out", "keyframes": [{"x": 0, "y": 0, "rotate": 0, "scale": 1, "color": "$faint"}, {"at": 0.12, "x": 5, "y": -4, "rotate": -3, "scale": 1.1, "color": "$spot"}, {"at": 0.45, "x": 3, "y": 2, "rotate": 1.5, "scale": 1.05, "color": "$spot"}, {"x": 0, "y": 0, "rotate": 0, "scale": 1, "color": "$ink"}]}, "past": {"color": "$ink"}, "upcoming": {"color": "$faint"}}}}
@@ -1321,7 +1323,8 @@
              {"type": "vector", "path": "M8 12H24V44H8ZM30 12H48V17H30ZM30 25H48V30H30ZM30 38H42V43H30Z", "viewBox": "0 0 56 56", "color": "$ink"},
              {"type": "button", "image": "img/blank.png", "action": "lyrics_source", "size": 48}
             ]
-           }
+           },
+           {"type": "stack", "children": [{"type": "vector", "path": "M28 8L40 20H31V36H25V20H16ZM10 30H16V42H40V30H46V48H10Z", "viewBox": "0 0 56 56", "color": "$ink"}, {"type": "button", "image": "img/blank.png", "action": "lyrics_share", "size": 48}], "when": "lyrics"}
           ]
          },
          {"type": "lyrics", "width": 1, "weight": 1, "height": 1, "lyrics": {"style": "custom", "font": "fonts/Shrikhand-Regular.ttf", "weight": 400, "textSize": "$lyricsize", "align": "$lyricalign", "anchor": 0.38, "gap": 14, "lines": 0, "past": {"color": "$faint", "opacity": 0.8, "scale": 0.86}, "current": {"color": "$ink"}, "next": {"color": "$faint", "scale": 0.86}, "unsung": "$faint", "transition": 340, "bounce": 0.2, "fade": 0.1, "subLineSize": 15, "subLineColor": "$faint", "word": {"animation": {"easing": "ease-out", "keyframes": [{"x": 0, "y": 0, "rotate": 0, "scale": 1, "color": "$faint"}, {"at": 0.12, "x": 5, "y": -4, "rotate": -3, "scale": 1.1, "color": "$spot"}, {"at": 0.45, "x": 3, "y": 2, "rotate": 1.5, "scale": 1.05, "color": "$spot"}, {"x": 0, "y": 0, "rotate": 0, "scale": 1, "color": "$ink"}]}, "past": {"color": "$ink"}, "upcoming": {"color": "$faint"}}}}
@@ -1425,7 +1428,8 @@
              {"type": "vector", "path": "M8 12H24V44H8ZM30 12H48V17H30ZM30 25H48V30H30ZM30 38H42V43H30Z", "viewBox": "0 0 56 56", "color": "$ink"},
              {"type": "button", "image": "img/blank.png", "action": "lyrics_source", "size": 48}
             ]
-           }
+           },
+           {"type": "stack", "children": [{"type": "vector", "path": "M28 8L40 20H31V36H25V20H16ZM10 30H16V42H40V30H46V48H10Z", "viewBox": "0 0 56 56", "color": "$ink"}, {"type": "button", "image": "img/blank.png", "action": "lyrics_share", "size": 48}], "when": "lyrics"}
           ]
          },
          {"type": "lyrics", "width": 1, "weight": 1, "height": 1, "lyrics": {"style": "custom", "font": "fonts/Shrikhand-Regular.ttf", "weight": 400, "textSize": "$lyricsize", "align": "$lyricalign", "anchor": 0.38, "gap": 14, "lines": 0, "past": {"color": "$faint", "opacity": 0.8, "scale": 0.86}, "current": {"color": "$ink"}, "next": {"color": "$faint", "scale": 0.86}, "unsung": "$faint", "transition": 340, "bounce": 0.2, "fade": 0.1, "subLineSize": 15, "subLineColor": "$faint", "word": {"animation": {"easing": "ease-out", "keyframes": [{"x": 0, "y": 0, "rotate": 0, "scale": 1, "color": "$faint"}, {"at": 0.12, "x": 5, "y": -4, "rotate": -3, "scale": 1.1, "color": "$spot"}, {"at": 0.45, "x": 3, "y": 2, "rotate": 1.5, "scale": 1.05, "color": "$spot"}, {"x": 0, "y": 0, "rotate": 0, "scale": 1, "color": "$ink"}]}, "past": {"color": "$ink"}, "upcoming": {"color": "$faint"}}}}
@@ -2184,7 +2188,8 @@
              {"type": "vector", "path": "M8 12H24V44H8ZM30 12H48V17H30ZM30 25H48V30H30ZM30 38H42V43H30Z", "viewBox": "0 0 56 56", "color": "$ink"},
              {"type": "button", "image": "img/blank.png", "action": "lyrics_source", "size": 48}
             ]
-           }
+           },
+           {"type": "stack", "children": [{"type": "vector", "path": "M28 8L40 20H31V36H25V20H16ZM10 30H16V42H40V30H46V48H10Z", "viewBox": "0 0 56 56", "color": "$ink"}, {"type": "button", "image": "img/blank.png", "action": "lyrics_share", "size": 48}], "when": "lyrics"}
           ]
          },
          {"type": "lyrics", "width": 1, "weight": 1, "height": 1, "lyrics": {"style": "custom", "font": "fonts/Shrikhand-Regular.ttf", "weight": 400, "textSize": "$lyricsize", "align": "$lyricalign", "anchor": 0.38, "gap": 14, "lines": 0, "past": {"color": "$faint", "opacity": 0.8, "scale": 0.86}, "current": {"color": "$ink"}, "next": {"color": "$faint", "scale": 0.86}, "unsung": "$faint", "transition": 340, "bounce": 0.2, "fade": 0.1, "subLineSize": 15, "subLineColor": "$faint", "word": {"animation": {"easing": "ease-out", "keyframes": [{"x": 0, "y": 0, "rotate": 0, "scale": 1, "color": "$faint"}, {"at": 0.12, "x": 5, "y": -4, "rotate": -3, "scale": 1.1, "color": "$spot"}, {"at": 0.45, "x": 3, "y": 2, "rotate": 1.5, "scale": 1.05, "color": "$spot"}, {"x": 0, "y": 0, "rotate": 0, "scale": 1, "color": "$ink"}]}, "past": {"color": "$ink"}, "upcoming": {"color": "$faint"}}}}
@@ -2288,7 +2293,8 @@
              {"type": "vector", "path": "M8 12H24V44H8ZM30 12H48V17H30ZM30 25H48V30H30ZM30 38H42V43H30Z", "viewBox": "0 0 56 56", "color": "$ink"},
              {"type": "button", "image": "img/blank.png", "action": "lyrics_source", "size": 48}
             ]
-           }
+           },
+           {"type": "stack", "children": [{"type": "vector", "path": "M28 8L40 20H31V36H25V20H16ZM10 30H16V42H40V30H46V48H10Z", "viewBox": "0 0 56 56", "color": "$ink"}, {"type": "button", "image": "img/blank.png", "action": "lyrics_share", "size": 48}], "when": "lyrics"}
           ]
          },
          {"type": "lyrics", "width": 1, "weight": 1, "height": 1, "lyrics": {"style": "custom", "font": "fonts/Shrikhand-Regular.ttf", "weight": 400, "textSize": "$lyricsize", "align": "$lyricalign", "anchor": 0.38, "gap": 14, "lines": 0, "past": {"color": "$faint", "opacity": 0.8, "scale": 0.86}, "current": {"color": "$ink"}, "next": {"color": "$faint", "scale": 0.86}, "unsung": "$faint", "transition": 340, "bounce": 0.2, "fade": 0.1, "subLineSize": 15, "subLineColor": "$faint", "word": {"animation": {"easing": "ease-out", "keyframes": [{"x": 0, "y": 0, "rotate": 0, "scale": 1, "color": "$faint"}, {"at": 0.12, "x": 5, "y": -4, "rotate": -3, "scale": 1.1, "color": "$spot"}, {"at": 0.45, "x": 3, "y": 2, "rotate": 1.5, "scale": 1.05, "color": "$spot"}, {"x": 0, "y": 0, "rotate": 0, "scale": 1, "color": "$ink"}]}, "past": {"color": "$ink"}, "upcoming": {"color": "$faint"}}}}
