@@ -3,7 +3,7 @@
   "id": "sample-mosaic",
   "name": "Mosaic",
   "author": "LastWave",
-  "version": "2.0",
+  "version": "3.0",
   "description": "The cover set as stained glass: coloured cells in dark lead that light up with the beat",
   "preview": "preview.png",
 
@@ -26,42 +26,132 @@
     "accent": "$accent",
     "artwork": { "shape": "rounded", "corner": 28, "beat": 0.15, "shader": { "file": "shaders/glass.agsl", "beat": true } },
     "elements": [
-      { "type": "column", "x": 0.5, "y": 0.5, "width": 0.92, "height": 0.97, "gap": 8, "children": [
-        { "type": "row", "width": 0.88, "arrange": "between", "children": [
-          { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "collapse", "children": [ { "type": "text", "text": "Close", "textSize": 15 } ] },
-          { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "lyrics", "children": [ { "type": "text", "text": "Lyrics", "textSize": 15 } ] },
-          { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "queue", "children": [ { "type": "text", "text": "Queue", "textSize": 15 } ] }
-        ] },
-        { "type": "artwork", "width": 0.84, "maxWidth": 480, "shrink": true },
-        { "type": "spacer" },
-        {"type": "lyrics", "width": 0.84, "height": 0.13, "when": "singing", "lyrics": {"style": "custom", "weight": 700, "textSize": 20, "align": "center", "anchor": 0.5, "gap": 8, "past": {"color": "$soft", "opacity": 0.5}, "current": {"color": "$ink"}, "next": {"color": "$soft", "opacity": 0.7}, "unsung": "$soft", "fade": 0.3}},
-        { "type": "spacer" },
-        { "type": "text", "text": "{title}", "textSize": 26, "bold": true, "width": 0.84 },
-        { "type": "text", "text": "{artist}", "textSize": 16, "width": 0.84, "alpha": 0.75 },
-        { "type": "seekbar", "width": 0.84 },
-        { "type": "row", "width": 0.88, "arrange": "evenly", "children": [
-          { "type": "button", "action": "like" },
-          { "type": "button", "action": "previous" },
-          { "type": "button", "action": "play", "size": 68 },
-          { "type": "button", "action": "next" },
-          { "type": "button", "action": "shuffle" }
-        ] }
-      ] }
+      {"type": "column", "x": 0.5, "y": 0.5, "width": 0.9, "height": 0.97, "gap": 5, "children": [
+        {"type": "row", "width": 1, "gap": 4, "children": [
+          {"type": "stack", "weight": 1, "minHeight": 48, "corner": 12, "color": "$card", "children": [
+            {"type": "button", "action": "collapse", "size": 40}
+          ]},
+          {"type": "stack", "minHeight": 48, "action": "lyrics", "weight": 1.6, "corner": 12, "color": "$card", "children": [
+            {"type": "text", "text": "Lyrics", "textSize": 14, "bold": true}
+          ]},
+          {"type": "stack", "minHeight": 48, "action": "queue", "weight": 1.6, "corner": 12, "color": "$card", "children": [
+            {"type": "text", "text": "Queue", "textSize": 14, "bold": true}
+          ]},
+          {"type": "stack", "weight": 1, "minHeight": 48, "corner": 12, "color": "$card", "children": [
+            {"type": "button", "action": "menu", "size": 40}
+          ]}
+        ]},
+        {"type": "artwork", "width": 0.88, "maxWidth": 480, "shrink": true},
+        {"type": "spacer"},
+        {"type": "lyrics", "width": 0.88, "height": 0.12, "when": "singing", "shrink": true, "lyrics": {"style": "custom", "weight": 700, "textSize": 20, "align": "center", "anchor": 0.5, "gap": 8, "past": {"color": "$soft", "opacity": 0.5}, "current": {"color": "$ink"}, "next": {"color": "$soft", "opacity": 0.7}, "unsung": "$soft", "fade": 0.3}},
+        {"type": "spacer"},
+        {"type": "row", "width": 1, "gap": 8, "align": "center", "children": [
+          {"type": "column", "weight": 1, "align": "start", "gap": 2, "children": [
+            {"type": "text", "text": "{title}", "textSize": 24, "bold": true, "align": "start"},
+            {"type": "text", "text": "{artist}", "textSize": 15, "align": "start", "color": "$soft"}
+          ]},
+          {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "padding": 12, "corner": 12, "color": "$accent", "children": [
+            {"type": "text", "text": "Best part", "textSize": 14, "bold": true, "color": "$paper"}
+          ]},
+          {"type": "button", "action": "like"}
+        ]},
+        {"type": "row", "width": 1, "gap": 6, "align": "center", "children": [
+          {"type": "text", "text": "{time}", "textSize": 12, "color": "$soft", "minWidth": 36},
+          {"type": "progress", "style": "segments", "steps": 28, "seek": true, "thickness": 12, "color": "$accent", "track": "$line", "weight": 1},
+          {"type": "text", "text": "{duration}", "textSize": 12, "color": "$soft", "minWidth": 36}
+        ]},
+        {"type": "row", "width": 1, "gap": 4, "children": [
+          {"type": "stack", "weight": 1, "minHeight": 68, "corner": 14, "color": "$card", "children": [{"type": "button", "action": "shuffle"}]},
+          {"type": "stack", "weight": 1.2, "minHeight": 68, "corner": 14, "color": "$card", "children": [
+            {"type": "button", "action": "previous", "size": 52}
+          ]},
+          {"type": "stack", "weight": 1.7, "minHeight": 68, "corner": 14, "color": "$accent", "children": [
+            {"type": "button", "action": "play", "size": 64, "color": "$paper"}
+          ]},
+          {"type": "stack", "weight": 1.2, "minHeight": 68, "corner": 14, "color": "$card", "children": [
+            {"type": "button", "action": "next", "size": 52}
+          ]},
+          {"type": "stack", "weight": 1, "minHeight": 68, "corner": 14, "color": "$card", "children": [{"type": "button", "action": "repeat"}]}
+        ]},
+        {"type": "row", "width": 1, "gap": 4, "children": [
+          {"type": "stack", "minHeight": 48, "action": "add_to_playlist", "weight": 1, "corner": 12, "color": "$card", "children": [
+            {"type": "text", "text": "Save", "textSize": 13}
+          ]},
+          {"type": "stack", "minHeight": 48, "action": "sleep_timer", "weight": 1, "corner": 12, "color": "$card", "children": [
+            {"type": "text", "text": "Timer", "textSize": 13}
+          ]},
+          {"type": "stack", "minHeight": 48, "action": "speed", "weight": 1, "corner": 12, "color": "$card", "children": [
+            {"type": "text", "text": "Speed", "textSize": 13}
+          ]},
+          {"type": "stack", "minHeight": 48, "action": "equalizer", "weight": 1, "corner": 12, "color": "$card", "children": [
+            {"type": "text", "text": "Sound", "textSize": 13}
+          ]}
+        ]}
+      ]}
     ],
     "landscape": [
-      { "type": "row", "x": 0.5, "y": 0.5, "width": 0.94, "height": 0.94, "gap": 24, "children": [
-        { "type": "column", "width": 0.4, "height": 0.94, "children": [ { "type": "artwork", "width": 0.4, "shrink": true } ] },
-        { "type": "column", "weight": 1, "height": 0.94, "gap": 6, "children": [
-          { "type": "row", "width": 1, "arrange": "between", "children": [ { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "collapse", "children": [ { "type": "text", "text": "Close", "textSize": 15 } ] }, { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "lyrics", "children": [ { "type": "text", "text": "Lyrics", "textSize": 15 } ] }, { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "queue", "children": [ { "type": "text", "text": "Queue", "textSize": 15 } ] } ] },
-          { "type": "spacer" },
-          { "type": "text", "text": "{title}", "textSize": 24, "bold": true, "width": 1 },
-          { "type": "text", "text": "{artist}", "textSize": 15, "width": 1, "alpha": 0.75 },
-          { "type": "seekbar", "width": 1 },
-          { "type": "row", "width": 1, "arrange": "evenly", "children": [
-            { "type": "button", "action": "like" }, { "type": "button", "action": "previous" }, { "type": "button", "action": "play", "size": 64 }, { "type": "button", "action": "next" }, { "type": "button", "action": "shuffle" }
-          ] }
-        ] }
-      ] }
+      {"type": "row", "x": 0.5, "y": 0.5, "width": 0.94, "height": 0.96, "gap": 20, "children": [
+        {"type": "column", "width": 0.4, "height": 0.94, "arrange": "center", "children": [{"type": "artwork", "width": 0.4, "shrink": true}]},
+        {"type": "column", "weight": 1, "height": 0.96, "gap": 4, "children": [
+          {"type": "row", "width": 1, "gap": 4, "children": [
+            {"type": "stack", "weight": 1, "minHeight": 48, "corner": 12, "color": "$card", "children": [
+              {"type": "button", "action": "collapse", "size": 40}
+            ]},
+            {"type": "stack", "minHeight": 48, "action": "lyrics", "weight": 1.6, "corner": 12, "color": "$card", "children": [
+              {"type": "text", "text": "Lyrics", "textSize": 14, "bold": true}
+            ]},
+            {"type": "stack", "minHeight": 48, "action": "queue", "weight": 1.6, "corner": 12, "color": "$card", "children": [
+              {"type": "text", "text": "Queue", "textSize": 14, "bold": true}
+            ]},
+            {"type": "stack", "weight": 1, "minHeight": 48, "corner": 12, "color": "$card", "children": [
+              {"type": "button", "action": "menu", "size": 40}
+            ]}
+          ]},
+          {"type": "spacer"},
+          {"type": "row", "width": 1, "gap": 8, "align": "center", "children": [
+            {"type": "column", "weight": 1, "align": "start", "gap": 2, "children": [
+              {"type": "text", "text": "{title}", "textSize": 20, "bold": true, "align": "start"},
+              {"type": "text", "text": "{artist}", "textSize": 15, "align": "start", "color": "$soft"}
+            ]},
+            {"type": "stack", "minHeight": 48, "action": "best_part", "when": "bestpart", "padding": 12, "corner": 12, "color": "$accent", "children": [
+              {"type": "text", "text": "Best part", "textSize": 14, "bold": true, "color": "$paper"}
+            ]},
+            {"type": "button", "action": "like"}
+          ]},
+          {"type": "row", "width": 1, "gap": 6, "align": "center", "children": [
+            {"type": "text", "text": "{time}", "textSize": 12, "color": "$soft", "minWidth": 36},
+            {"type": "progress", "style": "segments", "steps": 28, "seek": true, "thickness": 12, "color": "$accent", "track": "$line", "weight": 1},
+            {"type": "text", "text": "{duration}", "textSize": 12, "color": "$soft", "minWidth": 36}
+          ]},
+          {"type": "row", "width": 1, "gap": 4, "children": [
+            {"type": "stack", "weight": 1, "minHeight": 56, "corner": 14, "color": "$card", "children": [{"type": "button", "action": "shuffle"}]},
+            {"type": "stack", "weight": 1.2, "minHeight": 56, "corner": 14, "color": "$card", "children": [
+              {"type": "button", "action": "previous", "size": 52}
+            ]},
+            {"type": "stack", "weight": 1.7, "minHeight": 56, "corner": 14, "color": "$accent", "children": [
+              {"type": "button", "action": "play", "size": 56, "color": "$paper"}
+            ]},
+            {"type": "stack", "weight": 1.2, "minHeight": 56, "corner": 14, "color": "$card", "children": [
+              {"type": "button", "action": "next", "size": 52}
+            ]},
+            {"type": "stack", "weight": 1, "minHeight": 56, "corner": 14, "color": "$card", "children": [{"type": "button", "action": "repeat"}]}
+          ]},
+          {"type": "row", "width": 1, "gap": 4, "children": [
+            {"type": "stack", "minHeight": 48, "action": "add_to_playlist", "weight": 1, "corner": 12, "color": "$card", "children": [
+              {"type": "text", "text": "Save", "textSize": 13}
+            ]},
+            {"type": "stack", "minHeight": 48, "action": "sleep_timer", "weight": 1, "corner": 12, "color": "$card", "children": [
+              {"type": "text", "text": "Timer", "textSize": 13}
+            ]},
+            {"type": "stack", "minHeight": 48, "action": "speed", "weight": 1, "corner": 12, "color": "$card", "children": [
+              {"type": "text", "text": "Speed", "textSize": 13}
+            ]},
+            {"type": "stack", "minHeight": 48, "action": "equalizer", "weight": 1, "corner": 12, "color": "$card", "children": [
+              {"type": "text", "text": "Sound", "textSize": 13}
+            ]}
+          ]}
+        ]}
+      ]}
     ]
   },
 
