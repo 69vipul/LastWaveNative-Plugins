@@ -3,7 +3,7 @@
   "id": "sample-blueprint",
   "name": "Blueprint",
   "author": "LastWave",
-  "version": "3.1",
+  "version": "3.2",
   "description": "The song drawn up as a plan: a white-line cover on a blue grid, with every part labelled and measured",
   "preview": "preview.png",
 
@@ -70,6 +70,7 @@
           {"type": "progress", "style": "segments", "steps": 40, "seek": true, "thickness": 12, "color": "$accent", "track": "$line", "weight": 1},
           {"type": "text", "text": "{duration}", "textSize": 12, "minWidth": 36}
         ]},
+        {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 0, "borderWidth": 1.5, "children": [{"type": "text", "text": "{quality}", "textSize": 12}]}]},
         {"type": "row", "width": 1, "align": "center", "children": [
           {"type": "stack", "weight": 1, "minHeight": 56, "borderWidth": 1, "borderColor": "$line", "children": [
             {"type": "button", "action": "shuffle"}
@@ -146,6 +147,7 @@
             {"type": "progress", "style": "segments", "steps": 40, "seek": true, "thickness": 12, "color": "$accent", "track": "$line", "weight": 1},
             {"type": "text", "text": "{duration}", "textSize": 12, "minWidth": 36}
           ]},
+          {"type": "stack", "minHeight": 48, "action": "quality", "when": "quality", "children": [{"type": "stack", "padding": 6, "corner": 0, "borderWidth": 1.5, "children": [{"type": "text", "text": "{quality}", "textSize": 12}]}]},
           {"type": "row", "width": 1, "align": "center", "children": [
             {"type": "stack", "weight": 1, "minHeight": 56, "borderWidth": 1, "borderColor": "$line", "children": [
               {"type": "button", "action": "shuffle"}
