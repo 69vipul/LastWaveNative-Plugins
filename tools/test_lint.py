@@ -13,7 +13,7 @@ def skin(elements, **player):
 TOP = {"type": "topbar", "y": 0.05}
 PLAY = {"type": "controls", "y": 0.92}
 REST = {"type": "row", "y": 0.78, "children": [
-    {"type": "progress", "seek": True, "weight": 1}, {"type": "button", "action": "best_part", "when": "bestpart"},
+    {"type": "progress", "seek": True, "weight": 1}, {"type": "button", "action": "best_part", "when": "bestpart"}, {"type": "button", "action": "quality", "when": "quality"},
     {"type": "button", "action": "menu"}]}
 MORE = {"type": "actions", "y": 0.7}
 
@@ -29,7 +29,7 @@ class LintTest(unittest.TestCase):
 
     def test_the_first_page_has_every_basic_control(self):
         self.assertEqual(lint(skin([TOP, PLAY])),
-                         ["the first page lacks seeking, shuffle, repeat, like, the song's menu, best part"])
+                         ["the first page lacks seeking, shuffle, repeat, like, the song's menu, best part, quality badge"])
         side = {"landscape": [TOP, {**REST, "y": 0.5}, PLAY]}
         self.assertIn("the first page on its side lacks shuffle, repeat, like", lint(skin([TOP, MORE, REST, PLAY], **side)))
 

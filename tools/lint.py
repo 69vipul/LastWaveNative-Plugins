@@ -24,6 +24,7 @@ CONTROLS = {
     "previous": {"previous", "controls"}, "next": {"next", "controls"}, "seeking": {"seekbar"},
     "shuffle": {"shuffle", "actions"}, "repeat": {"repeat", "actions"}, "like": {"like", "actions"},
     "queue": {"queue", "topbar", "bottombar", "appqueue"}, "the song's menu": {"menu"}, "best part": {"bestpart"},
+    "quality badge": {"quality"},
 }
 # What something that shrinks still needs to be worth showing.
 SMALLEST = 72
