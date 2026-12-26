@@ -3,7 +3,7 @@
  "id": "newspaper",
  "name": "The Daily Wave",
  "author": "LastWave",
- "version": "1.3",
+ "version": "2.0",
  "description": "Your music as a broadsheet: blackletter masthead, halftone photo, live lyrics in print, classifieds for a queue. Five editions, 34 settings",
  "preview": "preview.png",
  "theme": {
@@ -297,7 +297,10 @@
            "speed",
            "equalizer",
            "output",
-           "details"
+           "details",
+           "artist",
+           "album",
+           "menu"
           ],
           "layout": "grid",
           "columns": 3,
@@ -417,12 +420,12 @@
        "children": [
         {
          "type": "column",
-         "width": 0.5,
+         "width": 0.56,
          "gap": 4,
          "children": [
           {
            "type": "artwork",
-           "width": 0.5,
+           "width": 0.56,
            "shrink": true
           },
           {
@@ -431,7 +434,7 @@
            "textSize": 10,
            "font": "fonts/OldStandard-Italic.ttf",
            "color": "$grey",
-           "width": 0.5,
+           "width": 0.56,
            "align": "start"
           }
          ]
@@ -616,6 +619,15 @@
         },
         {
          "type": "text",
+         "text": "Skip to the best part",
+         "textSize": 14,
+         "font": "fonts/OldStandard-Italic.ttf",
+         "color": "$red",
+         "action": "best_part",
+         "when": "bestpart"
+        },
+        {
+         "type": "text",
          "text": "{clock}",
          "textSize": 12,
          "font": "fonts/SpecialElite-Regular.ttf",
@@ -731,7 +743,10 @@
            "speed",
            "equalizer",
            "output",
-           "details"
+           "details",
+           "artist",
+           "album",
+           "menu"
           ],
           "layout": "grid",
           "columns": 3,
@@ -884,6 +899,41 @@
          "size": 44
         }
        ]
+      },
+      {
+       "type": "row",
+       "width": 0.92,
+       "arrange": "between",
+       "align": "center",
+       "children": [
+        {
+         "type": "text",
+         "text": "Clip this story",
+         "textSize": 14,
+         "font": "fonts/OldStandard-Italic.ttf",
+         "color": "$grey",
+         "action": "like",
+         "when": "!liked"
+        },
+        {
+         "type": "text",
+         "text": "Clipped and kept",
+         "textSize": 14,
+         "font": "fonts/OldStandard-Italic.ttf",
+         "color": "$red",
+         "action": "like",
+         "when": "liked"
+        },
+        {
+         "type": "text",
+         "text": "Skip to the best part",
+         "textSize": 14,
+         "font": "fonts/OldStandard-Italic.ttf",
+         "color": "$red",
+         "action": "best_part",
+         "when": "bestpart"
+        }
+       ]
       }
      ]
     }
@@ -952,7 +1002,10 @@
            "speed",
            "equalizer",
            "output",
-           "details"
+           "details",
+           "artist",
+           "album",
+           "menu"
           ],
           "layout": "grid",
           "columns": 3,
@@ -1088,6 +1141,35 @@
       {
        "type": "row",
        "width": 0.92,
+       "gap": 10,
+       "align": "center",
+       "children": [
+        {
+         "type": "time",
+         "text": "{time}",
+         "textSize": 13,
+         "font": "fonts/SpecialElite-Regular.ttf"
+        },
+        {
+         "type": "progress",
+         "style": "line",
+         "seek": true,
+         "thickness": 2,
+         "track": "$grey",
+         "color": "$ink",
+         "weight": 1
+        },
+        {
+         "type": "time",
+         "text": "{duration}",
+         "textSize": 13,
+         "font": "fonts/SpecialElite-Regular.ttf"
+        }
+       ]
+      },
+      {
+       "type": "row",
+       "width": 0.92,
        "arrange": "evenly",
        "align": "center",
        "children": [
@@ -1115,6 +1197,41 @@
          "type": "button",
          "action": "repeat",
          "size": 44
+        }
+       ]
+      },
+      {
+       "type": "row",
+       "width": 0.92,
+       "arrange": "between",
+       "align": "center",
+       "children": [
+        {
+         "type": "text",
+         "text": "Clip this story",
+         "textSize": 14,
+         "font": "fonts/OldStandard-Italic.ttf",
+         "color": "$grey",
+         "action": "like",
+         "when": "!liked"
+        },
+        {
+         "type": "text",
+         "text": "Clipped and kept",
+         "textSize": 14,
+         "font": "fonts/OldStandard-Italic.ttf",
+         "color": "$red",
+         "action": "like",
+         "when": "liked"
+        },
+        {
+         "type": "text",
+         "text": "Skip to the best part",
+         "textSize": 14,
+         "font": "fonts/OldStandard-Italic.ttf",
+         "color": "$red",
+         "action": "best_part",
+         "when": "bestpart"
         }
        ]
       }
@@ -1188,6 +1305,282 @@
     "name": "Custom (your colours)",
     "patch": {},
     "values": {}
+   }
+  ],
+  "landscape": [
+   {
+    "type": "row",
+    "x": 0.5,
+    "y": 0.5,
+    "width": 0.94,
+    "height": 0.96,
+    "gap": 18,
+    "children": [
+     {
+      "type": "column",
+      "width": 0.4,
+      "height": 0.94,
+      "gap": 4,
+      "arrange": "center",
+      "children": [
+       {
+        "type": "artwork",
+        "width": 0.38,
+        "shrink": true
+       },
+       {
+        "type": "text",
+        "text": "Photograph: {album}",
+        "textSize": 10,
+        "font": "fonts/OldStandard-Italic.ttf",
+        "color": "$grey"
+       }
+      ]
+     },
+     {
+      "type": "column",
+      "weight": 1,
+      "height": 0.96,
+      "gap": 2,
+      "children": [
+       {
+        "type": "row",
+        "width": 1,
+        "arrange": "between",
+        "align": "center",
+        "children": [
+         {
+          "type": "text",
+          "text": "CLOSE",
+          "textSize": 12,
+          "font": "fonts/SpecialElite-Regular.ttf",
+          "spacing": 0.04,
+          "action": "collapse"
+         },
+         {
+          "type": "text",
+          "text": "LYRICS",
+          "textSize": 12,
+          "font": "fonts/SpecialElite-Regular.ttf",
+          "spacing": 0.04,
+          "action": "lyrics"
+         },
+         {
+          "type": "text",
+          "text": "CLASSIFIEDS",
+          "textSize": 12,
+          "font": "fonts/SpecialElite-Regular.ttf",
+          "spacing": 0.04,
+          "action": "queue"
+         },
+         {
+          "type": "text",
+          "text": "STORY",
+          "textSize": 12,
+          "font": "fonts/SpecialElite-Regular.ttf",
+          "spacing": 0.04,
+          "action": "sheet:article"
+         },
+         {
+          "type": "text",
+          "text": "MORE",
+          "textSize": 12,
+          "font": "fonts/SpecialElite-Regular.ttf",
+          "spacing": 0.04,
+          "menu": {
+           "items": [
+            "share",
+            "add_to_playlist",
+            "download",
+            "radio",
+            "sleep_timer",
+            "speed",
+            "equalizer",
+            "output",
+            "details",
+            "artist",
+            "album",
+            "menu"
+           ],
+           "layout": "grid",
+           "columns": 3,
+           "dim": 0.35,
+           "fill": "$paper",
+           "ink": "$ink",
+           "corner": 0,
+           "borderWidth": 1,
+           "borderColor": "$rule"
+          }
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "{$masthead}",
+        "textSize": 24,
+        "font": "$mastfont",
+        "width": 1,
+        "enter": {
+         "animation": "press"
+        }
+       },
+       {
+        "type": "box",
+        "width": 1,
+        "height": 0.004,
+        "color": "$rule"
+       },
+       {
+        "type": "text",
+        "text": "{title}",
+        "textSize": 22,
+        "font": "fonts/PlayfairDisplay.ttf",
+        "bold": true,
+        "width": 1,
+        "enter": {
+         "animation": "headline",
+         "eachSong": true
+        }
+       },
+       {
+        "type": "text",
+        "text": "{artist}, from the album {album}",
+        "textSize": 13,
+        "font": "fonts/OldStandard-Italic.ttf",
+        "width": 1,
+        "color": "$grey",
+        "enter": {
+         "animation": "fade",
+         "eachSong": true
+        }
+       },
+       {
+        "type": "box",
+        "width": 1,
+        "height": 0.004,
+        "color": "$rule"
+       },
+       {
+        "type": "spacer"
+       },
+       {
+        "type": "text",
+        "text": "{line}",
+        "textSize": 14,
+        "font": "fonts/OldStandard-Italic.ttf",
+        "color": "$grey",
+        "when": "singing"
+       },
+       {
+        "type": "spacer"
+       },
+       {
+        "type": "row",
+        "width": 1,
+        "gap": 10,
+        "align": "center",
+        "children": [
+         {
+          "type": "time",
+          "text": "{time}",
+          "textSize": 13,
+          "font": "fonts/SpecialElite-Regular.ttf"
+         },
+         {
+          "type": "progress",
+          "style": "line",
+          "seek": true,
+          "thickness": 2,
+          "track": "$grey",
+          "color": "$ink",
+          "weight": 1
+         },
+         {
+          "type": "time",
+          "text": "{duration}",
+          "textSize": 13,
+          "font": "fonts/SpecialElite-Regular.ttf"
+         }
+        ]
+       },
+       {
+        "type": "row",
+        "width": 1,
+        "arrange": "evenly",
+        "align": "center",
+        "children": [
+         {
+          "type": "button",
+          "action": "shuffle",
+          "size": 44
+         },
+         {
+          "type": "button",
+          "action": "previous",
+          "size": 52
+         },
+         {
+          "type": "button",
+          "action": "play",
+          "size": 72
+         },
+         {
+          "type": "button",
+          "action": "next",
+          "size": 52
+         },
+         {
+          "type": "button",
+          "action": "repeat",
+          "size": 44
+         }
+        ]
+       },
+       {
+        "type": "row",
+        "width": 1,
+        "arrange": "between",
+        "align": "center",
+        "children": [
+         {
+          "type": "text",
+          "text": "Clip this story",
+          "textSize": 14,
+          "font": "fonts/OldStandard-Italic.ttf",
+          "color": "$grey",
+          "action": "like",
+          "when": "!liked"
+         },
+         {
+          "type": "text",
+          "text": "Clipped and kept",
+          "textSize": 14,
+          "font": "fonts/OldStandard-Italic.ttf",
+          "color": "$red",
+          "action": "like",
+          "when": "liked"
+         },
+         {
+          "type": "text",
+          "text": "Skip to the best part",
+          "textSize": 14,
+          "font": "fonts/OldStandard-Italic.ttf",
+          "color": "$red",
+          "action": "best_part",
+          "when": "bestpart"
+         },
+         {
+          "type": "text",
+          "text": "{clock}",
+          "textSize": 12,
+          "font": "fonts/SpecialElite-Regular.ttf",
+          "color": "$grey"
+         }
+        ]
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -1356,7 +1749,10 @@
             "speed",
             "equalizer",
             "output",
-            "details"
+            "details",
+            "artist",
+            "album",
+            "menu"
            ],
            "layout": "grid",
            "columns": 3,
@@ -1531,6 +1927,15 @@
          },
          {
           "type": "text",
+          "text": "Skip to the best part",
+          "textSize": 14,
+          "font": "fonts/OldStandard-Italic.ttf",
+          "color": "$red",
+          "action": "best_part",
+          "when": "bestpart"
+         },
+         {
+          "type": "text",
           "text": "{clock}",
           "textSize": 12,
           "font": "fonts/SpecialElite-Regular.ttf",
@@ -1646,7 +2051,10 @@
             "speed",
             "equalizer",
             "output",
-            "details"
+            "details",
+            "artist",
+            "album",
+            "menu"
            ],
            "layout": "grid",
            "columns": 3,
@@ -1799,6 +2207,41 @@
           "size": 44
          }
         ]
+       },
+       {
+        "type": "row",
+        "width": 0.92,
+        "arrange": "between",
+        "align": "center",
+        "children": [
+         {
+          "type": "text",
+          "text": "Clip this story",
+          "textSize": 14,
+          "font": "fonts/OldStandard-Italic.ttf",
+          "color": "$grey",
+          "action": "like",
+          "when": "!liked"
+         },
+         {
+          "type": "text",
+          "text": "Clipped and kept",
+          "textSize": 14,
+          "font": "fonts/OldStandard-Italic.ttf",
+          "color": "$red",
+          "action": "like",
+          "when": "liked"
+         },
+         {
+          "type": "text",
+          "text": "Skip to the best part",
+          "textSize": 14,
+          "font": "fonts/OldStandard-Italic.ttf",
+          "color": "$red",
+          "action": "best_part",
+          "when": "bestpart"
+         }
+        ]
        }
       ]
      }
@@ -1867,7 +2310,10 @@
             "speed",
             "equalizer",
             "output",
-            "details"
+            "details",
+            "artist",
+            "album",
+            "menu"
            ],
            "layout": "grid",
            "columns": 3,
@@ -2002,6 +2448,36 @@
        },
        {
         "type": "row",
+        "width": 0.94,
+        "gap": 10,
+        "align": "center",
+        "children": [
+         {
+          "type": "time",
+          "text": "{time}",
+          "textSize": 13,
+          "font": "fonts/SpecialElite-Regular.ttf"
+         },
+         {
+          "type": "progress",
+          "style": "segments",
+          "steps": 40,
+          "seek": true,
+          "thickness": 6,
+          "track": "$grey",
+          "color": "$red",
+          "weight": 1
+         },
+         {
+          "type": "time",
+          "text": "-{left}",
+          "textSize": 13,
+          "font": "fonts/SpecialElite-Regular.ttf"
+         }
+        ]
+       },
+       {
+        "type": "row",
         "width": 0.92,
         "arrange": "evenly",
         "align": "center",
@@ -2030,6 +2506,41 @@
           "type": "button",
           "action": "repeat",
           "size": 44
+         }
+        ]
+       },
+       {
+        "type": "row",
+        "width": 0.92,
+        "arrange": "between",
+        "align": "center",
+        "children": [
+         {
+          "type": "text",
+          "text": "Clip this story",
+          "textSize": 14,
+          "font": "fonts/OldStandard-Italic.ttf",
+          "color": "$grey",
+          "action": "like",
+          "when": "!liked"
+         },
+         {
+          "type": "text",
+          "text": "Clipped and kept",
+          "textSize": 14,
+          "font": "fonts/OldStandard-Italic.ttf",
+          "color": "$red",
+          "action": "like",
+          "when": "liked"
+         },
+         {
+          "type": "text",
+          "text": "Skip to the best part",
+          "textSize": 14,
+          "font": "fonts/OldStandard-Italic.ttf",
+          "color": "$red",
+          "action": "best_part",
+          "when": "bestpart"
          }
         ]
        }
@@ -2103,6 +2614,271 @@
      "name": "Custom (your colours)",
      "patch": {},
      "values": {}
+    }
+   ],
+   "landscape": [
+    {
+     "type": "row",
+     "x": 0.5,
+     "y": 0.5,
+     "width": 0.94,
+     "height": 0.96,
+     "gap": 18,
+     "children": [
+      {
+       "type": "column",
+       "width": 0.4,
+       "height": 0.94,
+       "gap": 4,
+       "arrange": "center",
+       "children": [
+        {
+         "type": "artwork",
+         "width": 0.38,
+         "shrink": true
+        },
+        {
+         "type": "text",
+         "text": "EXCLUSIVE",
+         "textSize": 12,
+         "font": "fonts/SpecialElite-Regular.ttf",
+         "color": "$red",
+         "spacing": 0.12
+        }
+       ]
+      },
+      {
+       "type": "column",
+       "weight": 1,
+       "height": 0.96,
+       "gap": 2,
+       "children": [
+        {
+         "type": "row",
+         "width": 1,
+         "arrange": "between",
+         "align": "center",
+         "children": [
+          {
+           "type": "text",
+           "text": "CLOSE",
+           "textSize": 12,
+           "font": "fonts/SpecialElite-Regular.ttf",
+           "spacing": 0.04,
+           "action": "collapse"
+          },
+          {
+           "type": "text",
+           "text": "LYRICS",
+           "textSize": 12,
+           "font": "fonts/SpecialElite-Regular.ttf",
+           "spacing": 0.04,
+           "action": "lyrics"
+          },
+          {
+           "type": "text",
+           "text": "CLASSIFIEDS",
+           "textSize": 12,
+           "font": "fonts/SpecialElite-Regular.ttf",
+           "spacing": 0.04,
+           "action": "queue"
+          },
+          {
+           "type": "text",
+           "text": "STORY",
+           "textSize": 12,
+           "font": "fonts/SpecialElite-Regular.ttf",
+           "spacing": 0.04,
+           "action": "sheet:article"
+          },
+          {
+           "type": "text",
+           "text": "MORE",
+           "textSize": 12,
+           "font": "fonts/SpecialElite-Regular.ttf",
+           "spacing": 0.04,
+           "menu": {
+            "items": [
+             "share",
+             "add_to_playlist",
+             "download",
+             "radio",
+             "sleep_timer",
+             "speed",
+             "equalizer",
+             "output",
+             "details",
+             "artist",
+             "album",
+             "menu"
+            ],
+            "layout": "grid",
+            "columns": 3,
+            "dim": 0.35,
+            "fill": "$paper",
+            "ink": "$ink",
+            "corner": 0,
+            "borderWidth": 1,
+            "borderColor": "$rule"
+           }
+          }
+         ]
+        },
+        {
+         "type": "box",
+         "width": 1,
+         "height": 0.004,
+         "color": "$rule"
+        },
+        {
+         "type": "text",
+         "text": "{title}",
+         "textSize": 24,
+         "font": "fonts/PlayfairDisplay.ttf",
+         "bold": true,
+         "width": 1,
+         "spacing": -0.02,
+         "enter": {
+          "animation": "slam",
+          "eachSong": true
+         }
+        },
+        {
+         "type": "text",
+         "text": "{artist} tells all",
+         "textSize": 14,
+         "font": "fonts/OldStandard-Bold.ttf",
+         "width": 1,
+         "color": "$red"
+        },
+        {
+         "type": "box",
+         "width": 1,
+         "height": 0.004,
+         "color": "$rule"
+        },
+        {
+         "type": "spacer"
+        },
+        {
+         "type": "text",
+         "text": "{line}",
+         "textSize": 14,
+         "font": "fonts/OldStandard-Italic.ttf",
+         "color": "$grey",
+         "when": "singing"
+        },
+        {
+         "type": "spacer"
+        },
+        {
+         "type": "row",
+         "width": 1,
+         "gap": 10,
+         "align": "center",
+         "children": [
+          {
+           "type": "time",
+           "text": "{time}",
+           "textSize": 13,
+           "font": "fonts/SpecialElite-Regular.ttf"
+          },
+          {
+           "type": "progress",
+           "style": "segments",
+           "steps": 40,
+           "seek": true,
+           "thickness": 6,
+           "track": "$grey",
+           "color": "$red",
+           "weight": 1
+          },
+          {
+           "type": "time",
+           "text": "-{left}",
+           "textSize": 13,
+           "font": "fonts/SpecialElite-Regular.ttf"
+          }
+         ]
+        },
+        {
+         "type": "row",
+         "width": 1,
+         "arrange": "evenly",
+         "align": "center",
+         "children": [
+          {
+           "type": "button",
+           "action": "shuffle",
+           "size": 44
+          },
+          {
+           "type": "button",
+           "action": "previous",
+           "size": 52
+          },
+          {
+           "type": "button",
+           "action": "play",
+           "size": 72
+          },
+          {
+           "type": "button",
+           "action": "next",
+           "size": 52
+          },
+          {
+           "type": "button",
+           "action": "repeat",
+           "size": 44
+          }
+         ]
+        },
+        {
+         "type": "row",
+         "width": 1,
+         "arrange": "between",
+         "align": "center",
+         "children": [
+          {
+           "type": "text",
+           "text": "Clip this story",
+           "textSize": 14,
+           "font": "fonts/OldStandard-Italic.ttf",
+           "color": "$grey",
+           "action": "like",
+           "when": "!liked"
+          },
+          {
+           "type": "text",
+           "text": "Clipped and kept",
+           "textSize": 14,
+           "font": "fonts/OldStandard-Italic.ttf",
+           "color": "$red",
+           "action": "like",
+           "when": "liked"
+          },
+          {
+           "type": "text",
+           "text": "Skip to the best part",
+           "textSize": 14,
+           "font": "fonts/OldStandard-Italic.ttf",
+           "color": "$red",
+           "action": "best_part",
+           "when": "bestpart"
+          },
+          {
+           "type": "text",
+           "text": "{clock}",
+           "textSize": 12,
+           "font": "fonts/SpecialElite-Regular.ttf",
+           "color": "$grey"
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   }
