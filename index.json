@@ -546,5 +546,17 @@
         "format": 1
       }
     ]
+  },
+  {
+    "id": "terminal-ui",
+    "name": "Terminal UI",
+    "author": "Pyrexus",
+    "version": "1.0",
+    "description": "DM Mono, square controls and eight color schemes for LastWave. Switch between Glyph, Platter, Spool, Scope and Script under Player style. Open Terminal on Home for colors and shortcuts. Glyph shows the original cover below Android 13.",
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/terminal-ui-1.0-a2eb7be875e2.lwp",
+    "sha256": "a2eb7be875e2bf5b39356631e85a58ec105c9e6bfb6c70a0fbc838dfa56f4117",
+    "size": 42921,
+    "format": 1,
+    "code": false
   }
 ]
