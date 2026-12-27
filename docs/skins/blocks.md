@@ -132,7 +132,7 @@ On the page an element fades in and out with the skin's transition. Inside a `ro
 | `best_part` | jumps to the best part, usually the chorus; show it with `"when": "bestpart"` |
 | `quality` | opens the signal path: what the song is, and what happens to it on the way out. As a `button` its icon follows the quality |
 | `volume_up`, `volume_down`, `mute` | the app's volume; `mute` brings the old level back |
-| `sleep_timer`, `speed`, `equalizer`, `auto_eq`, `output` | the app's sleep timer, speed and pitch, equaliser, AutoEQ and device picker |
+| `sleep_timer`, `speed`, `equalizer`, `auto_eq`, `output` | the app's sleep timer, unified audio controls tray (in-app volume, speed/slowed, pitch, reverb, plus Equalizer and Auto EQ below), direct equaliser, direct AutoEQ and device picker. **Prefer `speed` in themes** so users always get the full unified tray instead of bypassing it. |
 | `menu`, `share`, `add_to_playlist`, `download`, `radio`, `artist`, `album`, `details`, `video`, `jam` | the same as in the song's menu |
 | `lyrics_style`, `lyrics_size`, `lyrics_offset`, `lyrics_source` | the lyrics settings |
 | `translate`, `romanize`, `lyrics_options`, `lyrics_share` | translation, romanization, all lyrics options, sharing |

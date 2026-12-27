@@ -9,6 +9,13 @@ section lists everything in this repository), or download a `.lwp` from the
 
 A sound module is a `.lwp` with `sound.json` and its logo inside, installed from **Settings → Sound modules**.
 
+> **Important — Do not remove any Now Playing component**
+>
+> Themes may restyle or rearrange Now Playing, but must keep every core control and dialog reachable (including the `"quality"` badge → Signal Path pane and `"action": "speed"` → unified audio controls tray instead of direct `"equalizer"` / `"auto_eq"`).
+>
+> - **AI agents / theme builders:** read [forwifecoders.md](forwifecoders.md) before creating or editing a theme.
+> - **Engineers / architecture:** read [forpirocoders.md](forpirocoders.md).
+
 ## Layout
 
 | Path | What it holds |

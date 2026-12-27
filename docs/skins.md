@@ -1,5 +1,11 @@
 # LastWave skins
 
+> **Important — Do not remove any Now Playing component**
+>
+> A skin can restyle, move, or reimagine Now Playing, but must **never** remove any built-in Now Playing control or dialog. Keep the quality badge (`"action": "quality", "when": "quality"`) so users can open the Signal Path pane, and use `"action": "speed"` (the unified audio controls tray with in-app volume, pitch, slowed, reverb, Equalizer, and Auto EQ) instead of direct `"equalizer"` or `"auto_eq"` buttons.
+>
+> See [forwifecoders.md](../forwifecoders.md) (theme creation rules for AI agents) and [forpirocoders.md](../forpirocoders.md) (architecture across both repos).
+
 A skin restyles the whole app and, if it wants, replaces the Now Playing page.
 It is a `.lwp` (a zip) with a `skin.json` at its root (or inside one top folder) plus any
 pictures, fonts and shaders it names. Import it from **Settings → Skins**.
