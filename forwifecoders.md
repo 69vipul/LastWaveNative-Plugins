@@ -1,6 +1,6 @@
 # For Vibe Coders & AI Agents (`forwifecoders.md`)
 
-Everything an AI agent or theme builder needs to make ambitious, polished, zero-bug LastWave Native themes in `LastWaveNative-Plugins` — **without breaking a single app feature**.
+Everything an AI agent or creator needs to make ambitious, polished, zero-bug **themes (skins)** and **sound modules** in `LastWaveNative-Plugins` — **without breaking a single app feature**.
 
 > **NON-NEGOTIABLE RULE — NEVER REMOVE ANY NOW PLAYING COMPONENT**
 >
@@ -163,3 +163,50 @@ Up to 32 named animations in `player.animations`:
 - Confirm `"action": "quality", "when": "quality"` still exists on every player's first page and landscape page.
 
 For the full engine and packaging architecture across both repos, read [forpirocoders.md](forpirocoders.md).
+
+---
+
+## 5. Sound modules (`sounds/<id>/`)
+
+A sound module is a declarative DSP graph packaged as a `.lwp` (`sound.json` + square logo). It holds **no program code**, cannot touch files/accounts/network, and is simply toggled on/off by the listener.
+
+### Hard rules & limits
+- Folder: `sounds/<id>/` where `<id>` matches `^[a-z][a-z0-9_-]{0,31}$`.
+- Required `sound.json` fields: `id`, `name`, `author`, dotted `version`, `logo`, `about` (≤ 160 chars), `blocks`.
+- Logo: `"logo": "logo.png"` (`.png`, `.webp`, or `.jpg`, ≤ 512 KB, filename `^[A-Za-z0-9_-]{1,40}\.(png|webp|jpe?g)$`; square 512×512 filled to the edges).
+- Package caps (`tools/build.py`): `sound.json` ≤ 256 KB, logo ≤ 512 KB, `.lwp` ≤ 2 MB, optional store `screenshots` ≤ 8 (≤ 2 MB each, excluded from `.lwp`).
+- Graph caps: **96 blocks**, **160 movers + named values + picks combined**, **10 s total** across `delay` + `stutter`, **total weight ≤ 160** (e.g., `filter` = 1, `space` = 4, `chorus` = 5, `reverb` = 12, `ambience` = 14, `formula` ≈ 1 per 4 steps).
+- **Never edit `sounds.json` by hand** — CI generates and commits it.
+- Always bump `"version"` on updates.
+- **Test in the app before opening a PR:** CI only checks structure/sizes; the app validates the full DSP graph (`Settings → Sound modules → +`).
+
+### Signal routing & creative building blocks
+- Audio flows through `blocks[]` top-to-bottom; the last block is the output.
+- Route in parallel with `"in": "<earlier-block-id>"` or `"in": "song"` (dry signal), then combine with `mix` (`level`, `withLevel`; `-1` subtracts). Every block also supports `"mix": 0..1` (dry/wet).
+- **Generators & wet-only blocks replace or omit the dry song — always blend them with `mix`:** `noise`, `crackle`, `tone`, `ambience`, `chorus`.
+- **Available blocks:**
+  - Utility/routing: `gain`, `mix`, `pan`, `width`
+  - Tone & grit: `filter` (`lowpass`/`highpass`/`bandpass`/`notch`/`peak`/`lowshelf`/`highshelf`), `drive` (`soft`/`tube`/`tape`/`clip`/`fold` + `bias`), `crush`, `phaser`, `pitch` (`-12..12` st)
+  - Dynamics: `compressor` (with optional `with` sidechain block!), `gate` (with optional `with` sidechain), `punch` (transient `attack`/`sustain`)
+  - Space & time: `delay` (`cross`, stereo `offset`, `damping`), `reverb` (`room`/`hall`/`plate`, includes dry), `ambience` (custom wet-only reverb), `chorus` (wet-only), `stutter` (hold-triggered glitch/reverse loop), `space` (3D binaural head positioning: `around`, `up`, `distance`, `spread`)
+  - Sources & custom DSP: `noise` (`white`/`pink`/`brown`), `tone` (with `apart` Hz for binaural beats), `crackle`, `formula` (per-sample expression, up to 16 stateful vars)
+
+### Automation (`movers[]`), transitions & presets
+- Any numeric setting can automate via `{ "from": ..., "to": ..., "by": "<mover-id>" }` (or `"$control"`):
+  - `wave` (`sine`/`triangle`/`circle`/`square`), `drift` (slow random walk), `level` (envelope follower on `listen`), `beat` (hit detector on `listen`), `blend` (`when: "leaving" | "arriving"` for transitions), `math` (`x * y + add`), `map` (1–64 point curve/step sequencer from `x`), `formula` (~1500 Hz control-rate expression).
+  - Tip: pair a `circle` wave with a `map` to craft custom rhythms, rhythmic gates, or LFO shapes!
+- **Transitions** (optional, adjusts only — listener still toggles them on):
+  - `"crossfade": { "seconds": 1..12, "curve": "smooth" | "dip" | "overlap" }`
+  - `"automix": { "seconds": 4..30, "bassSwap": true|false, "beatMatch": true|false }`
+- **Named values (`controls[]`, ≤ 48):** author-side constants (`default`, `switch`, `choice`, `{ "pick": "$venue", "values": [...] }`) so you can keep one clean manifest and produce variations by changing a default. (The app does not display these sliders to listeners.)
+- **Formulas (`formula`):**
+  - Read: `in`, `other`, `side` (`-1`/`1`), `rate`, `a`–`f`, `pi`.
+  - Ops: `+ - * / % ^ < >`, `sin cos tanh exp log sqrt abs floor round min max random()`, `if(cond, a, b)`.
+- **Good starter examples:** [sounds/orbit/sound.json](sounds/orbit/sound.json) (8D circling), [sounds/reverb/README.md](sounds/reverb/README.md) (wet-only ducked reverb send), and full reference in [docs/sounds.md](docs/sounds.md).
+
+### Step-by-step: creating a new sound module
+1. Read [docs/sounds.md](docs/sounds.md) and copy patterns from `sounds/`.
+2. Create `sounds/<id>/sound.json` and `sounds/<id>/logo.png` (square, ≤ 512 KB).
+3. Test directly inside **Settings → Sound modules → +** in the app (catches DSP/graph errors CI doesn't run).
+4. Open a PR and verify CI prints `ok   sounds/<id>`.
+5. Bump `"version"` on every update.

@@ -1,6 +1,6 @@
 # Architecture Guide (`forpirocoders.md`)
 
-Deep technical guide to the LastWave Native skin/theme architecture across both repositories:
+Deep technical guide to the LastWave Native **skin/theme** and **sound module** architecture across both repositories:
 - **Plugins / themes repo:** `Clash-Projects/LastWaveNative-Plugins`
 - **Android host app:** `Clash-Projects/LastWave-Native`
 
@@ -150,3 +150,36 @@ When `AudioControlsSheet` calls `onDismiss()` and then `onOpenEqualizer()` / `on
 - Sandboxed code API: [docs/skins/code.md](docs/skins/code.md)
 - Gallery metadata: [docs/skins/gallery.md](docs/skins/gallery.md)
 - Sound modules: [docs/sounds.md](docs/sounds.md)
+
+---
+
+## 6. Sound Modules Architecture (`sounds/` ↔ `data/sound/` ↔ `cpp/SoundGraph`)
+
+Sound modules are pure declarative DSP graphs with **no executable code** (unlike `SkinCode`):
+
+```mermaid
+flowchart LR
+    A["sounds/&lt;id&gt;/sound.json + logo"] --> B["CI: tools/build.py"]
+    B --> C["&lt;id&gt;-&lt;ver&gt;-&lt;sha12&gt;.lwp + sounds.json"]
+    C --> D["Android: PluginCatalog / SoundModules"]
+    D --> E["SoundSpec + SoundFormula + SoundTransitions"]
+    E --> F["C++ Engine: SoundGraph.cpp/.h (DspProcessor / AudioEngine)"]
+```
+
+### Packaging caps (`tools/build.py`)
+- `SOUND_ID`: `^[a-z][a-z0-9_-]{0,31}$`; `LOGO`: `^[A-Za-z0-9_-]{1,40}\.(png|webp|jpe?g)$`.
+- Size limits: `MAX_SOUND = 256 KB`, `MAX_LOGO = 512 KB`, `MAX_SOUND_LWP = 2 MB`.
+- CI validates manifest metadata, ID/filename rules, and size limits only — it does **not** compile or validate the DSP graph semantics. Authors must load the module in LastWave (**Settings → Sound modules → +**) to run full graph validation.
+
+### Android & C++ host files (`LastWave-native`)
+| Layer | Files |
+|---|---|
+| Kotlin spec & validation | `app/src/main/java/com/lastwave/app/data/sound/SoundSpec.kt`, `SoundModules.kt`, `SoundFormula.kt`, `SoundTransitions.kt` |
+| Marketplace & UI | `data/skin/PluginCatalog.kt`, `ui/sound/SoundModulesScreen.kt`, `ui/sound/SoundModulesViewModel.kt`, `ui/skin/PluginMarket.kt`, `PluginMarketViews.kt` |
+| Native C++ DSP runtime | `app/src/main/cpp/SoundGraph.h`, `SoundGraph.cpp`, integrated with `DspProcessor.h/.cpp` and `AudioEngine.h/.cpp` |
+
+### Runtime invariants & budgets
+- **Static graph limits:** ≤ 96 blocks, ≤ 160 movers + controls + picks combined, ≤ 10 s cumulative `delay` + `stutter` buffer, total DSP weight ≤ 160 (`filter` = 1, `space` = 4, `chorus` = 5, `reverb` = 12, `ambience` = 14, `formula` ≈ 1 per 4 ops).
+- **Execution rates:** `formula` blocks run per audio sample (max 16 persistent state variables); `formula` movers run at ~1500 Hz control rate once for both channels.
+- **Safety:** host normalizes loudness near the source track and automatically disables a module if the device cannot keep up in real time.
+- **Transitions:** `crossfade` (1–12 s) and `automix` (4–30 s) only override tuning parameters; enabling/disabling crossfade or AutoMix remains controlled by the listener. `blend` movers (`leaving` / `arriving`) expose transition progress inside the DSP graph.

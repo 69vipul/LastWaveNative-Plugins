@@ -67,6 +67,8 @@ People can add any public GitHub repo in the app: **+ → From a GitHub link**, 
 - Otherwise the app takes the `.lwp` from the newest release, or the repo itself when `skin.json` or `sound.json` is at its root.
 - A link to a folder, a release or a `.lwp` file works too. These get no updates; add the link again for a new version.
 
+> **Guides:** [forwifecoders.md](forwifecoders.md) (theme & sound module instructions for AI agents) · [forpirocoders.md](forpirocoders.md) (architecture across both repos)
+
 ## Building locally
 
 ```sh
