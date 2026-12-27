@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 
 from build import MAX_OLDER, PluginError, build_skin, build_sound, older_versions, shared_font_files
-from lint import SCREENS, SIDEWAYS, contrast, offered, resolved, rgb, walk_dicts
+from lint import SCREENS, SIDEWAYS, contrast, offered, resolved, rgb, visible, walk_dicts
 
 
 def entry(version, **more):
@@ -103,6 +103,22 @@ class TerminalSkinTest(unittest.TestCase):
                     self.assertGreaterEqual(contrast(rgb(colors["line"]), rgb(colors[paper])), 3, paper)
                 self.assertGreaterEqual(contrast(rgb(colors["onAccent"]), rgb(colors["accent"])), 4.5)
 
+    def test_each_play_key_has_one_contrasting_glyph_per_state_and_scheme(self):
+        player = self.skin["player"]
+        for choice in self.settings["scheme"]["choices"]:
+            for layout in (player["elements"], player["landscape"], self.skin["miniPlayer"]["blocks"]):
+                settings = [{**self.settings["scheme"], "default": choice["id"]}]
+                buttons = [e for e in walk_dicts(resolved({"settings": settings, "layout": layout})["layout"])
+                           if e.get("action") == "play"]
+                self.assertEqual(len(buttons), 1)
+                button = buttons[0]
+                self.assertEqual(button["color"], choice["id"])
+                for state in ("playing", "paused"):
+                    with self.subTest(scheme=choice["name"], state=state):
+                        glyphs = [e for e in button["children"] if state in e["when"] and False not in e["when"]]
+                        self.assertEqual(len(glyphs), 1)
+                        self.assertGreaterEqual(contrast(rgb(glyphs[0]["color"]), rgb("#" + button["color"])), 4.5)
+
     def test_player_styles_keep_transport_in_both_orientations(self):
         # SkinPlayers resolves the root player's variants only with a players array.
         self.assertIsInstance(self.skin["players"], list)
@@ -118,6 +134,16 @@ class TerminalSkinTest(unittest.TestCase):
                 for name, screen in screens.items():
                     with self.subTest(style=variant["id"], screen=name):
                         self.assertFalse(required - offered(player[key], screen))
+                        types = {e["type"] for e in visible(player[key], screen)}
+                        self.assertEqual("visualizer" in types, variant["id"] == "scope")
+                        self.assertEqual("lyrics" in types, variant["id"] == "script")
+                        # The host checks for visualizers and lyrics even inside hidden containers.
+                        # A spacer leaves those children out of the parsed player entirely.
+                        for e in walk_dicts(player[key]):
+                            if "lyrics" in e:
+                                self.assertEqual(e["type"], "lyrics" if variant["id"] == "script" else "spacer")
+                            if any(child["type"] == "visualizer" for child in e.get("children", [])):
+                                self.assertEqual(e["type"], "stack" if variant["id"] == "scope" else "spacer")
 
     def test_no_player_or_sheet_controls_are_discarded_by_skin_nest(self):
         def count(elements, depth=0):
