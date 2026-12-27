@@ -1,102 +1,152 @@
 # Architecture Guide (`forpirocoders.md`)
 
-Technical overview of the LastWave Native theme/skin system across both repositories:
+Deep technical guide to the LastWave Native skin/theme architecture across both repositories:
 - **Plugins / themes repo:** `Clash-Projects/LastWaveNative-Plugins`
 - **Android host app:** `Clash-Projects/LastWave-Native`
 
-> **Core invariant — Now Playing feature parity**
+> **Core architectural invariant — Now Playing feature parity**
 >
-> Skins own presentation and layout, never feature availability. Do not remove any Now Playing control, dialog, or route from themes (including `quality` → Signal Path and `speed` → unified `AudioControlsSheet`). See [forwifecoders.md](forwifecoders.md) for the agent checklist.
+> Skins own **presentation, layout, motion, shaders, and app chrome** — never **feature availability**. Every theme must keep every Now Playing control and dialog reachable (including `quality` → `SignalPathHost` and `speed` → unified `AudioControlsSheet`). For the concise agent checklist, see [forwifecoders.md](forwifecoders.md).
 
-## 1. Repository & Packaging Pipeline (`LastWaveNative-Plugins`)
+---
 
+## 1. End-to-End Flow
+
+```mermaid
+flowchart LR
+    A["skins/&lt;id&gt;/skin.json + assets + code/src"] --> B["CI: tools/build.py"]
+    B --> C["Deterministic &lt;id&gt;-&lt;ver&gt;-&lt;sha12&gt;.lwp"]
+    B --> D["index.json (SHA-256, size, versions[≤5])"]
+    C --> E["GitHub Release: lwp"]
+    D --> F["Android: OnlineSkins / SkinStore"]
+    E --> F
+    F --> G["SkinParser + SkinLookSync"]
+    G --> H["SkinPlayerScreen / SkinAppPages / SkinTheming"]
+    H --> I["SkinActionHost → Native Sheets (SignalPathHost, AudioControlsSheet)"]
+    H --> J["AGSL / GLSL ES Shaders &amp; Isolated SkinCode Process"]
+```
+
+---
+
+## 2. Plugins Repository & CI (`LastWaveNative-Plugins`)
+
+### Directory layout
 ```
 skins/<id>/
   skin.json              # Declarative manifest (format 1)
-  preview.png            # Required preview shown in Skins picker
-  fonts/ img/ icons/     # Optional bundled assets (relative paths only)
-  shaders/*.agsl         # Optional AGSL runtime shaders (Android 13+)
-  sounds/                # Optional UI sound effects (tap/screen/open/close)
-  code/src/**/*.java     # Optional skin code compiled against api/
-tools/build.py           # Validation, javac + d8 dex compile, deterministic .lwp zip, index.json
-tools/lint.py            # Static layout, contrast, shader, and Now Playing control checks
+  preview.png            # Preview shown in Settings → Skins
+  fonts/ img/ icons/     # Bundled assets (relative paths only; include font licence .txt)
+  shaders/*.agsl         # AGSL shaders (≤ 64 KB each)
+  sounds/                # Optional UI sound files (tap/screen/open/close, ≤ 1 MB each)
+  code/src/**/*.java     # Optional Java source compiled against api/ (never commit .dex)
 api/com/lastwave/skin/api/
-  SkinCode.java          # Entry contract loaded by the host app
-  SkinEvent.java         # Event payloads passed to skin code
-  SkinFrame.java         # Per-frame playback/audio snapshot
-  SkinHost.java          # Host callbacks exposed to skin code
+  SkinCode.java          # Entry interface (public no-arg constructor)
+  SkinEvent.java         # SONG, PLAY, PAUSE, BEAT, TOUCH, SETTING, KEY
+  SkinFrame.java         # Per-frame playback/audio state
+  SkinHost.java          # setText, runAction, setFrameRate, version
+tools/build.py           # Strict validator, javac + d8 compiler, deterministic zipper, index generator
+tools/lint.py            # Static viewport/overlap, contrast, shader, slider & Now Playing checker
 ```
 
-### Build & release flow (`.github/workflows/build.yml`)
-1. `test_build` + `python3 tools/build.py --out dist`:
-   - Enforces manifest constraints (`FORMAT = 1`, folder name = `id`, dotted `version`, path traversal guards, extension allowlist, size caps: 300 files, 24 MB/file, 8 MB dex, 32 MB `.lwp`).
-   - Refuses committed `.dex` files; compiles `code/src` with `javac` + `d8` against `api/`.
-   - Packs deterministic `<id>-<version>-<sha12>.lwp` zips with fixed timestamps.
-   - Emits `index.json` / `sounds.json` with SHA-256, size, and up to `MAX_OLDER = 5` prior versions.
-2. `test_lint` + `python3 tools/lint.py`:
-   - Non-fatal warning pass covering screen bounds/overlaps (portrait + landscape), color contrast, slider bounds, AGSL `resolution` guards, and required Now Playing controls (`CONTROLS` map in `tools/lint.py`).
-3. On pushes to `main` (never PRs or `workflow_dispatch`):
-   - Uploads new `.lwp` assets to the `lwp` GitHub release.
-   - Commits updated `index.json` / `sounds.json`.
-   - Deletes release assets no longer referenced by either index.
+### Hard packaging limits (`tools/build.py`)
+- `FORMAT = 1`, `id` regex `^[a-z0-9][a-z0-9._-]{0,47}$`, dotted `version` `^\d+(\.\d+){0,3}$`.
+- Allowed extensions: `png`, `jpg`, `jpeg`, `webp`, `gif`, `json`, `ttf`, `otf`, `agsl`, `ogg`, `wav`, `mp3`, `mp4`, `dex`, `txt` (`txt` rides along for font licenses; skipped on import).
+- Caps: `MAX_FILES = 300`, `MAX_FILE = 24 MB`, `MAX_DEX = 8 MB`, `MAX_LWP = 32 MB`, `MAX_OLDER = 5` prior versions kept in `index.json` / release.
+- Store `screenshots` (≤ 8, ≤ 2 MB each) are indexed separately and excluded from the `.lwp`.
+- Committed `.dex` files are **rejected**; CI always compiles `code/src` from reviewed source using `javac` + `d8`.
+- Fixed zip timestamps make packaging deterministic: unchanged skins produce identical SHA-256 hashes.
 
-Because published filenames include their content hash, bumping `version` in `skin.json` guarantees clients fetch the new `.lwp` while older hashes remain immutable during rollout.
+### CI workflow (`.github/workflows/build.yml`)
+1. `test_build` + `python3 tools/build.py --out dist` (hard gate).
+2. `test_lint` + `python3 tools/lint.py` (warning-only gate; checks 4 virtual screens: `360×592`, `360×592@1.3x`, `411×843`, `740×336`, contrast ratios, slider bounds `±1e6`, AGSL `resolution` guards, `nowplaying` on app pages, and the `CONTROLS` parity map).
+3. On pushes to `main` only (skipped on PRs and `workflow_dispatch`): uploads new `.lwp` assets to release `lwp`, commits `index.json`/`sounds.json`, and deletes unreferenced release assets.
 
-## 2. Host Skin Engine (`LastWave-native`)
+---
 
-### Parsing & storage (`app/src/main/java/com/lastwave/app/data/skin/`)
-- **Manifest & model:** `Skin.kt` (core types + `SkinAction` enum), `SkinBlocks.kt`, `SkinMoreBlocks.kt`, `SkinPages.kt`, `SkinPlayers.kt`, `SkinChrome.kt`, `SkinSettings.kt`, `SkinAnimation.kt`, `SkinCondition.kt`, `SkinSurface.kt`.
-- **Parsers:** `SkinParser.kt`, `SkinMotionParser.kt`, `SkinJson.kt`. Action names are normalized ignoring case, `_`, and `-`.
-- **Storage & catalog:** `SkinStore.kt`, `OnlineSkins.kt`, `PluginCatalog.kt`, `GithubLink.kt`, `SkinGallery.kt`, `SkinHistory.kt`, `SkinSet.kt`, `SkinMedia.kt`.
-- **Theme sync:** `SkinLooks.kt`, `SkinLookSync.kt`, `SkinLookRestore.kt`, `SkinListLooks.kt`.
+## 3. Android Host Skin Engine (`LastWave-native`)
 
-### Rendering & runtime (`app/src/main/java/com/lastwave/app/ui/skin/`)
-- **Theming & chrome:** `SkinTheming.kt`, `SkinChromeLooks.kt`, `SkinAppBackground.kt`, `SkinGlass.kt`, `SkinShapes.kt`, `SkinPress.kt`, `SkinMotion.kt`, `SkinSounds.kt`.
-- **Now Playing host:** `SkinPlayerScreen.kt`, `SkinPlayerPicker.kt`, `SkinFreePage.kt`, `SkinArranger.kt`, `SkinBlockViews.kt`, `SkinMoreBlockViews.kt`, `SkinMiniPlayer.kt`, `SkinMiniBlocks.kt`.
-- **State & conditions:** `SkinState.kt`
-  - `shows(element)` checks `element.group` and evaluates `element.conditions` via `state(name)`.
-  - Unknown condition names return `null` (treated as `false`). That is why `"quality" -> "true"` is used for backward compatibility: older builds hide badges they cannot populate.
-  - Tokens `{quality}`, `{qualityname}`, `{qualityformat}` delegate to `qualityBadgeText`, `qualityTitle`, and `songQualityLabel` in `playback/QualityBadge.kt` so badges match the default player verbatim (including live quality switches).
-- **Lyrics & queue views:** `SkinLyricsView.kt`, `SkinLyricRows.kt`, `SkinLyricsTools.kt`, `SkinTerminalLyrics.kt`, `SkinQueueView.kt`, `SkinQueueReorder.kt`, `SkinTreeQueue.kt`.
-- **Custom sheets & app pages:** `SkinSheets.kt`, `SkinAppPages.kt`, `SkinPageBlocks.kt`, `SkinPageAppBlocks.kt`, `SkinPagesViewModel.kt`.
-- **Visuals, shaders & code:** `SkinShader.kt`, `SkinShaderSource.kt`, `SkinGlView.kt`, `SkinMovingBackground.kt`, `SkinMovingCover.kt`, `SkinBeat.kt`, `SkinElementMotion.kt`, `SkinIntro.kt`, `SkinCodeSurface.kt`, `SkinCodePad.kt`, `SkinCodeRow.kt`.
-- **Built-in editor & marketplace:** `SkinsScreen.kt`, `SkinsViewModel.kt`, `SkinEditorScreen.kt`, `SkinEditorViewModel.kt`, `SkinEditorControls.kt`, `MarketplaceScreen.kt`, `PluginMarket.kt`.
+### Data & parsing layer (`app/src/main/java/com/lastwave/app/data/skin/`)
+| Area | Files |
+|---|---|
+| Core model & actions | `Skin.kt` (`SkinAction` enum), `SkinBlocks.kt`, `SkinMoreBlocks.kt`, `SkinPages.kt`, `SkinPlayers.kt`, `SkinChrome.kt`, `SkinSettings.kt`, `SkinAnimation.kt`, `SkinCondition.kt`, `SkinSurface.kt` |
+| Parsing | `SkinParser.kt`, `SkinMotionParser.kt`, `SkinJson.kt` — normalizes action strings ignoring case, `_`, and `-` |
+| Storage & catalog | `SkinStore.kt`, `OnlineSkins.kt`, `PluginCatalog.kt`, `GithubLink.kt`, `SkinGallery.kt`, `SkinHistory.kt`, `SkinSet.kt`, `SkinMedia.kt` |
+| Theme / look sync | `SkinLooks.kt`, `SkinLookSync.kt`, `SkinLookRestore.kt`, `SkinListLooks.kt` |
+| Code metadata | `SkinCode.kt` |
 
-## 3. Now Playing Action Parity (`SkinActions.kt`)
+### UI & runtime layer (`app/src/main/java/com/lastwave/app/ui/skin/`)
+| Area | Files |
+|---|---|
+| Global theming & chrome | `SkinTheming.kt`, `SkinChromeLooks.kt`, `SkinAppBackground.kt`, `SkinGlass.kt`, `SkinShapes.kt`, `SkinPress.kt`, `SkinMotion.kt`, `SkinSounds.kt`, `SkinIntro.kt` |
+| Now Playing & mini bar | `SkinPlayerScreen.kt`, `SkinPlayerPicker.kt`, `SkinFreePage.kt`, `SkinArranger.kt`, `SkinBlockViews.kt`, `SkinMoreBlockViews.kt`, `SkinMiniPlayer.kt`, `SkinMiniBlocks.kt`, `SkinPanels.kt` |
+| State & conditions | `SkinState.kt` (`shows()`, `state()`, `stateToken()`) |
+| Actions & native sheets | `SkinActions.kt` (`perform()`, `SkinActionHost()`) |
+| Lyrics & queue renderers | `SkinLyricsView.kt`, `SkinLyricRows.kt`, `SkinLyricsTools.kt`, `SkinTerminalLyrics.kt`, `SkinQueueView.kt`, `SkinQueueReorder.kt`, `SkinTreeQueue.kt` |
+| Custom sheets & app pages | `SkinSheets.kt`, `SkinAppPages.kt`, `SkinPageBlocks.kt`, `SkinPageAppBlocks.kt`, `SkinPagesViewModel.kt`, `SkinSettingsLink.kt`, `SkinSettingsSheet.kt` |
+| Shaders, media & motion | `SkinShader.kt`, `SkinShaderSource.kt`, `SkinGlView.kt`, `SkinMovingBackground.kt`, `SkinMovingCover.kt`, `SkinBeat.kt`, `SkinElementMotion.kt`, `SkinSubject.kt` |
+| Sandboxed code runtime | `SkinCodeSurface.kt`, `SkinCodePad.kt`, `SkinCodeRow.kt` |
+| Editor & marketplace | `SkinsScreen.kt`, `SkinsViewModel.kt`, `SkinEditorScreen.kt`, `SkinEditorViewModel.kt`, `SkinEditorControls.kt`, `MarketplaceScreen.kt`, `PluginMarket.kt`, `PluginMarketViews.kt`, `SkinGalleryList.kt`, `SkinGalleryViewModel.kt`, `SkinDetail.kt`, `SkinPartsSection.kt`, `SkinLocked.kt`, `SkinCard.kt`, `SkinBubbleMenu.kt` |
 
-Both the default player (`ui/player/FullPlayer.kt`) and skinned players (`ui/skin/SkinActions.kt`) delegate native overlays to the exact same Compose hosts:
+---
 
-| Skin action | Host composable | Notes |
+## 4. Key Runtime Contracts & Subtle Gotchas
+
+### A. Feature-parity action mapping (`SkinActions.kt`)
+Both `ui/player/FullPlayer.kt` and `ui/skin/SkinActions.kt` invoke the **exact same** Compose overlays:
+
+| Action | Opens | Parity notes |
 |---|---|---|
-| `quality` | `SignalPathHost(player, done)` | Opens the Fidelity / Signal Path sheet (codec, route, direct output, bit-perfect, underruns, glitches). |
-| `speed` | `AudioControlsSheet(player, state, ...)` | Opens the **unified** tray: in-app volume, speed/slowed, pitch, reverb (when available), plus Equalizer and Auto EQ below (and Music Haptics when enabled). Inherits the active skin's `MaterialTheme` and `SkinCornerShape`. |
-| `equalizer` | `EqualizerDialog(...)` | Direct dialog — bypasses `AudioControlsSheet`. Do **not** use as the primary sound/EQ button in themes. |
-| `auto_eq` / `autoEq` | `AutoEqDialog(...)` | Direct dialog — bypasses `AudioControlsSheet`. Do **not** use as the primary sound/EQ button in themes. |
+| `quality` | `SignalPathHost(player, done)` | Fidelity / Signal Path sheet (codec, route, direct output, exclusive endpoint, bit-perfect, glitches, underruns). |
+| `speed` | `AudioControlsSheet(player, state, ...)` | **Unified** tray: in-app volume, slowed/speed, pitch, reverb (when available), Equalizer & Auto EQ buttons below (plus Music Haptics when enabled). Styled with the active skin's `MaterialTheme` & `SkinCornerShape`. |
+| `equalizer` | `EqualizerDialog(...)` | Direct dialog — bypasses `AudioControlsSheet`. Avoid in themes. |
+| `auto_eq` / `autoEq` | `AutoEqDialog(...)` | Direct dialog — bypasses `AudioControlsSheet`. Avoid in themes. |
 
-### Sheet-switching guard
-In `SkinActionHost`, `done` is defined as:
-
+**Sheet-switching safety:**
 ```kotlin
 val done: () -> Unit = { if (actions.open == action) actions.open = null }
 ```
+When `AudioControlsSheet` calls `onDismiss()` and then `onOpenEqualizer()` / `onOpenAutoEq()`, the new `actions.open` is already different from `action`, so `done()` never closes the newly opened dialog.
 
-When `AudioControlsSheet` calls `onDismiss()` followed by `onOpenEqualizer()` / `onOpenAutoEq()`, the new `actions.open` value is preserved and never immediately closed.
+### B. Backward-compatible quality tokens (`SkinState.kt`)
+- Unknown condition names return `null` (evaluated as `false`).
+- `"quality" -> "true"` intentionally hides `"when": "quality"` badges on older app builds that lack `SkinAction.QUALITY` / `{quality}`.
+- `{quality}`, `{qualityname}`, and `{qualityformat}` call `qualityBadgeText`, `qualityTitle`, and `songQualityLabel` from `playback/QualityBadge.kt`, matching the default player verbatim (including live quality-switch labels).
 
-## 4. Variant & Patch Resolution
+### C. Shader pipeline (`SkinShader.kt` / `SkinShaderSource.kt` / `SkinGlView.kt`)
+- **Post-process shaders** (`uniform shader content;`) require Android 13+ (`RuntimeShader`). Android evaluates them outside element bounds, so missing the `resolution` clip guard lets them bleed over the whole page.
+- **Generative shaders** (no `content` uniform) run on Android 13+ via AGSL **and** on Android 7–12 by translating AGSL to GLSL ES (`SkinGlView.kt`).
+- `SkinShader` logs compile errors under tag `SkinShader` with original line numbers, and auto-disables persistently slow shaders until app restart.
+- Touch-handling caveat: a generative shader overlay consumes taps, so layer it beneath interactive controls.
 
-Skins frequently define multiple player styles via `players[]` or `player.variants[]`, and theme presets via `settings[].choices[].patch` (JSON Merge Patch semantics: objects merge, `null` deletes, primitives/arrays replace). When auditing or adding controls:
-- Check the base `player` **and** every `players[]` entry.
-- Check `landscape` specs and `sheets[]`.
-- Check every `settings[].choices[].patch` (some skins store minified single-line JSON patches).
-- Check `menu` / `items` arrays (strings or objects).
-- Normalize action strings by stripping `_`/`-` and lowercasing.
+### D. Motion & audio clocks (`SkinElementMotion.kt` / `SkinBeat.kt`)
+- Supports keyframe timelines driven by `time`, `progress`, `line`, `word`, `beat`, `bass`, `mid`, `treble`.
+- Multiple `animate` entries compose (offsets/rotations/blurs add; scales/opacities multiply).
+- Honors Android's reduced-motion setting: loops/events/music clocks stop, `enter`/`once` snap to final keyframe, while `progress`/`line` keep tracking the song.
 
-## 5. Reference Docs
+### E. Sandboxed `SkinCode` isolation (`SkinCodeSurface.kt`)
+- Runs inside an **isolated Android process** with no filesystem, DB, account, network, or permission access, and no binder back into LastWave.
+- User approval is pinned to the `.dex` SHA-256; updating the `.dex` resets consent to off.
+- Strict watchdogs: 10 s first frame, 3 s subsequent frames, max 720 px/side. 3 consecutive crashes/hangs disable the code until re-enabled.
+- API v2 adds `KEY` events, `setFrameRate(1..60)` (capped at 30 on battery saver), and `version()`; wrap v2 calls in `try { ... } catch (LinkageError)` for v1 compatibility.
 
-- Manifest format: [docs/skins.md](docs/skins.md)
-- Actions, tokens, and blocks: [docs/skins/blocks.md](docs/skins/blocks.md)
-- Multiple players, sheets, menus, mini bar: [docs/skins/players.md](docs/skins/players.md)
+### F. JSON Merge Patch resolution (`players[]`, `variants[]`, `settings[]`)
+- Option patches apply first, then `settings[].choices[].patch` and player `variants[].patch` using JSON Merge Patch semantics (objects merge, `null` removes keys, arrays/primitives replace wholesale).
+- Many skins embed minified single-line JSON patches — always parse structurally (not naive regex) when writing migration or audit scripts.
+- Static lint (`tools/lint.py`) checks only default setting values (`resolved(skin)`), so manually verify non-default player styles, variants, and choice patches preserve every Now Playing control.
+
+---
+
+## 5. Deeper Docs
+
+- Format overview: [docs/skins.md](docs/skins.md)
+- Blocks, actions & tokens: [docs/skins/blocks.md](docs/skins/blocks.md)
+- Players, variants, sheets, menus & mini bar: [docs/skins/players.md](docs/skins/players.md)
+- Chrome & looks: [docs/skins/chrome.md](docs/skins/chrome.md), [docs/skins/looks.md](docs/skins/looks.md)
+- Lyrics: [docs/skins/lyrics.md](docs/skins/lyrics.md)
+- Shaders & moving covers: [docs/skins/shaders.md](docs/skins/shaders.md)
+- Motion & clocks: [docs/skins/motion.md](docs/skins/motion.md)
+- App pages & startup intro: [docs/skins/pages.md](docs/skins/pages.md)
 - Settings & patches: [docs/skins/settings.md](docs/skins/settings.md)
-- Shaders & motion: [docs/skins/shaders.md](docs/skins/shaders.md), [docs/skins/motion.md](docs/skins/motion.md)
-- Skin code API: [docs/skins/code.md](docs/skins/code.md)
+- Sandboxed code API: [docs/skins/code.md](docs/skins/code.md)
+- Gallery metadata: [docs/skins/gallery.md](docs/skins/gallery.md)
 - Sound modules: [docs/sounds.md](docs/sounds.md)

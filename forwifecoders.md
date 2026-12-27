@@ -1,73 +1,165 @@
 # For Vibe Coders & AI Agents (`forwifecoders.md`)
 
-Read this before creating or editing any theme in `LastWaveNative-Plugins`.
+Everything an AI agent or theme builder needs to make ambitious, polished, zero-bug LastWave Native themes in `LastWaveNative-Plugins` — **without breaking a single app feature**.
 
 > **NON-NEGOTIABLE RULE — NEVER REMOVE ANY NOW PLAYING COMPONENT**
 >
-> A theme may restyle, move, resize, or restage LastWave's Now Playing screen — it must **never** strip away built-in Now Playing features. Every theme's primary player page (and landscape layout, if defined) must keep **all** core controls and dialogs reachable and working.
+> You can completely reimagine the layout, art direction, shaders, animations, fonts, sounds, pages, and custom sheets. You must **never** strip away any built-in Now Playing control or dialog. Every player's first page (portrait **and** landscape, across all `players[]`, `variants[]`, and `settings[].choices[].patch`) must keep every core control reachable and working.
 
-## Required Now Playing checklist
+---
 
-Keep every one of these on the first player page (portrait **and** landscape):
+## 1. Non-negotiable Now Playing checklist
 
-| Component | Required action / block |
-|---|---|
-| Play / Pause | `play` (or `controls`) |
-| Previous / Next | `previous`, `next` (or `controls`) |
-| Seekbar | `seekbar`, or `progress` with `"seek": true` |
-| Shuffle & Repeat | `shuffle`, `repeat` (or `actions`) |
-| Like | `like` (or `actions`) |
-| Lyrics | `lyrics` (or `topbar`, `actions`, `bottombar`, `applyrics`) |
-| Queue | `queue` (or `topbar`, `bottombar`, `appqueue`) |
-| Close / Collapse | `collapse` (or `topbar`) |
-| Song menu | `menu` |
-| Best part | `"action": "best_part", "when": "bestpart"` |
-| Quality badge / Signal Path | `"action": "quality", "when": "quality"` with `{quality}` (or `{qualityname}` / `{qualityformat}`) |
-| Audio controls tray | `"action": "speed"` — **never** use direct `"equalizer"`, `"auto_eq"`, or `"autoEq"` buttons |
+Keep **every** row below on page 0 (portrait **and** landscape):
 
-### Why `"action": "speed"` instead of `"equalizer"` / `"auto_eq"`?
+| Component | Required action / block | Notes |
+|---|---|---|
+| Play / Pause | `play` (or `controls`) | |
+| Previous / Next | `previous`, `next` (or `controls`) | |
+| Seekbar | `seekbar`, or `progress` with `"seek": true` | |
+| Shuffle & Repeat | `shuffle`, `repeat` (or `actions`) | |
+| Like | `like` (or `actions`) | |
+| Lyrics | `lyrics` (or `topbar`, `actions`, `bottombar`, `applyrics`) | |
+| Queue | `queue` (or `topbar`, `bottombar`, `appqueue`) | |
+| Close / Collapse | `collapse` (or `topbar`) | Swipe down also works, but always keep a button |
+| Song menu | `menu` | Opens LastWave's full track context menu |
+| Best part | `"action": "best_part", "when": "bestpart"` | Auto-hides when a track has no detected best part |
+| Quality badge → Signal Path | `"action": "quality", "when": "quality"` with `{quality}` (or `{qualityname}` / `{qualityformat}`) | Opens Fidelity / Signal Path sheet (codec, route, direct output, bit-perfect, glitches, underruns) |
+| Unified audio controls tray | `"action": "speed"` | Opens the **same** `AudioControlsSheet` as the default player (in-app volume, slowed/speed, pitch, reverb, plus Equalizer & Auto EQ below, and Music Haptics when enabled). **Never** wire primary buttons/tiles to `"equalizer"`, `"auto_eq"`, or `"autoEq"`. |
 
-In `LastWave-native`, `"action": "speed"` opens the exact same unified `AudioControlsSheet` as the default player:
-- **In-App Volume**
-- **Speed (slowed) & Pitch**
-- **Reverb** (when available)
-- **Equalizer** & **Auto EQ** buttons below (plus **Music Haptics** when enabled)
+### Exact copy-paste snippets for the two easiest-to-miss controls
 
-Using `"equalizer"`, `"auto_eq"`, or `"autoEq"` directly bypasses that tray and hides in-app volume, pitch, slowed, and reverb. Always route sound/EQ/tune buttons to `"action": "speed"`.
+**Quality badge (opens Signal Path):**
+```json
+{
+  "type": "stack",
+  "minHeight": 48,
+  "action": "quality",
+  "when": "quality",
+  "children": [
+    {
+      "type": "stack",
+      "padding": 6,
+      "corner": 8,
+      "borderWidth": 1.5,
+      "borderColor": "$ink",
+      "children": [
+        { "type": "text", "text": "{quality}", "textSize": 12, "color": "$ink" }
+      ]
+    }
+  ]
+}
+```
+Use `{qualityname}` (`Hi-Res Lossless`) or `{qualityformat}` (`24/96kHz`) in tight rows. Always keep `"when": "quality"` so older app builds cleanly hide a badge they cannot fill.
 
-### Why `"when": "quality"` on the quality badge?
+**Unified audio controls tray button (NEVER use direct `equalizer` / `auto_eq` / `autoEq`):**
+```json
+{
+  "type": "stack",
+  "minHeight": 48,
+  "action": "speed",
+  "padding": 8,
+  "corner": 12,
+  "children": [
+    { "type": "text", "text": "Sound", "textSize": 12 }
+  ]
+}
+```
+- Action names ignore case, `_`, and `-` (`autoEq` == `auto_eq`).
+- Do **not** add separate `EQ` + `AutoEQ` + `Speed` buttons in a sheet or player bar — one `"action": "speed"` button opens the full unified tray with all of them.
+- If you want a live speed readout too, `{speed}x` can also use `"action": "speed"`.
 
-Older app builds do not know the `"quality"` condition and cleanly hide a badge they cannot fill. New builds return `"true"`, render `{quality}` (e.g. `Hi-Res Lossless • 24/96kHz`), and open the full Signal Path / Fidelity pane when tapped.
+---
 
-## How to create a new theme
+## 2. How to build a genuinely crazy theme (without breaking it)
 
-1. **Read the docs first**: [docs/skins.md](docs/skins.md), [docs/skins/blocks.md](docs/skins/blocks.md), [docs/skins/players.md](docs/skins/players.md), and [docs/skins/looks.md](docs/skins/looks.md).
-2. **Create a folder** `skins/<id>/` where `<id>` matches `^[a-z0-9][a-z0-9._-]{0,47}$`.
-3. **Add `skin.json`** with:
-   - `"format": 1`
-   - `"id"` matching the folder name
-   - `"name"`, `"author"`, dotted `"version"` (e.g. `"1.0"`)
-   - `"description"` and `"preview": "preview.png"`
-4. **Include all required Now Playing components** from the checklist above on page 0 (and on `landscape` if provided, and in every player variant / setting patch).
-5. **Respect package limits** (`tools/build.py`):
-   - Only allowed extensions: `.png`, `.jpg`, `.jpeg`, `.webp`, `.gif`, `.json`, `.ttf`, `.otf`, `.agsl`, `.ogg`, `.wav`, `.mp3`, `.mp4`, `.dex`, `.txt`
-   - No committed `.dex` files (Java sources go under `skins/<id>/code/src/`; CI compiles them)
-   - Keep paths relative and inside `skins/<id>/`
+Think in layers. LastWave's skin engine lets you combine **all** of these in one theme:
+
+### A. Visual identity (`theme`)
+- **Full palette (`dark` + `light`):** define `background`, `surface`, `container`, `ink`, `muted`, `accent`, `onAccent`, `line`, `error`. Keep contrast ≥ **4.5** for `ink` and ≥ **3** for `muted` / `onAccent` (CI `lint.py` checks this).
+- **Shape language:** `corners` (`default` | `square` | `round`), `cornerScale` (`0`–`2`), `outline` (`0`–`4` dp for brutalist/wireframe cards).
+- **Typography:** bundle `.ttf`/`.otf` fonts (include license `.txt` files) and set `theme.font`.
+- **Atmosphere & feel:** `glass: false` (disable liquid glass if it clashes), `coverTint: false` (disable dynamic washes), `motion` (`fade` | `cut` | `flicker` | `glitch`) + `motionFps` (`4`–`30`), `press: "flicker"`.
+- **Custom lyrics & queue skins:** `theme.lyrics: "terminal"` or `theme.queue: "tree"` (or object forms).
+- **UI sounds:** `theme.sounds` (`tap`, `screen`, `open`, `close` — ≤ 1 MB each) + `soundVolume`.
+- **Cold-start intro:** `startup` with `lines`, `image`, or an animated `shader` (`seconds` 0.5–3; tap skips).
+
+### B. Multi-layer & reactive backgrounds (`player.background`)
+- Static/simple: `color`, `gradient` (`colors` up to 8, `angle`), `image`, or `artwork` (`blur` 0–100, `dim` 0–1).
+- Layered parallax/atmosphere: up to 4 `layers`, each with its own `type`, `opacity`, and `animation` (`drift`, `breathe`, `zoom`, or `{ "type", "seconds", "amount" }`).
+- Moving media: `"media": "canvas"` (animated cover), `"video"` (synced music video), or `"loop"` with `"loop": "img/rain.mp4"` (`mp4`/`gif`/`webp`).
+- Full shader background: `{ "type": "shader", "shader": { "file": "shaders/bg.agsl", "animated": true, "beat": true, "fallback": "#101018" } }`.
+
+### C. AGSL shaders (`shaders/*.agsl`, ≤ 64 KB each)
+- **Two kinds:**
+  1. **Post-processing shader** (declares `uniform shader content;`): transforms whatever is behind it (`theme.screenShader`, `theme.coverShader`, `player.artwork.shader`). Android 13+ only. **CRITICAL:** Android evaluates it outside the cover bounds, so **always** start `main` with:
+     ```glsl
+     if (p.x < 0.0 || p.y < 0.0 || p.x > resolution.x || p.y > resolution.y) return half4(0.0);
+     ```
+  2. **Generative shader** (no `content` uniform): draws its own picture (premultiplied alpha). **Also runs on Android 7–12** (auto-translated to GLSL ES)! Always write floats like `2.0`, not `2`, and avoid `#` directives, `gl_` names, `toLinearSrgb`/`fromLinearSrgb`.
+- **Available uniforms:** `float2 resolution`, `float time` (needs `"animated": true`), `float beat`, `bass`, `mid`, `treble` (needs `"beat": true`), `float progress`, `float playing`, `float2 touch` (`-1, -1` when idle), `layout(color) uniform half4 accent`, plus up to 16 custom `"uniforms"` bound to constants or `"$setting"` sliders.
+- **Performance rule:** put shaders **below** buttons (a shader drawn over a button steals touches), and limit generative shaders to ≤ 4 on screen at once.
+
+### D. Keyframe motion & audio-reactive choreography (`player.animations`)
+Up to 32 named animations in `player.animations`:
+- **Clocks:** `time` (loops/freezes on pause), `progress` (0–1 across song), `line` (0–1 across current lyric line), `word` (0–1 across word-timed syllable), `beat`, `bass`, `mid`, `treble`!
+- **Properties:** `x`, `y` (`-2000`–`2000` dp), `scale` / `scaleX` / `scaleY` (`0`–`5`), `rotate` / `rotateX` / `rotateY` (`-3600`–`3600`°), `opacity` (`0`–`1`), `blur` (`0`–`64` dp, Android 12+).
+- **Easings:** `linear`, `ease`, `ease-in`, `ease-out`, `ease-in-out`, `back-in`, `back-out`, `cubic-bezier(x1, y1, x2, y2)`.
+- **Triggers on elements:**
+  - `animate`: one name or up to 4 (they compose: moves/rotations/blurs add, scales/opacities multiply).
+  - `enter`: name (or built-ins `fade`, `rise`, `drop`, `zoom`, `slidestart`, `slideend`), or `{ "animation": "rise", "eachSong": true }`.
+  - `on`: one-shot reactions to `song`, `play`, `pause`, `like`, `unlike`, `open`, `beat`, `line`, `queue`. Start and end on the normal pose.
+  - `states`: up to 8 conditional poses (`when: "!playing"`, `transition: "spring"` or `{ "stiffness": 20-5000, "damping": 0.1-1 }`).
+
+### E. Multiple players, custom sheets, app pages & settings
+- **Multiple Now Playing designs:** `players[]` (up to 8) and `variants[]` (up to 12 per player, JSON Merge Patch + `values`).
+- **Custom bottom sheets:** `sheets[]` (up to 12) opened with `"action": "sheet:<id>"` — great for song info, quick controls, or theme controls. Remember: keep `"action": "speed"` inside any custom sound sheet instead of separate `equalizer`/`auto_eq` tiles!
+- **Custom app pages:** `pages[]` (up to 12) can replace `home`, `library`, `album`, `artist`, `playlist`, `search` (never Settings/Skins/sign-in) or add standalone screens (`"action": "page:<id>"`, `"inSettings": true`). Use live blocks like `feed`, `speeddial`, `explore`, `livesearch`, `songs`, `albums`, `artists`, `playlists`, `lyrics`, `shader`, `blur`, `tabs`, `styles`, `settings.item`.
+- **Do NOT put `nowplaying` on app pages** — the mini player already sits at the bottom (`lint.py` warns).
+- **Rich user settings:** up to 40 `settings[]` (`slider`, `color`, `choice`, `switch`, `text`, `picture`), bound anywhere with `"$id"` or `"{$id}"`. Choice entries can carry a `"patch"` (JSON Merge Patch) to swap entire palettes, shaders, or player layouts live!
+- **Slider trap:** sliders clamp at ±`1000000` — never pack `0xRRGGBB` into a slider. Use `type: "color"`.
+- **Custom mini player:** `miniPlayer.blocks` gives you full block layout on the mini bar (52–80 dp).
+
+### F. Live sandboxed Java code (`code/src/**/*.java`, Android 8.1+)
+- Implement `com.lastwave.skin.api.SkinCode` (against `api/`), draw into a `surface` element (max 720 px/side, supports `fit: "pixel"`, `resolution: [w, h]`, virtual `controls` dpad/buttons, `"action": "fullscreen"`), and expose live `{code.name}` strings via `host.setText(...)`.
+- Runs in an **isolated throwaway process** (no files, no network, no permissions).
+- **Never commit `.dex` files** — CI compiles `code/src` with `javac` + `d8`.
+- `host.runAction(...)` only supports `play`, `next`, `previous`, `shuffle`, `repeat`, `like`, `lyrics`, `queue`, `collapse`, and only right after a tap on the surface.
+
+### G. Layout survival rules (prevent overlaps & clipping)
+- Test mentally on **all 4 viewports** checked by `tools/lint.py`:
+  - Small phone: `360 × 592` dp (`fontScale = 1.0`)
+  - Small phone, large text: `360 × 592` dp (`fontScale = 1.3`)
+  - Usual phone: `411 × 843` dp (`fontScale = 1.0`)
+  - Landscape: `740 × 336` dp (`fontScale = 1.0`)
+- Always give touch targets `minHeight: 48` (and `minWidth: 48` for narrow icon/text stacks).
+- Use `"shrink": true` on artwork/surfaces/shader boxes inside columns so they shrink cleanly on short phones (minimum `72` dp) instead of pushing buttons off-screen.
+- Avoid fixed fractional `"height"` on a `column` without `"weight"` — if children exceed it, the last controls silently disappear.
+- Design a dedicated `landscape` layout instead of hoping portrait fits sideways.
+
+---
+
+## 3. Step-by-step: creating a new theme
+
+1. Read [docs/skins.md](docs/skins.md), [docs/skins/blocks.md](docs/skins/blocks.md), [docs/skins/players.md](docs/skins/players.md), [docs/skins/shaders.md](docs/skins/shaders.md), [docs/skins/motion.md](docs/skins/motion.md), [docs/skins/pages.md](docs/skins/pages.md), [docs/skins/settings.md](docs/skins/settings.md), and [docs/skins/code.md](docs/skins/code.md) as needed.
+2. Create `skins/<id>/` (`<id>` matches `^[a-z0-9][a-z0-9._-]{0,47}$`).
+3. Write `skins/<id>/skin.json` with `"format": 1`, matching `"id"`, `"name"`, `"author"`, dotted `"version"` (e.g. `"1.0"`), `"description"`, and `"preview": "preview.png"`.
+4. Add original/licensed assets only (include font license `.txt` files). Allowed extensions: `png`, `jpg`, `jpeg`, `webp`, `gif`, `json`, `ttf`, `otf`, `agsl`, `ogg`, `wav`, `mp3`, `mp4`, `dex`, `txt`.
+   - Limits: ≤ 300 files, ≤ 24 MB/file, ≤ 8 MB `.dex`, ≤ 32 MB `.lwp`.
+   - Optional store `screenshots` (up to 8, ≤ 2 MB each) stay out of the `.lwp`.
+5. Verify every player, variant, landscape layout, and setting patch satisfies the **Now Playing checklist** above (especially `quality` and `speed`, zero `equalizer` / `auto_eq` / `autoEq`).
 6. **Never edit `index.json` or `sounds.json` by hand** — CI generates and commits them.
-7. **Always bump `"version"`** on every update so installed apps fetch the new `.lwp`.
-8. **Use original or permissively licensed assets only** (include font license `.txt` files).
+7. Open a PR or push to let **CI (`.github/workflows/build.yml`)** run:
+   - `test_build` + `tools/build.py` (validates schema, compiles Java to dex, packs `.lwp`)
+   - `test_lint` + `tools/lint.py` (checks overlaps, contrast, sliders, shaders, missing Now Playing controls)
+8. Confirm CI prints `ok   skins/<id>` and `0 warning(s)` before merging.
+9. **Always bump `"version"`** on every subsequent update so installed apps download the new hash.
 
-## Editing an existing theme
+## 4. Editing an existing theme
 
-- Keep the diff minimal; preserve formatting and unrelated settings/players.
-- Check **all** players, `variants`, `landscape` layouts, `sheets`, `menu` arrays, and minified `"patch"` objects inside `settings`.
-- Watch out for action name aliases: actions ignore case, `_`, and `-` (so `"autoEq"` and `"auto_eq"` are identical).
-- Do not remove any existing Now Playing capability.
+- Make the smallest clean diff; preserve formatting and unrelated settings/players.
+- Audit **every** `player`, `players[]`, `variants[]`, `landscape`, `sheets[]`, `menu` array, and minified single-line `"patch"` inside `settings[]`.
+- Case-insensitively scan for `equalizer` / `auto_eq` / `autoEq` before finishing.
+- Confirm `"action": "quality", "when": "quality"` still exists on every player's first page and landscape page.
 
-## Verification
-
-- Open a PR or push and let **GitHub Actions (`.github/workflows/build.yml`)** run:
-  - `test_build` + `tools/build.py` (schema checks, Java/d8 compile, `.lwp` packing)
-  - `test_lint` + `tools/lint.py` (checks overlaps, contrast, and missing Now Playing controls)
-- Confirm your skin prints `ok   skins/<id>` and `0 warning(s)` in the CI log before merging.
-- For architecture details across both repos, see [forpirocoders.md](forpirocoders.md).
+For the full engine and packaging architecture across both repos, read [forpirocoders.md](forpirocoders.md).
