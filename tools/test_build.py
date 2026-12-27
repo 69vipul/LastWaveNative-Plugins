@@ -9,7 +9,8 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from build import MAX_OLDER, PluginError, build_sound, older_versions
+from build import MAX_OLDER, PluginError, build_skin, build_sound, older_versions, shared_font_files
+from lint import SCREENS, SIDEWAYS, contrast, offered, resolved, rgb, walk_dicts
 
 
 def entry(version, **more):
@@ -29,6 +30,105 @@ class OlderVersionsTest(unittest.TestCase):
         found = older_versions(entry("3.0"), entry("2.0", versions=old))
         self.assertEqual([v["version"] for v in found], ["2.0", "1.9", "1.8", "1.7", "1.6"])
         self.assertEqual(len(found), MAX_OLDER)
+
+
+class SharedFontTest(unittest.TestCase):
+    def test_opt_in_is_explicit_and_does_not_accept_paths(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp, "skin")
+            self.assertEqual(shared_font_files(folder, {}), {})
+            for name in ("../misprint/fonts", "dm-mono.ttf", True, {}):
+                with self.assertRaisesRegex(PluginError, "unknown sharedFont"):
+                    shared_font_files(folder, {"sharedFont": name})
+
+    def test_missing_licence_or_conflicting_local_file_is_an_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp, "skin")
+            source = Path(tmp, "misprint", "fonts")
+            source.mkdir(parents=True)
+            (source / "DMMono-Medium.ttf").write_bytes(b"font")
+            manifest = {"sharedFont": "dm-mono"}
+            with self.assertRaisesRegex(PluginError, "OFL-DMMono"):
+                shared_font_files(folder, manifest)
+            (source / "OFL-DMMono.txt").write_text("licence")
+            (folder / "fonts").mkdir(parents=True)
+            (folder / "fonts" / "DMMono-Medium.ttf").write_bytes(b"local")
+            with self.assertRaisesRegex(PluginError, "overwrite"):
+                shared_font_files(folder, manifest)
+
+
+class TerminalSkinTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.folder = Path(__file__).resolve().parent.parent / "skins" / "terminal-ui"
+        cls.skin = json.loads((cls.folder / "skin.json").read_text(encoding="utf-8"))
+        cls.settings = {setting["id"]: setting for setting in cls.skin["settings"]}
+
+    def test_package_has_the_font_licence_and_all_referenced_shaders(self):
+        fonts = self.folder.parent / "misprint" / "fonts"
+        font = self.skin["theme"]["font"]
+        self.assertEqual(self.skin["startup"]["font"], font)
+        shaders = {value for obj in walk_dicts(self.skin) for value in obj.values()
+                   if isinstance(value, str) and value.endswith(".agsl")}
+        with tempfile.TemporaryDirectory() as tmp:
+            entry = build_skin(self.folder, Path(tmp), "u", "r")
+            with zipfile.ZipFile(Path(tmp, entry["download"].removeprefix("u/"))) as archive:
+                licence = "fonts/OFL-DMMono.txt"
+                self.assertEqual(set(archive.namelist()), {"skin.json", font, licence, *shaders})
+                for name in (font, licence):
+                    self.assertEqual(archive.read(name), (fonts / Path(name).name).read_bytes())
+                for name in shaders:
+                    self.assertIn(b"half4 main(float2", archive.read(name))
+                    self.assertLessEqual(archive.getinfo(name).file_size, 64 * 1024)
+
+    def test_color_choices_match_swatches_and_keep_text_readable(self):
+        choices = self.settings["scheme"]["choices"]
+        swatches = {o["action"].split("=")[1]: o for o in walk_dicts(self.skin["sheets"])
+                    if o.get("action", "").startswith("set:scheme=")}
+        self.assertEqual(set(swatches), {choice["id"] for choice in choices})
+        self.assertEqual(len(swatches), len(choices))
+        for choice in choices:
+            with self.subTest(scheme=choice["name"]):
+                patch = choice["patch"]
+                colors = patch["theme"]["colors"]
+                player = patch["player"]
+                self.assertEqual(colors["accent"], "#" + choice["id"])
+                self.assertEqual(colors["background"], swatches[choice["id"]]["color"])
+                self.assertEqual(player["background"]["color"], colors["background"])
+                self.assertEqual(player["foreground"], colors["ink"])
+                self.assertEqual(player["accent"], colors["accent"])
+                for paper in ("background", "surface", "container"):
+                    for ink in ("ink", "muted", "accent", "error"):
+                        self.assertGreaterEqual(contrast(rgb(colors[ink]), rgb(colors[paper])), 4.5, (ink, paper))
+                    self.assertGreaterEqual(contrast(rgb(colors["line"]), rgb(colors[paper])), 3, paper)
+                self.assertGreaterEqual(contrast(rgb(colors["onAccent"]), rgb(colors["accent"])), 4.5)
+
+    def test_player_styles_keep_transport_in_both_orientations(self):
+        # SkinPlayers resolves the root player's variants only with a players array.
+        self.assertIsInstance(self.skin["players"], list)
+        variants = self.skin["player"]["variants"]
+        self.assertEqual({v["id"] for v in variants}, {"glyph", "platter", "spool", "scope", "script"})
+        required = {"play", "previous", "next", "shuffle", "repeat", "seekbar", "like", "queue", "lyrics",
+                    "collapse", "menu", "quality", "sheet:console"}
+        for variant in variants:
+            self.assertEqual(variant["id"], variant["values"]["face"])
+            settings = [{**s, "default": variant["values"].get(s["id"], s["default"])} for s in self.settings.values()]
+            player = resolved({**self.skin, "settings": settings})["player"]
+            for key, screens in (("elements", SCREENS), ("landscape", SIDEWAYS)):
+                for name, screen in screens.items():
+                    with self.subTest(style=variant["id"], screen=name):
+                        self.assertFalse(required - offered(player[key], screen))
+
+    def test_no_player_or_sheet_controls_are_discarded_by_skin_nest(self):
+        def count(elements, depth=0):
+            self.assertLessEqual(len(elements), 64)
+            self.assertLessEqual(depth, 5)
+            return len(elements) + sum(count(e["children"], depth + 1) for e in elements if e.get("children"))
+
+        player = self.skin["player"]
+        for page in (player["elements"], player["landscape"], self.skin["miniPlayer"]["blocks"],
+                     *(sheet["elements"] for sheet in self.skin["sheets"])):
+            self.assertLessEqual(count(page), 200)
 
 
 class SoundTest(unittest.TestCase):
