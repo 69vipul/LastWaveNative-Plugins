@@ -1,5 +1,5 @@
 {
- "format": 1, "id": "misprint", "name": "Misprint", "author": "LastWave", "version": "2.2",
+ "format": 1, "id": "misprint", "name": "Misprint", "author": "LastWave", "version": "2.3",
  "description": "A two-ink print shop. Covers and Canvas are screen-printed live, the second ink slips on every bass hit, and eight ink pairs recolour the whole app. Three players: The Press, Big Wheel and Billboard",
  "preview": "preview.png",
  "theme": {
@@ -2792,19 +2792,6 @@
          ]
         },
         {
-         "type": "column", "weight": 1, "gap": 0, "action": "speed",
-         "children": [
-          {
-           "type": "stack",
-           "children": [
-            {"type": "vector", "path": "M28 10A20 20 0 0 0 10 40H46A20 20 0 0 0 28 10ZM40 20L31 34A4 4 0 1 1 26 31Z", "viewBox": "2 2 52 52", "color": "$ink", "width": 0.07},
-            {"type": "button", "image": "img/blank.png", "action": "speed", "size": 48}
-           ]
-          },
-          {"type": "text", "text": "Speed {speed}", "textSize": 12.5, "color": "$ink", "font": "fonts/FamiljenGrotesk-SemiBold.ttf"}
-         ]
-        },
-        {
          "type": "column", "weight": 1, "gap": 0, "action": "sleep_timer",
          "children": [
           {
@@ -2823,29 +2810,16 @@
        "type": "row", "width": 0.9,
        "children": [
         {
-         "type": "column", "weight": 1, "gap": 0, "action": "equalizer",
+         "type": "column", "weight": 1, "gap": 0, "action": "speed",
          "children": [
           {
            "type": "stack",
            "children": [
             {"type": "vector", "path": "M9 28H15V46H9ZM20 14H26V46H20ZM31 22H37V46H31ZM42 9H48V46H42Z", "viewBox": "2 2 52 52", "color": "$ink", "width": 0.07},
-            {"type": "button", "image": "img/blank.png", "action": "equalizer", "size": 48}
+            {"type": "button", "image": "img/blank.png", "action": "speed", "size": 48}
            ]
           },
-          {"type": "text", "text": "Equaliser", "textSize": 12.5, "color": "$ink", "font": "fonts/FamiljenGrotesk-SemiBold.ttf"}
-         ]
-        },
-        {
-         "type": "column", "weight": 1, "gap": 0, "action": "auto_eq",
-         "children": [
-          {
-           "type": "stack",
-           "children": [
-            {"type": "vector", "path": "M9 22H18L30 11V45L18 34H9ZM36 20C41 24 41 32 36 36L33 32.5C35.5 30 35.5 26 33 23.5ZM41 12C51 20 51 36 41 44L38 40.5C46 34 46 22 38 15.5Z", "viewBox": "2 2 52 52", "color": "$ink", "width": 0.07},
-            {"type": "button", "image": "img/blank.png", "action": "auto_eq", "size": 48}
-           ]
-          },
-          {"type": "text", "text": "AutoEQ", "textSize": 12.5, "color": "$ink", "font": "fonts/FamiljenGrotesk-SemiBold.ttf"}
+          {"type": "text", "text": "Sound", "textSize": 12.5, "color": "$ink", "font": "fonts/FamiljenGrotesk-SemiBold.ttf"}
          ]
         },
         {

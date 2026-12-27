@@ -3,7 +3,7 @@
   "id": "sample-postcard",
   "name": "Postcard",
   "author": "LastWave",
-  "version": "3.2",
+  "version": "3.3",
   "description": "A card sent from the song: the cover as the photo, the track number on the stamp, and a wavy postmark that moves with the music",
   "preview": "preview.png",
 
@@ -83,7 +83,7 @@
           {"type": "stack", "minHeight": 48, "action": "sleep_timer", "weight": 1, "color": "$stamp", "corner": 2, "borderWidth": 1, "borderColor": "$line", "children": [
             {"type": "text", "text": "Timer", "textSize": 12}
           ]},
-          {"type": "stack", "minHeight": 48, "action": "equalizer", "weight": 1, "color": "$stamp", "corner": 2, "borderWidth": 1, "borderColor": "$line", "children": [
+          {"type": "stack", "minHeight": 48, "action": "speed", "weight": 1, "color": "$stamp", "corner": 2, "borderWidth": 1, "borderColor": "$line", "children": [
             {"type": "text", "text": "Sound", "textSize": 12}
           ]}
         ]}
@@ -136,7 +136,7 @@
             {"type": "stack", "minHeight": 48, "action": "sleep_timer", "weight": 1, "color": "$stamp", "corner": 2, "borderWidth": 1, "borderColor": "$line", "children": [
               {"type": "text", "text": "Timer", "textSize": 12}
             ]},
-            {"type": "stack", "minHeight": 48, "action": "equalizer", "weight": 1, "color": "$stamp", "corner": 2, "borderWidth": 1, "borderColor": "$line", "children": [
+            {"type": "stack", "minHeight": 48, "action": "speed", "weight": 1, "color": "$stamp", "corner": 2, "borderWidth": 1, "borderColor": "$line", "children": [
               {"type": "text", "text": "Sound", "textSize": 12}
             ]}
           ]}

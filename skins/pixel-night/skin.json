@@ -3,7 +3,7 @@
  "id": "pixel-night",
  "name": "Pixel Night",
  "author": "LastWave",
- "version": "2.2",
+ "version": "2.3",
  "description": "A night in an 8-bit town: covers play on a CRT television, lyrics in an RPG dialog box, progress as an XP bar. Three players: Living room, Drive-in and Pocket",
  "preview": "preview.png",
  "theme": {
@@ -8770,27 +8770,6 @@
          "type": "column",
          "weight": 1,
          "gap": 0,
-         "action": "speed",
-         "children": [
-          {
-           "type": "button",
-           "image": "icons/speed.png",
-           "action": "speed",
-           "size": 28
-          },
-          {
-           "type": "text",
-           "text": "Speed {speed}",
-           "textSize": 12,
-           "color": "#B3B0D6",
-           "font": "fonts/PixelNight-Medium.ttf"
-          }
-         ]
-        },
-        {
-         "type": "column",
-         "weight": 1,
-         "gap": 0,
          "action": "sleep_timer",
          "children": [
           {
@@ -8818,38 +8797,17 @@
          "type": "column",
          "weight": 1,
          "gap": 0,
-         "action": "equalizer",
+         "action": "speed",
          "children": [
           {
            "type": "button",
            "image": "icons/sound.png",
-           "action": "equalizer",
+           "action": "speed",
            "size": 28
           },
           {
            "type": "text",
-           "text": "Equaliser",
-           "textSize": 12,
-           "color": "#B3B0D6",
-           "font": "fonts/PixelNight-Medium.ttf"
-          }
-         ]
-        },
-        {
-         "type": "column",
-         "weight": 1,
-         "gap": 0,
-         "action": "auto_eq",
-         "children": [
-          {
-           "type": "button",
-           "image": "icons/stats.png",
-           "action": "auto_eq",
-           "size": 28
-          },
-          {
-           "type": "text",
-           "text": "AutoEQ",
+           "text": "Sound",
            "textSize": 12,
            "color": "#B3B0D6",
            "font": "fonts/PixelNight-Medium.ttf"

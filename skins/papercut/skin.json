@@ -1,5 +1,5 @@
 {
- "format": 1, "id": "papercut", "name": "Papercut", "author": "LastWave", "version": "2.2",
+ "format": 1, "id": "papercut", "name": "Papercut", "author": "LastWave", "version": "2.3",
  "description": "A living paper collage. Hills, suns and seaweed cut from the cover's own colours move with the music, and a paper boat sails through every song. Three players: Pop-Up Book, Scissors and Light Box",
  "preview": "preview.png",
  "theme": {
@@ -2870,21 +2870,6 @@
           {
            "type": "stack",
            "children": [
-            {"type": "vector", "path": "M51 33Q61.43 46.02 44.85 47.85Q43.02 64.43 30 54Q16.98 64.43 15.15 47.85Q-1.43 46.02 9 33Q-1.43 19.98 15.15 18.15Q16.98 1.57 30 12Q43.02 1.57 44.85 18.15Q61.43 19.98 51 33Z", "viewBox": "0 0 60 60", "color": "#40140C28", "width": 0.125},
-            {"type": "vector", "path": "M51 30Q61.43 43.02 44.85 44.85Q43.02 61.43 30 51Q16.98 61.43 15.15 44.85Q-1.43 43.02 9 30Q-1.43 16.98 15.15 15.15Q16.98 -1.43 30 9Q43.02 -1.43 44.85 15.15Q61.43 16.98 51 30Z", "viewBox": "0 0 60 60", "color": "$ca", "width": 0.125},
-            {"type": "vector", "path": "M4.500 17A9 9 0 1 1 19.500 17M12 14L16 9", "viewBox": "0 0 24 24", "color": "#231A35", "width": 0.058, "stroke": 2.4},
-            {"type": "button", "image": "img/blank.png", "action": "speed", "size": 48}
-           ]
-          },
-          {"type": "text", "text": "Speed {speed}", "textSize": 12.5, "color": "$ink", "font": "fonts/Gabarito-SemiBold.ttf"}
-         ]
-        },
-        {
-         "type": "column", "weight": 1, "gap": 0,
-         "children": [
-          {
-           "type": "stack",
-           "children": [
             {"type": "vector", "path": "M12 10H48Q54 10 54 16V50Q54 56 48 56H12Q6 56 6 50V16Q6 10 12 10Z", "viewBox": "0 0 60 60", "color": "#40140C28", "width": 0.125},
             {"type": "vector", "path": "M12 7H48Q54 7 54 13V47Q54 53 48 53H12Q6 53 6 47V13Q6 7 12 7Z", "viewBox": "0 0 60 60", "color": "$cb", "width": 0.125},
             {"type": "vector", "path": "M20 14A8.500 8.500 0 1 1 10 4A7 7 0 0 0 20 14Z", "viewBox": "0 0 24 24", "color": "#231A35", "width": 0.058, "stroke": 2.4},
@@ -2908,25 +2893,10 @@
             {"type": "vector", "path": "M12 10H48Q54 10 54 16V50Q54 56 48 56H12Q6 56 6 50V16Q6 10 12 10Z", "viewBox": "0 0 60 60", "color": "#40140C28", "width": 0.125},
             {"type": "vector", "path": "M12 7H48Q54 7 54 13V47Q54 53 48 53H12Q6 53 6 47V13Q6 7 12 7Z", "viewBox": "0 0 60 60", "color": "$ca", "width": 0.125},
             {"type": "vector", "path": "M6 20V13M6 8V4M12 20V17M12 12V4M18 20V11M18 6V4M3.500 10.500H8.500M9.500 14.500H14.500M15.500 8.500H20.500", "viewBox": "0 0 24 24", "color": "#231A35", "width": 0.058, "stroke": 2.4},
-            {"type": "button", "image": "img/blank.png", "action": "equalizer", "size": 48}
+            {"type": "button", "image": "img/blank.png", "action": "speed", "size": 48}
            ]
           },
-          {"type": "text", "text": "Equaliser", "textSize": 12.5, "color": "$ink", "font": "fonts/Gabarito-SemiBold.ttf"}
-         ]
-        },
-        {
-         "type": "column", "weight": 1, "gap": 0,
-         "children": [
-          {
-           "type": "stack",
-           "children": [
-            {"type": "vector", "path": "M27 8C44 5 57 17 55 34C53.5 49 42 60 27 58C12 56 3 45 5 30C6.5 17 14 10 27 8Z", "viewBox": "0 0 60 60", "color": "#40140C28", "width": 0.125},
-            {"type": "vector", "path": "M27 5C44 2 57 14 55 31C53.500 46 42 57 27 55C12 53 3 42 5 27C6.500 14 14 7 27 5Z", "viewBox": "0 0 60 60", "color": "$cb", "width": 0.125},
-            {"type": "vector", "path": "M4 9.500V14.500H7.500L12 18.500V5.500L7.500 9.500ZM15.500 9A4.500 4.500 0 0 1 15.500 15M18 6A8.500 8.500 0 0 1 18 18", "viewBox": "0 0 24 24", "color": "#231A35", "width": 0.058, "stroke": 2.4},
-            {"type": "button", "image": "img/blank.png", "action": "auto_eq", "size": 48}
-           ]
-          },
-          {"type": "text", "text": "AutoEQ", "textSize": 12.5, "color": "$ink", "font": "fonts/Gabarito-SemiBold.ttf"}
+          {"type": "text", "text": "Sound", "textSize": 12.5, "color": "$ink", "font": "fonts/Gabarito-SemiBold.ttf"}
          ]
         },
         {

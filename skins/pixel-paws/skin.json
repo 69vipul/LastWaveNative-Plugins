@@ -3,7 +3,7 @@
  "id": "pixel-paws",
  "name": "Pixel Paws",
  "author": "LastWave",
- "version": "1.0",
+ "version": "1.1",
  "description": "Grey, pink and white pixel cats live in your player: they pace along the cover, walk the seek bar to a fish, sing the lyrics in a choir and fall asleep when you pause. Swipe the player for the choir. Three moods, two players.",
  "preview": "preview.png",
  "screenshots": [
@@ -828,7 +828,7 @@
               "minHeight": 48,
               "maxWidth": 48,
               "maxHeight": 48,
-              "action": "equalizer"
+              "action": "speed"
              }
             ],
             "width": 1,
@@ -1761,7 +1761,7 @@
                "minHeight": 48,
                "maxWidth": 48,
                "maxHeight": 48,
-               "action": "equalizer"
+               "action": "speed"
               }
              ],
              "width": 1,
@@ -2543,7 +2543,7 @@
                   "minHeight": 48,
                   "maxWidth": 48,
                   "maxHeight": 48,
-                  "action": "equalizer"
+                  "action": "speed"
                  }
                 ],
                 "width": 1,
@@ -3113,7 +3113,7 @@
               "minHeight": 48,
               "maxWidth": 48,
               "maxHeight": 48,
-              "action": "equalizer"
+              "action": "speed"
              }
             ],
             "width": 1,
@@ -4046,7 +4046,7 @@
                "minHeight": 48,
                "maxWidth": 48,
                "maxHeight": 48,
-               "action": "equalizer"
+               "action": "speed"
               }
              ],
              "width": 1,
@@ -4828,7 +4828,7 @@
                   "minHeight": 48,
                   "maxWidth": 48,
                   "maxHeight": 48,
-                  "action": "equalizer"
+                  "action": "speed"
                  }
                 ],
                 "width": 1,
@@ -5703,7 +5703,7 @@
          "minHeight": 48,
          "maxWidth": 48,
          "maxHeight": 48,
-         "action": "equalizer"
+         "action": "speed"
         }
        ],
        "width": 1,
@@ -6447,7 +6447,7 @@
             "minHeight": 48,
             "maxWidth": 48,
             "maxHeight": 48,
-            "action": "equalizer"
+            "action": "speed"
            }
           ],
           "width": 1,
@@ -7101,7 +7101,7 @@
           "minHeight": 48,
           "maxWidth": 48,
           "maxHeight": 48,
-          "action": "equalizer"
+          "action": "speed"
          }
         ],
         "width": 1,
@@ -7883,7 +7883,7 @@
              "minHeight": 48,
              "maxWidth": 48,
              "maxHeight": 48,
-             "action": "equalizer"
+             "action": "speed"
             }
            ],
            "width": 1,

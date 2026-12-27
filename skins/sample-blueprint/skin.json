@@ -3,7 +3,7 @@
   "id": "sample-blueprint",
   "name": "Blueprint",
   "author": "LastWave",
-  "version": "3.2",
+  "version": "3.3",
   "description": "The song drawn up as a plan: a white-line cover on a blue grid, with every part labelled and measured",
   "preview": "preview.png",
 
@@ -102,7 +102,7 @@
           {"type": "stack", "minHeight": 48, "action": "sleep_timer", "weight": 1, "borderWidth": 1, "borderColor": "$line", "children": [
             {"type": "text", "text": "TIMER", "textSize": 11, "spacing": 0.05}
           ]},
-          {"type": "stack", "minHeight": 48, "action": "equalizer", "weight": 1, "borderWidth": 1, "borderColor": "$line", "children": [
+          {"type": "stack", "minHeight": 48, "action": "speed", "weight": 1, "borderWidth": 1, "borderColor": "$line", "children": [
             {"type": "text", "text": "TUNE", "textSize": 11, "spacing": 0.05}
           ]}
         ]}
@@ -179,7 +179,7 @@
             {"type": "stack", "minHeight": 48, "action": "sleep_timer", "weight": 1, "borderWidth": 1, "borderColor": "$line", "children": [
               {"type": "text", "text": "TIMER", "textSize": 11, "spacing": 0.05}
             ]},
-            {"type": "stack", "minHeight": 48, "action": "equalizer", "weight": 1, "borderWidth": 1, "borderColor": "$line", "children": [
+            {"type": "stack", "minHeight": 48, "action": "speed", "weight": 1, "borderWidth": 1, "borderColor": "$line", "children": [
               {"type": "text", "text": "TUNE", "textSize": 11, "spacing": 0.05}
             ]}
           ]}

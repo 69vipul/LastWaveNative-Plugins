@@ -3,7 +3,7 @@
   "id": "sample-ticket",
   "name": "Ticket",
   "author": "LastWave",
-  "version": "3.2",
+  "version": "3.3",
   "description": "Every song is a night out: the player is a ticket stub with your seat, the act and the doors time",
   "preview": "preview.png",
 
@@ -96,7 +96,7 @@
           {"type": "stack", "minHeight": 48, "action": "sleep_timer", "weight": 1, "corner": 10, "borderWidth": 1, "borderColor": "$line", "color": "$card", "children": [
             {"type": "text", "text": "Timer", "textSize": 13, "bold": true, "color": "$stub"}
           ]},
-          {"type": "stack", "minHeight": 48, "action": "equalizer", "weight": 1, "corner": 10, "borderWidth": 1, "borderColor": "$line", "color": "$card", "children": [
+          {"type": "stack", "minHeight": 48, "action": "speed", "weight": 1, "corner": 10, "borderWidth": 1, "borderColor": "$line", "color": "$card", "children": [
             {"type": "text", "text": "Sound", "textSize": 13, "bold": true, "color": "$stub"}
           ]}
         ]}
@@ -167,7 +167,7 @@
             {"type": "stack", "minHeight": 48, "action": "sleep_timer", "weight": 1, "corner": 10, "borderWidth": 1, "borderColor": "$line", "color": "$card", "children": [
               {"type": "text", "text": "Timer", "textSize": 13, "bold": true, "color": "$stub"}
             ]},
-            {"type": "stack", "minHeight": 48, "action": "equalizer", "weight": 1, "corner": 10, "borderWidth": 1, "borderColor": "$line", "color": "$card", "children": [
+            {"type": "stack", "minHeight": 48, "action": "speed", "weight": 1, "corner": 10, "borderWidth": 1, "borderColor": "$line", "color": "$card", "children": [
               {"type": "text", "text": "Sound", "textSize": 13, "bold": true, "color": "$stub"}
             ]}
           ]}

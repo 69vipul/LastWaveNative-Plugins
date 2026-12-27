@@ -3,7 +3,7 @@
   "id": "pop-cast",
   "name": "Pop Cast",
   "author": "LastWave",
-  "version": "2.2",
+  "version": "2.3",
   "description": "Neo-brutalist pop-art audio studio: thick ink borders, hard shadows, pastel Mint, Buttercup & Lavender cards, custom home deck and 3 player styles.",
   "preview": "preview.png",
   "theme": {
@@ -587,7 +587,7 @@
           {"type": "stack", "weight": 1, "minHeight": 48, "padding": 8, "color": "#FFB4A2", "borderWidth": 2, "borderColor": "#121212", "corner": 24, "action": "queue", "children": [
             {"type": "text", "text": "QUEUE", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf", "color": "#121212"}
           ]},
-          {"type": "stack", "weight": 1, "minHeight": 48, "padding": 8, "color": "#B9B8FF", "borderWidth": 2, "borderColor": "#121212", "corner": 24, "action": "equalizer", "children": [
+          {"type": "stack", "weight": 1, "minHeight": 48, "padding": 8, "color": "#B9B8FF", "borderWidth": 2, "borderColor": "#121212", "corner": 24, "action": "speed", "children": [
             {"type": "text", "text": "SOUND", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf", "color": "#121212"}
           ]}
         ]}
