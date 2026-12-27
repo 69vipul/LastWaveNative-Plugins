@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 
 from build import MAX_OLDER, PluginError, build_skin, build_sound, older_versions, shared_font_files
-from lint import SCREENS, SIDEWAYS, contrast, offered, resolved, rgb, visible, walk_dicts
+from lint import SCREENS, SIDEWAYS, contrast, offered, page_warnings, resolved, rgb, visible, walk_dicts
 
 
 def entry(version, **more):
@@ -215,6 +215,8 @@ class FerroSkinTest(unittest.TestCase):
 
     def test_variants_offer_native_actions_and_their_own_cover_in_both_orientations(self):
         self.assertIsInstance(self.skin["players"], list)  # SkinPlayers needs this to read variants.
+        portrait = {**SCREENS, "compact": (320, 550, 1.0), "tablet": (800, 1220, 1.3)}
+        landscape = {**SIDEWAYS, "compact landscape": (568, 280, 1.3), "wide tablet": (1280, 748, 1.3)}
         variants = self.skin["player"]["variants"]
         self.assertEqual({v["id"] for v in variants}, {"mercury", "horizon", "titanium", "glass", "singularity"})
         required = {"previous", "play", "next", "shuffle", "repeat", "like", "queue", "lyrics", "collapse", "menu",
@@ -229,7 +231,8 @@ class FerroSkinTest(unittest.TestCase):
                 held = {**variant["values"], "plain": plain}
                 settings = [{**s, "default": held.get(s["id"], s["default"])} for s in self.settings.values()]
                 player = resolved({"settings": settings, "player": self.skin["player"]})["player"]
-                for key, screens in (("elements", SCREENS), ("landscape", SIDEWAYS)):
+                for key, screens in (("elements", portrait), ("landscape", landscape)):
+                    self.assertEqual(page_warnings(player[key], screens), [], (face, key, plain))
                     for name, screen in screens.items():
                         with self.subTest(face=face, screen=name, plain=plain):
                             self.assertFalse(required - offered(player[key], screen))
@@ -240,6 +243,10 @@ class FerroSkinTest(unittest.TestCase):
                             self.assertEqual(actions["best_part"]["when"], ["bestpart"])
                             self.assertEqual(actions["quality"]["when"], ["quality"])
                             self.assertIn("{qualityname}", [e.get("text") for e in walk_dicts(actions["quality"])])
+                            # Best Part is optional and must not crowd out the Signal Path label.
+                            for row in (e for e in parts if e["type"] == "row"):
+                                direct = {child.get("action") for child in row["children"]}
+                                self.assertFalse({"quality", "best_part"} <= direct)
                             self.assertEqual(any(e.get("text") == "{line}" for e in parts), face == "glass")
 
     def test_pages_fit_skin_nest_and_link_to_real_destinations(self):
