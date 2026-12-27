@@ -168,6 +168,27 @@ def pack(folder: Path, manifest_name: str, extra: dict, out: Path, skip=()):
         raise PluginError(f"{out.name} is over {MAX_LWP} bytes")
 
 
+def shared_font_files(folder: Path, manifest: dict) -> dict:
+    """Bundle an opted-in, repository-owned face and its licence without duplicating binaries."""
+    font = manifest.get("sharedFont")
+    if font is None:
+        return {}
+    # Only known pairs can be shared. A manifest never selects a path outside its skin.
+    if font != "dm-mono":
+        raise PluginError("unknown sharedFont")
+    source = folder.parent / "misprint" / "fonts"
+    files = {}
+    for name in ("DMMono-Medium.ttf", "OFL-DMMono.txt"):
+        path = source / name
+        dest = f"fonts/{name}"
+        if source.parent.is_symlink() or source.is_symlink() or path.is_symlink() or not path.is_file():
+            raise PluginError(f"missing shared font file: {name}")
+        if (folder / dest).exists():
+            raise PluginError(f"shared font would overwrite {dest}")
+        files[dest] = path
+    return files
+
+
 def build_skin(folder: Path, out_dir: Path, base_url: str, raw_url: str):
     manifest = json.loads((folder / "skin.json").read_text(encoding="utf-8"))
     dex_path = check_skin(folder, manifest)
@@ -175,7 +196,7 @@ def build_skin(folder: Path, out_dir: Path, base_url: str, raw_url: str):
     logo = manifest.get("logo")
     if logo is not None and (not isinstance(logo, str) or not LOGO.match(logo) or not (folder / logo).is_file()):
         raise PluginError("logo must name a .png, .webp or .jpg next to skin.json")
-    extra = {}
+    extra = shared_font_files(folder, manifest)
     with tempfile.TemporaryDirectory() as tmp:
         if dex_path:
             dex = Path(tmp, "code.dex")
