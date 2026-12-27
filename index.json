@@ -186,6 +186,24 @@
     ]
   },
   {
+    "id": "pixel-paws",
+    "name": "Pixel Paws",
+    "author": "LastWave",
+    "version": "1.0",
+    "description": "Grey, pink and white pixel cats live in your player: they pace along the cover, walk the seek bar to a fish, sing the lyrics in a choir and fall asleep when you pause. Swipe the player for the choir. Three moods, two players.",
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/pixel-paws/preview.png",
+    "images": [
+      "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/pixel-paws/shots/blossom.png",
+      "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/pixel-paws/shots/choir.png",
+      "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/pixel-paws/shots/landscape.png"
+    ],
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/pixel-paws-1.0-90c2dc75e746.lwp",
+    "sha256": "90c2dc75e74659d858a15ad3a0827f6ed35ef0b48a031365097889054a1cb00e",
+    "size": 305767,
+    "format": 1,
+    "code": false
+  },
+  {
     "id": "pop-cast",
     "name": "Pop Cast",
     "author": "LastWave",
