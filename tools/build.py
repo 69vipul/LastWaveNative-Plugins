@@ -174,11 +174,15 @@ def shared_font_files(folder: Path, manifest: dict) -> dict:
     if font is None:
         return {}
     # Only known pairs can be shared. A manifest never selects a path outside its skin.
-    if font != "dm-mono":
+    if font == "dm-mono":
+        names = ("DMMono-Medium.ttf", "OFL-DMMono.txt")
+    elif font == "familjen-grotesk":
+        names = ("FamiljenGrotesk-SemiBold.ttf", "OFL-FamiljenGrotesk.txt")
+    else:
         raise PluginError("unknown sharedFont")
     source = folder.parent / "misprint" / "fonts"
     files = {}
-    for name in ("DMMono-Medium.ttf", "OFL-DMMono.txt"):
+    for name in names:
         path = source / name
         dest = f"fonts/{name}"
         if source.parent.is_symlink() or source.is_symlink() or path.is_symlink() or not path.is_file():

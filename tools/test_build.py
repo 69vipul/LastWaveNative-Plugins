@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 
 from build import MAX_OLDER, PluginError, build_skin, build_sound, older_versions, shared_font_files
-from lint import SCREENS, SIDEWAYS, contrast, offered, resolved, rgb, visible, walk_dicts
+from lint import SCREENS, SIDEWAYS, contrast, offered, page_warnings, resolved, rgb, visible, walk_dicts
 
 
 def entry(version, **more):
@@ -155,6 +155,130 @@ class TerminalSkinTest(unittest.TestCase):
         for page in (player["elements"], player["landscape"], self.skin["miniPlayer"]["blocks"],
                      *(sheet["elements"] for sheet in self.skin["sheets"])):
             self.assertLessEqual(count(page), 200)
+
+
+class FerroSkinTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.folder = Path(__file__).resolve().parent.parent / "skins" / "ferro"
+        cls.skin = json.loads((cls.folder / "skin.json").read_text(encoding="utf-8"))
+        cls.settings = {s["id"]: s for s in cls.skin["settings"]}
+
+    def test_package_includes_all_referenced_shaders_and_licensed_font(self):
+        font = "fonts/FamiljenGrotesk-SemiBold.ttf"
+        licence = "fonts/OFL-FamiljenGrotesk.txt"
+        for part in (self.skin["startup"], self.skin["theme"], self.skin["theme"]["lyrics"], self.skin["theme"]["queue"]):
+            self.assertEqual(part["font"], font)
+        shaders = {value for obj in walk_dicts(self.skin) for value in obj.values()
+                   if isinstance(value, str) and value.endswith(".agsl")}
+        with tempfile.TemporaryDirectory() as tmp:
+            entry = build_skin(self.folder, Path(tmp), "u", "r")
+            with zipfile.ZipFile(Path(tmp, entry["download"].removeprefix("u/"))) as archive:
+                self.assertEqual(set(archive.namelist()), {"skin.json", font, licence, *shaders})
+                for name in (font, licence):
+                    self.assertEqual(archive.read(name), (self.folder.parent / "misprint" / name).read_bytes())
+                for name in shaders:
+                    code = archive.read(name)
+                    self.assertIn(b"half4 main(float2", code)
+                    self.assertLessEqual(len(code), 64 * 1024)
+                    # Only the opt-in refractive cover requires Android's content sampler.
+                    self.assertEqual(b"uniform shader content" in code, name == "shaders/lens.agsl")
+
+    def test_finishes_keep_contrast_and_blend_artwork_into_the_player(self):
+        swatches = {item["action"].split("=")[1]: item for item in walk_dicts(self.skin["sheets"])
+                    if item.get("action", "").startswith("set:finish=")}
+        choices = self.settings["finish"]["choices"]
+        self.assertEqual(len(choices), 8)
+        self.assertEqual(set(swatches), {c["id"] for c in choices})
+        light = 0
+        for choice in choices:
+            with self.subTest(finish=choice["name"]):
+                patch = choice["patch"]
+                colors = patch["theme"]["colors"]
+                player = patch["player"]
+                ground = player["artwork"]["shader"]["uniforms"]
+                paper = colors["background"]
+                light += contrast(rgb(paper), rgb("#000")) > contrast(rgb(paper), rgb("#fff"))
+                self.assertEqual(colors["accent"], "#" + choice["id"])
+                self.assertEqual(paper, swatches[choice["id"]]["color"])
+                self.assertEqual(paper, player["background"]["color"])
+                self.assertEqual(rgb(paper), [ground["ground" + k] / 255 for k in "RGB"])
+                self.assertEqual(colors["ink"], player["foreground"])
+                self.assertEqual(colors["accent"], player["accent"])
+                self.assertEqual(colors["ink"], patch["miniPlayer"]["foreground"])
+                for surface in ("background", "surface", "container"):
+                    for ink in ("ink", "muted", "accent", "error"):
+                        self.assertGreaterEqual(contrast(rgb(colors[ink]), rgb(colors[surface])), 4.5, (ink, surface))
+                    self.assertGreaterEqual(contrast(rgb(colors["line"]), rgb(colors[surface])), 3, surface)
+                self.assertGreaterEqual(contrast(rgb(colors["onAccent"]), rgb(colors["accent"])), 4.5)
+        self.assertEqual(light, 4)
+
+    def test_variants_offer_native_actions_and_their_own_cover_in_both_orientations(self):
+        self.assertIsInstance(self.skin["players"], list)  # SkinPlayers needs this to read variants.
+        portrait = {**SCREENS, "compact": (320, 550, 1.0), "tablet": (800, 1220, 1.3)}
+        landscape = {**SIDEWAYS, "compact landscape": (568, 280, 1.3), "wide tablet": (1280, 748, 1.3)}
+        variants = self.skin["player"]["variants"]
+        self.assertEqual({v["id"] for v in variants}, {"mercury", "horizon", "titanium", "glass", "singularity"})
+        required = {"previous", "play", "next", "shuffle", "repeat", "like", "queue", "lyrics", "collapse", "menu",
+                    "speed", "quality", "bestpart", "seekbar", "sheet:mix", "sheet:finishes"}
+        for variant in variants:
+            face = variant["id"]
+            self.assertEqual(variant["values"]["face"], face)
+            self.assertLessEqual(variant["values"].keys(), self.settings.keys())
+            shader = "lens" if face == "glass" else face
+            self.assertEqual(variant["patch"]["artwork"]["shader"]["file"], f"shaders/{shader}.agsl")
+            for plain in (True, False):
+                held = {**variant["values"], "plain": plain}
+                settings = [{**s, "default": held.get(s["id"], s["default"])} for s in self.settings.values()]
+                player = resolved({"settings": settings, "player": self.skin["player"]})["player"]
+                for key, screens in (("elements", portrait), ("landscape", landscape)):
+                    self.assertEqual(page_warnings(player[key], screens), [], (face, key, plain))
+                    for name, screen in screens.items():
+                        with self.subTest(face=face, screen=name, plain=plain):
+                            self.assertFalse(required - offered(player[key], screen))
+                            parts = list(visible(player[key], screen))
+                            covers = [e for e in parts if e["type"] == "artwork" or e.get("source") == "cover"]
+                            self.assertEqual([e["type"] for e in covers], ["image" if plain else "artwork"])
+                            actions = {e.get("action"): e for e in parts}
+                            self.assertEqual(actions["best_part"]["when"], ["bestpart"])
+                            self.assertEqual(actions["quality"]["when"], ["quality"])
+                            self.assertIn("{qualityname}", [e.get("text") for e in walk_dicts(actions["quality"])])
+                            # Best Part is optional and must not crowd out the Signal Path label.
+                            for row in (e for e in parts if e["type"] == "row"):
+                                direct = {child.get("action") for child in row["children"]}
+                                self.assertFalse({"quality", "best_part"} <= direct)
+                            self.assertEqual(any(e.get("text") == "{line}" for e in parts), face == "glass")
+
+    def test_pages_fit_skin_nest_and_link_to_real_destinations(self):
+        def count(items, depth=0):
+            self.assertLessEqual(depth, 5)
+            self.assertLessEqual(len(items), 64)
+            return len(items) + sum(count(e["children"], depth + 1) for e in items if e.get("children"))
+
+        player = self.skin["player"]
+        for page in (player["elements"], player["landscape"], self.skin["miniPlayer"]["blocks"],
+                     *(sheet["elements"] for sheet in self.skin["sheets"])):
+            self.assertLessEqual(count(page), 200)
+        links = {"sheet:" + s["id"] for s in self.skin["sheets"]} | {
+            "page:" + p["id"] for p in self.skin["pages"] if "replace" not in p}
+        for obj in walk_dicts(self.skin):
+            action = obj.get("action", obj.get("go", ""))
+            self.assertNotIn(action.replace("_", "").lower(), ("equalizer", "autoeq"))
+            if action.startswith(("page:", "sheet:")):
+                self.assertIn(action, links)
+            if obj.get("type") == "tabs":
+                self.assertTrue(self.settings[obj["setting"]]["choices"])
+
+    def test_chrome_play_glyphs_are_legible_over_every_gradient_stop(self):
+        player = self.skin["player"]
+        for layout in (player["elements"], player["landscape"], self.skin["miniPlayer"]["blocks"]):
+            buttons = [e for e in walk_dicts(layout) if e.get("action") == "play"]
+            self.assertEqual(len(buttons), 1)
+            button = buttons[0]
+            self.assertCountEqual([e["when"] for e in button["children"]], ["paused", "playing"])
+            for glyph in button["children"]:
+                for stop in button["gradient"]:
+                    self.assertGreaterEqual(contrast(rgb(glyph["color"]), rgb(stop)), 4.5)
 
 
 class SoundTest(unittest.TestCase):
