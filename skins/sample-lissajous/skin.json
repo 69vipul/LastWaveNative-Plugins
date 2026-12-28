@@ -3,7 +3,7 @@
   "id": "sample-lissajous",
   "name": "Lissajous",
   "author": "LastWave",
-  "version": "3.2",
+  "version": "1.0.0",
   "description": "A looping curve whose shape is picked by each song and swells with the beat, drawn by the skin's own code",
   "code": { "file": "code/lissajous.dex", "class": "com.lastwave.samples.LissajousSkin" },
   "theme": {

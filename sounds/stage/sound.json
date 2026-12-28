@@ -2,7 +2,7 @@
   "id": "stage",
   "name": "3D Stage",
   "author": "LastWave",
-  "version": "3.0",
+  "version": "1.0.0",
   "about": "Puts a band in front of you in a real room: both side walls answer, the hall steps back when the singer sings. For headphones.",
   "logo": "logo.png",
   "controls": [

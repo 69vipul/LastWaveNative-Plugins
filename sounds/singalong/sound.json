@@ -2,7 +2,7 @@
   "id": "singalong",
   "name": "Sing Along",
   "author": "LastWave",
-  "version": "3.0",
+  "version": "1.0.0",
   "about": "Takes the singer out but keeps the drums that sit in the middle, for singing over. How well depends on how the song was mixed.",
   "logo": "logo.png",
   "controls": [
