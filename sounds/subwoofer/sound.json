@@ -2,7 +2,7 @@
   "id": "subwoofer",
   "name": "Sub-Woofer",
   "author": "LastWave",
-  "version": "3.0",
+  "version": "1.0.0",
   "about": "Real sub-bass: an octave below the kick, a tight centred low end, and harmonics that let small speakers hint at it.",
   "logo": "logo.png",
   "controls": [

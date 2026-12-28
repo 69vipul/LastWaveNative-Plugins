@@ -3,7 +3,7 @@
   "id": "sample-postcard",
   "name": "Postcard",
   "author": "LastWave",
-  "version": "3.3",
+  "version": "1.0.0",
   "description": "A card sent from the song: the cover as the photo, the track number on the stamp, and a wavy postmark that moves with the music",
   "preview": "preview.png",
 

@@ -2,7 +2,7 @@
   "id": "dj",
   "name": "DJ Blend",
   "author": "LastWave",
-  "version": "3.0",
+  "version": "1.0.0",
   "about": "Silent until two songs meet, then leaves and arrives a different way each time: echoes, sweeps, spin-downs. Needs Crossfade or AutoMix.",
   "logo": "logo.png",
   "crossfade": {"seconds": "$length", "curve": "$curve"},
