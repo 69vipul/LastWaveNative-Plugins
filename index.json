@@ -1,17 +1,5 @@
 [
   {
-    "id": "ferro",
-    "name": "FERRO",
-    "author": "Pyrexus",
-    "version": "1.0",
-    "description": "A music player in liquid metal. Touch the listening surface, switch between five players and choose from eight dark and light finishes. Tap the artwork for a clean cover. Open Studio on Home to tune FERRO.",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/ferro-1.0-474602b66f08.lwp",
-    "sha256": "474602b66f089e0ed0d700b51fbea648b4aa9359b9924f7a02e0a3a403ba1223",
-    "size": 51362,
-    "format": 1,
-    "code": false
-  },
-  {
     "id": "misprint",
     "name": "Misprint",
     "author": "LastWave",
