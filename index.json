@@ -1,5 +1,31 @@
 [
   {
+    "id": "dusk-gallery",
+    "name": "Dusk Gallery",
+    "author": "Vipul Bansal",
+    "version": "2.6",
+    "description": "Your cover framed on a warm charcoal wall under a copper spotlight",
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/dusk-gallery/preview.png",
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/dusk-gallery-2.6-1a04d7526131.lwp",
+    "sha256": "1a04d75261318982153243da14ae5fa02a5c8332fce7378f727650e6d71cecc4",
+    "size": 752454,
+    "format": 1,
+    "code": false
+  },
+  {
+    "id": "glasswave",
+    "name": "Glasswave",
+    "author": "Vipul Bansal",
+    "version": "4.5",
+    "description": "iOS 26.4 Apple Music Liquid Glass skin with native GPU Liquid Glass bars, circular smoked-glass mini-player option, 6-zone Liquid Mesh player backdrop, shining quality pill with native Signal path, full-width tappable inline lyrics, dynamic liked star states, and full-bleed artist pages.",
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/glasswave/preview.png",
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/glasswave-4.5-81a7e13d884f.lwp",
+    "sha256": "81a7e13d884fa4e37e325fe0d71251f6e3943931c403c61675a7ac0708aa14bb",
+    "size": 1697765,
+    "format": 1,
+    "code": false
+  },
+  {
     "id": "misprint",
     "name": "Misprint",
     "author": "LastWave",
